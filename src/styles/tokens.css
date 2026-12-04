@@ -1,0 +1,52 @@
+/* INDUSTRIAL PURE MATRIX (DARK) + CLEAN MINIMAL (LIGHT) DESIGN TOKENS */
+:root,
+[data-theme='light'] {
+  --dc-bg: #FFFFFF;
+  --dc-surface: #F6F7F6;
+  --dc-surface-2: #ECEFEE;
+  --dc-text: #0B0F0D;
+  --dc-muted: #4B5563;
+  --dc-accent: #047857;
+  --dc-emerald: #059669;
+  --dc-accent-ink: #FFFFFF;
+  --dc-red: #DC2626;
+  --dc-border: #D1D5DB;
+  --dc-border-strong: #6B7280;
+  --dc-header-bg: #FFFFFF;
+  --dc-drawer-bg: #FFFFFF;
+  --dc-grid-line: rgba(0, 0, 0, 0.04);
+  --dc-radius: 6px;
+  --dc-radius-sm: 4px;
+  --dc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --dc-font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --dc-font-serif: 'Spectral', Georgia, 'Times New Roman', serif;
+  --dc-container-max: 1200px;
+  --dc-ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme='dark'] {
+  --dc-bg: #000000;
+  --dc-surface: #050806;
+  --dc-surface-2: #0A110C;
+  --dc-text: #F8FAFC;
+  --dc-muted: #A3B3A8;
+  --dc-accent: #00FF41;
+  --dc-emerald: #00FF41;
+  --dc-accent-ink: #000000;
+  --dc-red: #FF3B3B;
+  --dc-border: rgba(0, 255, 65, 0.26);
+  --dc-border-strong: #00FF41;
+  --dc-header-bg: #000000;
+  --dc-drawer-bg: #000000;
+  --dc-grid-line: rgba(0, 255, 65, 0.055);
+  --dc-radius: 0px;
+  --dc-radius-sm: 0px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

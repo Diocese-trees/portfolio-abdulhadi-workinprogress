@@ -1,0 +1,414 @@
+// Single Source of Truth for Abdul Hadi Lakhpatwala (Dani)
+// Written in clear, simple English so anyone can read it in seconds.
+
+export const CONTACT_CONFIG = {
+  provider: 'web3forms',
+  web3formsAccessKey: '',
+  formspreeEndpoint: '',
+};
+
+export const IDENTITY = {
+  name: 'Abdul Hadi',
+  fullName: 'Abdul Hadi Lakhpatwala',
+  alias: 'Dani',
+  designation: 'Marketer',
+  location: 'Karachi, Sindh, Pakistan',
+  coordinates: '24.8607° N, 67.0011° E',
+  languages: ['English', 'Urdu'],
+  email: 'abdulhadi.45879@gmail.com',
+  portraits: [
+    { src: './assets/abdul-hadi-portrait.jpg', alt: 'Abdul Hadi Lakhpatwala', caption: 'Karachi, Pakistan · Marketer' },
+  ],
+  socials: [
+    { label: 'WEBSITE', handle: 'diocese-trees.github.io', url: 'https://diocese-trees.github.io/discreet/' },
+    { label: 'LINKEDIN', handle: 'in/abdulhadi-lakhpatwala', url: 'https://www.linkedin.com/in/abdulhadi-lakhpatwala/' },
+    { label: 'GITHUB', handle: 'Diocese-trees', url: 'https://github.com/Diocese-trees' },
+    { label: 'INSTAGRAM', handle: '@diocese.trees', url: 'https://www.instagram.com/diocese.trees/' },
+  ],
+  proofMetrics: [
+    { value: '3+ Years', label: 'Social Media & Marketing' },
+    { value: '31,000+', label: 'Real Organic Views' },
+    { value: '700+', label: 'Event Signups' },
+    { value: '30+ People', label: 'Teams & Events Led' },
+  ],
+  howIWork: {
+    style: 'Remote or in-person, depending on what the job needs',
+    messageRule: 'Add a clear subject line when you message me on Slack or WhatsApp',
+    meetingRule: 'Send a short agenda before any call so we do not waste time',
+    bestHoursPKT: ['3:00 PM – 12:00 AM PKT', '10:00 PM – 3:00 AM PKT'],
+  },
+};
+
+export const STOIC_QUOTES = [
+  { id: 'q1', theme: 'COMMITMENT', text: 'Do what must be done within capacity, based on what is possible.', cite: 'Personal Rule' },
+  { id: 'q2', theme: 'STRATEGY', text: 'The impediment to action advances action. What stands in the way becomes the way.', cite: 'Marcus Aurelius · Meditations 5.20' },
+  { id: 'q3', theme: 'CONFIDENCE', text: 'You have power over your mind—not outside events. Realize this, and you will find strength.', cite: 'Marcus Aurelius · Meditations' },
+  { id: 'q4', theme: 'BRAND PRESENCE', text: 'Waste no more time arguing about what a good man should be. Be one.', cite: 'Marcus Aurelius · Meditations 10.16' },
+  { id: 'q5', theme: 'STAYING TRUE TO WORD', text: 'If it is not right, do not do it; if it is not true, do not say it.', cite: 'Marcus Aurelius · Meditations 12.17' },
+  { id: 'q6', theme: 'COMMITMENT', text: 'Concentrate every minute like a Roman—on doing what is in front of you with precise and genuine seriousness.', cite: 'Marcus Aurelius · Meditations 2.5' },
+  { id: 'q7', theme: 'KINSHIP', text: 'We were made to work together, like feet, hands, and eyes, like the two rows of teeth, upper and lower.', cite: 'Marcus Aurelius · Meditations 2.1' },
+  { id: 'q8', theme: 'STRATEGY', text: 'Look well into thyself; there is a source of strength which will always spring up if thou wilt always look.', cite: 'Marcus Aurelius · Meditations 7.59' },
+  { id: 'q9', theme: 'CONFIDENCE', text: 'Nothing happens to any man that he is not formed by nature to bear.', cite: 'Marcus Aurelius · Meditations 5.18' },
+  { id: 'q10', theme: 'DISCIPLINE', text: 'Objective judgment, now, at this very moment. Unselfish action, now, at this very moment.', cite: 'Marcus Aurelius · Meditations 9.6' },
+];
+
+export function rollStoicQuote(prevId) {
+  const pool = STOIC_QUOTES.filter((q) => q.id !== prevId);
+  return pool[Math.floor(Math.random() * pool.length)] || STOIC_QUOTES[0];
+}
+
+export const WHO_DATA = {
+  bioLines: [
+    'I am a marketer who starts every project with clear writing.',
+    'For the past three years, I have helped brands grow through honest copy, short-form video, and real-world events.',
+    'I have worked with agencies, startups, and teams of 30+ people in Karachi and online.',
+  ],
+  credentials: [
+    'BBA in Marketing — FUUAST Karachi (2023–2027)',
+    '31,000+ organic views across personal brands and short videos',
+    '1st Place — 2025 HVP Inter-University Viral Reel Contest (HWIT)',
+    'Award-nominated 60-second AI short film — Absolutely AI (Brisbane)',
+    'Google AI & Prompting Essentials · DigiSkills BI & Marketing',
+  ],
+};
+
+export const WHEN_DATA = {
+  currentProjects: [
+    {
+      id: 'brandvegen',
+      name: 'Brandvegen (Advegen)',
+      role: 'Content Strategist & Partnerships',
+      period: 'Oct 2026 – Now',
+      progress: 82,
+      brandColor: '#5B21B6',
+      brandAccent: '#C4B5FD',
+      summary: 'Part of Advegen: writing clear brand plans, social posts, and a 17-page guide for writing honest Google and Meta ads.',
+      details: [
+        'Planned social content, company profiles, and LinkedIn carousels.',
+        'Built a 100-point checklist to check ads before they go live.',
+        'Every claim must be real — never make up fake numbers or discounts.',
+      ],
+    },
+    {
+      id: 'emplowise',
+      name: 'Emplowise',
+      role: 'Co-Founder',
+      period: 'Ongoing',
+      progress: 72,
+      brandColor: '#0F766E',
+      brandAccent: '#5EEAD4',
+      url: 'https://diocese-trees.github.io/Emplowise-Website-Phase-I/',
+      summary: 'Helping small and growing Pakistani businesses (5 to 100 people) set up simple remote HR.',
+      details: [
+        'Created easy steps for hiring, screening, and onboarding remote staff.',
+        'Built the first public website and brand message for local business owners.',
+      ],
+    },
+    {
+      id: 'emplowstart',
+      name: 'Emplowstart',
+      role: 'Co-Founder · Free Career Course',
+      period: 'Ongoing',
+      progress: 64,
+      brandColor: '#0369A1',
+      brandAccent: '#7DD3FC',
+      url: 'https://diocese-trees.github.io/Emplowise-Website-Phase-I/',
+      summary: 'A free six-part guide that helps young people get ready for real jobs.',
+      details: [
+        'Covers writing a clear CV, reaching out to companies, and doing well in interviews.',
+        'Connects learners directly with the hiring teams using Emplowise.',
+      ],
+    },
+    {
+      id: 'tcn',
+      name: 'The Creative Nexus',
+      role: 'Founding Member · Growth Lead',
+      period: 'Oct 2026 – Now',
+      progress: 90,
+      brandColor: '#0B192C',
+      brandAccent: '#D4AF37',
+      logo: './assets/tcn-logo.png',
+      url: 'https://diocese-trees.github.io/the-creative-nexus/index.html',
+      summary: 'A Karachi community for young creators and builders, with six active groups and partners like Lincoln Corners PACC.',
+      details: [
+        'Six groups: TCN Speak, TCN Write, TCN Films, TCN Network, TCN Lounge, and ELITE.',
+        'Ran online campaigns for big local events like Nexora Esports 2026 and CEGA Animation Frame.',
+      ],
+    },
+    {
+      id: 'elite',
+      name: 'ELITE',
+      role: 'TCN Leadership Group',
+      period: 'Ongoing',
+      progress: 76,
+      brandColor: '#1E4E5F',
+      brandAccent: '#C89B3C',
+      logo: './assets/elite-wordmark.jpg',
+      url: 'https://diocese-trees.github.io/the-creative-nexus/elite.html',
+      summary: 'The leadership and speaking wing inside The Creative Nexus.',
+      details: [
+        'Hosts focused talks, helps members sharpen how they speak and write, and connects peers.',
+        'Uses a deep teal and gold look.',
+      ],
+    },
+    {
+      id: 'abdul-hadi',
+      name: 'Abdul Hadi',
+      role: 'Personal Work & Audits',
+      period: '2024 – Now',
+      progress: 92,
+      brandColor: '#064E3B',
+      brandAccent: '#00FF41',
+      summary: 'My own marketing work: helping brands fix their social media, write better copy, and run 48-hour audits.',
+      details: [
+        '31,000+ real organic views built across founder accounts and short videos.',
+        '700+ event signups brought in through clear posts and on-ground teamwork.',
+      ],
+    },
+    {
+      id: 'discreet',
+      name: 'DISCREET',
+      role: 'Flagship Project',
+      period: 'Ongoing',
+      progress: 85,
+      brandColor: '#18181B',
+      brandAccent: '#E4E4E7',
+      logo: './assets/discreet-seal-dark.jpg',
+      url: 'https://diocese-trees.github.io/discreet/',
+      summary: 'A clean black-and-white career project built by learners, for learners.',
+      details: [
+        'Shares practical notes, guides, and honest career lessons in one open library.',
+        'Live and running on GitHub Pages.',
+      ],
+    },
+  ],
+  pastProjects: [
+    {
+      id: 'naqsh-media',
+      name: 'Naqsh Media & Baithak 2.0',
+      role: 'Content Strategist',
+      period: 'Jul 2026 – Present',
+      brandColor: '#312E81',
+      brandAccent: '#818CF8',
+      summary: 'Got 20,000+ real views for a founder brand and helped bring 500+ signups to Freelancers Baithak 2.0 at JS Auditorium.',
+      details: [
+        'Wrote daily posts and short video scripts for Syed Kawish Raza and Naqsh Objects.',
+        'Worked with creators to promote the live auditorium event across Karachi.',
+      ],
+    },
+    {
+      id: 'content-kitchen',
+      name: 'Content Kitchen',
+      role: 'Social Media Strategist',
+      period: 'Jul – Aug 2026',
+      brandColor: '#7C2D12',
+      brandAccent: '#FB923C',
+      summary: 'Took a brand-new social channel from zero to 11,000+ organic views with zero ad spend.',
+      details: [
+        'Tested different 3-second video openings to see what made people keep watching.',
+        'Cleaned up social bios and links so visitors turned into leads.',
+      ],
+    },
+    {
+      id: 'nexora-esports',
+      name: 'Nexora Esports Championship',
+      role: 'Core Team & Volunteer Lead',
+      period: 'Jun – Nov 2026',
+      brandColor: '#4C1D95',
+      brandAccent: '#C084FC',
+      summary: 'Helped run live gaming tournaments at 8 venues across Karachi (including IoBM), leading 10 to 30+ helpers.',
+      details: [
+        'Kept match schedules, setups, and crowd flow running smoothly.',
+        'Brought together 20+ content creators and locked in 5 event vendors.',
+      ],
+    },
+    {
+      id: 'plf-pimec',
+      name: 'PLF & PIMEC 2025 Events',
+      role: 'Ambassador Lead · Networking',
+      period: 'Jun 2025 – Jun 2026',
+      brandColor: '#1E3A8A',
+      brandAccent: '#60A5FA',
+      summary: 'Guided 30+ remote ambassadors across Pakistan and arranged 15 business meetings at Expo Center Karachi.',
+      details: [
+        'Helped pick and guide student teams across the country for Pakistan Legal Forum.',
+        'Helped 10+ international guests and 7 vendors meet smoothly at PIMEC 2025.',
+      ],
+    },
+    {
+      id: 'hwit-nya',
+      name: 'HWIT & NYA FUUAST',
+      role: 'Event Lead · Marketing Director',
+      period: 'Jan 2025 – Now',
+      brandColor: '#14532D',
+      brandAccent: '#4ADE80',
+      summary: 'Won 1st Place in the 2025 HVP viral reel contest and reached 500+ students across 15 universities.',
+      details: [
+        'Planned student reels, campus talks, and a 2-day public speaking workshop.',
+        'Helped run the All Karachi Inter-University Quiz with 25+ volunteers.',
+      ],
+    },
+    {
+      id: 'absolutely-ai',
+      name: 'Absolutely AI (Brisbane)',
+      role: 'Remote AI Video Intern',
+      period: 'May – Jun 2025',
+      brandColor: '#831843',
+      brandAccent: '#F472B6',
+      summary: 'Made an award-nominated 60-second AI short film with mentor Jamie van Leeuwen.',
+      details: [
+        'Used Midjourney, Runway, and Kling to turn storyboards into a short movie.',
+        'Delivered scenes on tight weekly deadlines.',
+      ],
+    },
+  ],
+  targetBrands: [
+    {
+      id: 'target-fintech',
+      name: 'Growing Fintech Apps',
+      role: 'How I Can Help // Trust & Clear Words',
+      period: 'OPEN TO TALK',
+      brandColor: '#065F46',
+      brandAccent: '#34D399',
+      summary: 'Making money and finance apps easy for everyday people to understand and trust.',
+      details: [
+        'Idea 1: Turn confusing product features into simple 30-second videos people actually finish watching.',
+        'Idea 2: Check every ad before launch so nothing sounds fake or pushy.',
+        'Idea 3: Run campus and local community campaigns that bring real signups.',
+      ],
+    },
+    {
+      id: 'target-ai-studio',
+      name: 'AI Video & Software Teams',
+      role: 'How I Can Help // AI Stories & Growth',
+      period: 'OPEN TO TALK',
+      brandColor: '#3730A3',
+      brandAccent: '#A5B4FC',
+      summary: 'Showing real people what your AI product actually does without buzzwords.',
+      details: [
+        'Idea 1: Make crisp short videos showing real use cases instead of generic AI hype.',
+        'Idea 2: Rewrite website and social copy in plain English so buyers get it in 5 seconds.',
+        'Idea 3: Build creator partnerships to spread word-of-mouth.',
+      ],
+    },
+    {
+      id: 'target-consumer',
+      name: 'Everyday Consumer Brands',
+      role: 'How I Can Help // Social + Real Events',
+      period: 'OPEN TO TALK',
+      brandColor: '#991B1B',
+      brandAccent: '#FCA5A5',
+      summary: 'Connecting daily Instagram/TikTok videos with real-world campus and pop-up events.',
+      details: [
+        'Idea 1: Fix your profile, bio, and top posts in 48 hours before spending money on ads.',
+        'Idea 2: Build student ambassador teams like I did for UniPadel (260 participants).',
+        'Idea 3: Track which posts actually bring people to buy or sign up.',
+      ],
+    },
+  ],
+};
+
+export const DOSSIER_DOCS = {
+  cvs: [
+    {
+      id: 'europass-cv',
+      title: 'Europass Format CV',
+      subtitle: 'Standard Europass CV (.pdf)',
+      pdfUrl: './docs/Europass_CV_Abdul_Hadi.pdf',
+      filename: 'Europass_CV_Abdul_Hadi.pdf',
+    },
+    {
+      id: 'master-cv',
+      title: 'Master CV',
+      subtitle: 'Full history of work, events & projects (.pdf)',
+      pdfUrl: './docs/Master_CV_Abdul_Hadi.pdf',
+      filename: 'Master_CV_Abdul_Hadi.pdf',
+    },
+  ],
+  resumes: [
+    {
+      id: 'social-media-strategist',
+      title: 'Social Media Strategist',
+      focus: '31,000+ organic views, content plans & short videos',
+      pdfUrl: './docs/Social_Media_Strategist_Resume_Abdul_Hadi.pdf',
+      mdUrl: './docs/Social_Media_Strategist_Resume_Abdul_Hadi.md',
+      mdPreview: `# Abdul Hadi — Social Media Strategist
+Karachi, PK | abdulhadi.45879@gmail.com | linkedin.com/in/abdulhadi-lakhpatwala
+
+## Summary
+3+ years turning brand stories into social posts and short videos across LinkedIn, Instagram, TikTok, and YouTube (31,000+ views, 700+ event signups).
+
+## Experience
+- Advegen / Brandvegen — Content Strategist (Oct 2026 – Now)
+- Naqsh Media — Content Strategist (Jul 2026 – Now) · 20K+ founder brand views
+- Content Kitchen — Social Media Strategist · 11K+ short-video views`,
+    },
+    {
+      id: 'marketer',
+      title: 'Marketer',
+      focus: 'Clear writing, ad guides, organic growth & live events',
+      pdfUrl: './docs/Marketer_Resume_Abdul_Hadi.pdf',
+      mdUrl: './docs/Marketer_Resume_Abdul_Hadi.md',
+      mdPreview: `# Abdul Hadi — Marketer
+Karachi, PK | abdulhadi.45879@gmail.com
+
+## Summary
+A marketer who leads with clear words, honest ads, and strong teamwork online and in person.
+
+## Highlights
+- Brandvegen (Advegen): 17-page Google & Meta Ads writing guide
+- Pakistan Legal Forum: Led 30+ remote ambassadors across Pakistan
+- PIMEC 2025: Helped run 15 international business meetings at Expo Center`,
+    },
+    {
+      id: 'content-strategist',
+      title: 'Content Strategist',
+      focus: 'Everyday copy, content calendars & AI short films',
+      pdfUrl: './docs/Content_Strategist_Resume_Abdul_Hadi.pdf',
+      mdUrl: './docs/Content_Strategist_Resume_Abdul_Hadi.md',
+      mdPreview: `# Abdul Hadi — Content Strategist
+Karachi, PK | abdulhadi.45879@gmail.com
+
+## Highlights
+- Naqsh Media: Daily copy & 500+ Baithak 2.0 event signups
+- Absolutely AI (Brisbane): Award-nominated 60s AI short film
+- HWIT: 1st Place, 2025 HVP Inter-University Viral Reel Contest`,
+    },
+    {
+      id: 'master-resume',
+      title: 'Master Resume',
+      focus: 'One-page summary of all projects and work',
+      pdfUrl: './docs/Master_Resume_Abdul_Hadi.pdf',
+      mdUrl: './docs/Master_Resume_Abdul_Hadi.md',
+      mdPreview: `# Abdul Hadi Lakhpatwala (Dani) — Master Resume
+Role: Marketer | Karachi, Sindh, Pakistan
+
+## Ongoing Projects
+Brandvegen · Emplowise · Emplowstart · The Creative Nexus · ELITE · Abdul Hadi · DISCREET`,
+    },
+  ],
+};
+
+export const FREE_RESOURCES = [
+  {
+    title: '48-Hour Social Checkup',
+    tag: 'FREE AUDIT',
+    summary: 'Send your social handle and I will point out 3 easy fixes in plain English within 48 hours.',
+    actionLabel: 'Request Free Audit',
+    targetSubject: 'Free Social Media Audit',
+  },
+  {
+    title: 'Emplowstart Career Suite',
+    tag: 'FREE 6-PART GUIDE',
+    summary: 'Six simple lessons on writing a clean CV, reaching out to companies, and getting ready for interviews.',
+    actionLabel: 'Open Emplowstart',
+    url: 'https://diocese-trees.github.io/Emplowise-Website-Phase-I/',
+  },
+  {
+    title: 'Ad Writing Checklist (Advegen)',
+    tag: 'PLAYBOOK SUMMARY',
+    summary: 'Never make up fake numbers or urgency. Write for the customer’s real decision and check results after enough data.',
+    actionLabel: 'Ask for Marketing Audit',
+    targetSubject: 'Free Marketing Audit',
+  },
+];
