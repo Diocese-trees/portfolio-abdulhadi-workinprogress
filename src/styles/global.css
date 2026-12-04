@@ -235,64 +235,132 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .crt-ping { transform-origin: 180px 110px; animation: radarPing 2.2s ease-out infinite; }
 @keyframes radarPing { 0% { transform: scale(0.7); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
 
-/* ===== WHEN: 50/50 Brand-to-Matrix Split Cards ===== */
+/* ===== WHEN: Flippable 50/50 Brand-to-Matrix Visa Cards ===== */
 .sec-subhead { font-family: var(--dc-font-mono); font-size: 18px; margin: 28px 0 16px; display: flex; justify-content: space-between; align-items: center; }
 .split-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-.split-card {
-  display: grid; grid-template-columns: 1fr 12px 1fr; min-height: 230px;
-  border-radius: var(--dc-radius); overflow: hidden; border: 1px solid var(--dc-border);
-  cursor: pointer; transition: transform 0.18s var(--dc-ease-snap), border-color 0.18s;
+
+.visa-scene { perspective: 1200px; }
+.visa-card {
+  position: relative; display: grid; grid-template-areas: 'face';
+  min-height: 278px; transform-style: preserve-3d;
+  transition: transform 0.62s var(--dc-ease-snap);
+  cursor: pointer; border-radius: var(--dc-radius);
 }
-.split-card:hover { transform: translateY(-3px); border-color: var(--brand-accent, var(--dc-emerald)); }
-.split-left {
-  padding: 20px; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+.visa-card:hover { transform: translateY(-3px); }
+.visa-card.is-flipped { transform: rotateY(180deg); }
+.visa-card.is-flipped:hover { transform: rotateY(180deg) translateY(-3px); }
+
+.visa-face {
+  grid-area: face; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: var(--dc-radius); overflow: hidden;
+  border: 1px solid var(--dc-border);
+  transition: border-color 0.18s var(--dc-ease-snap);
+}
+.visa-card:hover .visa-face { border-color: #00FF41; }
+
+.visa-front {
+  display: grid; grid-template-columns: 1fr 10px 1.15fr;
+  background: #000000; pointer-events: auto;
+}
+.visa-card.is-flipped .visa-front { pointer-events: none; }
+
+.visa-back {
+  transform: rotateY(180deg);
+  background: #050806; color: #F8FAFC;
+  display: flex; flex-direction: column; justify-content: space-between;
+  pointer-events: none;
+}
+.visa-card.is-flipped .visa-back { pointer-events: auto; border-color: var(--dc-strike-red, #FF1E38); }
+
+.visa-front-left {
+  padding: 18px; color: #FFFFFF;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
 }
 .split-brand-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .split-logo-frame {
-  width: 48px; height: 48px; padding: 5px; display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 5px; display: grid; place-items: center;
   border: 1px solid rgba(255,255,255,0.22); border-radius: var(--dc-radius-sm); flex-shrink: 0;
 }
 .split-logo-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.split-monogram { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid; border-radius: var(--dc-radius-sm); font-family: var(--dc-font-mono); font-weight: 700; font-size: 14px; }
-.split-period { font-size: 10.5px; letter-spacing: 0.08em; text-align: right; }
-.split-title { font-family: var(--dc-font-mono); font-size: 18px; line-height: 1.2; color: #FFFFFF; }
-.split-role { font-family: var(--dc-font-mono); font-size: 11.5px; margin-top: 4px; }
-.split-tagline { font-size: 12px; color: rgba(255,255,255,0.8); margin-top: 6px; line-height: 1.35; }
+.split-monogram { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid; border-radius: var(--dc-radius-sm); font-family: var(--dc-font-mono); font-weight: 700; font-size: 14px; }
 
-.split-seam {
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      var(--brand-accent, #00FF41) 0px, var(--brand-accent, #00FF41) 6px,
-      #040705 6px, #040705 11px,
-      var(--brand-secondary, #1E293B) 11px, var(--brand-secondary, #1E293B) 17px,
-      #00FF41 17px, #00FF41 21px,
-      #040705 21px, #040705 26px
-    );
-}
+.visa-nfc { width: 20px; height: 20px; color: rgba(255,255,255,0.75); flex-shrink: 0; }
+.visa-chip-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.visa-chip { width: 42px; height: 31px; display: block; flex-shrink: 0; }
+.visa-tier { font-size: 10px; letter-spacing: 0.1em; color: #D1D5DB; }
 
-.split-right {
-  padding: 20px;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--brand-secondary, #040705) 32%, #040705) 0%,
-    #040705 36%
+.split-title { font-family: var(--dc-font-mono); font-size: 17px; line-height: 1.2; color: #FFFFFF; }
+.split-role { font-family: var(--dc-font-mono); font-size: 11px; margin-top: 4px; }
+.split-tagline { font-size: 11.5px; color: rgba(255,255,255,0.78); margin-top: 5px; line-height: 1.35; }
+
+.visa-seam {
+  background: repeating-linear-gradient(
+    to bottom,
+    #00FF41 0px, #00FF41 6px,
+    #000000 6px, #000000 10px,
+    #FF1E38 10px, #FF1E38 15px,
+    #4B5563 15px, #4B5563 19px,
+    #FFFFFF 19px, #FFFFFF 22px,
+    #000000 22px, #000000 27px
   );
-  color: #E5E7EB;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-  transition: box-shadow 0.18s var(--dc-ease-snap);
 }
-.split-card:hover .split-right {
-  box-shadow: inset 0 2px 0 0 var(--brand-accent, #00FF41);
+
+.visa-front-right {
+  padding: 18px;
+  background: linear-gradient(90deg, rgba(0, 255, 65, 0.08) 0%, #040705 26%, #000000 100%);
+  color: #F8FAFC;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
 }
-.split-right-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #00FF41; }
-.split-open { opacity: 0.75; }
-.split-summary { font-size: 13.5px; line-height: 1.5; color: #D1D5DB; }
-.split-progress { display: grid; gap: 6px; }
-.split-progress-meta { display: flex; justify-content: space-between; font-size: 11px; color: #9CA3AF; }
-.split-bar-track { height: 7px; background: rgba(255,255,255,0.12); overflow: hidden; }
+.visa-status-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.visa-status-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; letter-spacing: 0.1em; color: #E5E7EB; }
+.visa-status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.visa-flip-cue { font-size: 10.5px; color: #00FF41; letter-spacing: 0.08em; }
+
+.visa-number { font-size: 14.5px; letter-spacing: 0.11em; color: #FFFFFF; font-weight: 700; white-space: nowrap; }
+.visa-meta-row { display: flex; justify-content: space-between; gap: 10px; }
+.visa-meta-row > div { display: grid; gap: 2px; }
+.visa-meta-k { font-size: 9px; letter-spacing: 0.12em; color: #9CA3AF; }
+.visa-meta-v { font-size: 11px; color: #F8FAFC; }
+
+.split-progress { display: grid; gap: 5px; }
+.split-progress-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: #9CA3AF; }
+.split-bar-track { height: 6px; background: rgba(255,255,255,0.14); overflow: hidden; }
 .split-bar-fill { height: 100%; transition: width 0.5s ease; }
-.split-action-line { font-size: 11px; color: #00FF41; letter-spacing: 0.08em; }
+.split-action-line { font-size: 10.5px; color: #00FF41; letter-spacing: 0.08em; }
+
+.visa-brand-mark { display: flex; align-items: center; justify-content: flex-end; gap: 6px; font-style: italic; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; color: #FFFFFF; }
+.visa-slash { width: 16px; height: 4px; background: linear-gradient(90deg, #FF1E38 50%, #00FF41 50%); transform: skewX(-24deg); display: inline-block; }
+
+.visa-magstripe { margin-top: 18px; height: 38px; background: #18181B; border-top: 1px solid #3F3F46; border-bottom: 2px solid #FF1E38; position: relative; }
+.visa-mag-redline { position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: rgba(255, 255, 255, 0.25); }
+.visa-sig-row { display: flex; align-items: center; gap: 10px; padding: 12px 18px 0; }
+.visa-sig-band {
+  flex: 1; padding: 6px 10px; font-size: 11px; font-style: italic; letter-spacing: 0.08em;
+  color: #111827; background: repeating-linear-gradient(135deg, #F8FAFC 0px, #F8FAFC 6px, #D1D5DB 6px, #D1D5DB 12px);
+}
+.visa-cvv {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+  background: #000000; border: 1px solid #4B5563;
+}
+.visa-cvv-label { font-size: 9.5px; color: #9CA3AF; }
+.visa-cvv-code { font-size: 12.5px; font-weight: 700; color: #FF1E38; }
+
+.visa-back-body { padding: 12px 18px; display: grid; gap: 6px; }
+.visa-back-title-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.visa-back-summary { font-size: 13px; line-height: 1.45; color: #E5E7EB; }
+.visa-back-detail { font-size: 12px; line-height: 1.4; color: #9CA3AF; }
+.visa-back-actions {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 12px 18px 16px; border-top: 1px solid #1F2937;
+}
+.visa-action-btn {
+  padding: 8px 12px; font-size: 11px; letter-spacing: 0.08em; min-height: 36px;
+  border: 1px solid; border-radius: var(--dc-radius-sm); transition: 0.15s;
+}
+.visa-action-btn.primary { border-color: #00FF41; color: #00FF41; background: rgba(0, 255, 65, 0.08); }
+.visa-action-btn.primary:hover { background: #00FF41; color: #000000; }
+.visa-action-btn.ghost { border-color: #4B5563; color: #D1D5DB; }
+.visa-action-btn.ghost:hover { border-color: #FF1E38; color: #FF1E38; }
 
 /* ===== Modal Brand Kit Display ===== */
 .modal-logo-frame {
@@ -390,17 +458,21 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   .hub-hero, .who-grid, .split-grid, .g2, .g3, .g4, .hub-pillars { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .split-card { grid-template-columns: 1fr; }
-  .split-seam {
+  .visa-card { min-height: 360px; }
+  .visa-front { grid-template-columns: 1fr; }
+  .visa-seam {
     height: 10px;
     background: repeating-linear-gradient(
       to right,
-      var(--brand-accent, #00FF41) 0px, var(--brand-accent, #00FF41) 8px,
-      #040705 8px, #040705 14px,
-      var(--brand-secondary, #1E293B) 14px, var(--brand-secondary, #1E293B) 22px,
-      #00FF41 22px, #00FF41 28px
+      #00FF41 0px, #00FF41 8px,
+      #000000 8px, #000000 13px,
+      #FF1E38 13px, #FF1E38 20px,
+      #4B5563 20px, #4B5563 25px,
+      #FFFFFF 25px, #FFFFFF 29px,
+      #000000 29px, #000000 35px
     );
   }
+  .visa-number { font-size: 13px; letter-spacing: 0.08em; }
   .ctrl-btn, .filter-btn { min-height: 44px; padding: 6px 9px; font-size: 10px; }
   .hide-sm { display: none; }
   .header-inner { gap: 8px; }

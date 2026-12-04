@@ -459,8 +459,8 @@ export default function App() {
                     <span className="label">{t.when.currentSub}</span>
                   </div>
                   <div className="split-grid">
-                    {WHEN_DATA.currentProjects.map((p) => (
-                      <SplitProjectCard key={p.id} project={p} kind="current" onOpen={setActiveProject} />
+                    {WHEN_DATA.currentProjects.map((p, idx) => (
+                      <SplitProjectCard key={p.id} project={p} index={idx} kind="current" onOpen={setActiveProject} />
                     ))}
                   </div>
 
@@ -468,8 +468,8 @@ export default function App() {
                     <span>{t.when.pastHead} ({WHEN_DATA.pastProjects.length})</span>
                   </div>
                   <div className="split-grid">
-                    {WHEN_DATA.pastProjects.map((p) => (
-                      <SplitProjectCard key={p.id} project={p} kind="past" onOpen={setActiveProject} />
+                    {WHEN_DATA.pastProjects.map((p, idx) => (
+                      <SplitProjectCard key={p.id} project={p} index={idx} kind="past" onOpen={setActiveProject} />
                     ))}
                   </div>
 
@@ -477,8 +477,8 @@ export default function App() {
                     <span>{t.when.targetHead} ({WHEN_DATA.targetBrands.length})</span>
                   </div>
                   <div className="split-grid">
-                    {WHEN_DATA.targetBrands.map((p) => (
-                      <SplitProjectCard key={p.id} project={p} kind="target" onOpen={setActiveProject} />
+                    {WHEN_DATA.targetBrands.map((p, idx) => (
+                      <SplitProjectCard key={p.id} project={p} index={idx} kind="target" onOpen={setActiveProject} />
                     ))}
                   </div>
 
