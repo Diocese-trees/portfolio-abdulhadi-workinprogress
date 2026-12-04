@@ -45,7 +45,7 @@ export default function Preloader3D({ quote, onComplete, onSkip }) {
       </div>
 
       <button type="button" className="gate-skip" onClick={onSkip}>
-        [SKIP]
+        Skip
       </button>
 
       <div
@@ -63,13 +63,13 @@ export default function Preloader3D({ quote, onComplete, onSkip }) {
 
         <div className="parallax-hud">
           <div className="hud-top">
-            <span className="mono">PORTFOLIO // MATRIX</span>
+            <span className="mono">Abdul Hadi Portfolio</span>
             <span className="mono">ABDUL HADI · MARKETER</span>
           </div>
 
           {quote && (
             <blockquote className="boot-quote flicker-boot">
-              <span className="stoic-tag">[MARCUS AURELIUS // {quote.theme}]</span>
+              <span className="stoic-tag">Marcus Aurelius · {quote.theme}</span>
               <p className="serif">“{quote.text}”</p>
               <footer>— {quote.cite}</footer>
             </blockquote>

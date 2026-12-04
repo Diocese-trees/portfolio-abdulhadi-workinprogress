@@ -7,6 +7,8 @@ import CrtKarachiMap from './components/CrtKarachiMap.jsx';
 import SplitProjectCard, { BrandMark } from './components/SplitProjectCard.jsx';
 import DiceDossierDrawer from './components/DiceDossierDrawer.jsx';
 import ProtocolContact from './components/ProtocolContact.jsx';
+import ImageSlot from './components/ImageSlot.jsx';
+import { MEDIA_SLOTS, buildProjectPreviewSlot } from './data/media-slots.js';
 import { isSafeUrl, readStorage, writeStorage } from './utils/security.js';
 import { LANGUAGES, UI_COPY } from './data/i18n.js';
 import {
@@ -194,7 +196,7 @@ export default function App() {
                 className={`ctrl-btn${theme === 'dark' ? ' on' : ''}`}
                 onClick={() => setTheme((cur) => (cur === 'light' ? 'dark' : 'light'))}
               >
-                {theme === 'light' ? 'LIGHT // MINIMAL' : 'DARK // MATRIX'}
+                {theme === 'light' ? 'Light Mode' : 'Matrix Mode'}
               </button>
 
               {showNav && (
@@ -318,6 +320,14 @@ export default function App() {
 
                   <div style={{ marginTop: 32 }}>
                     <div className="sec-subhead" style={{ marginTop: 0 }}>
+                      <span>FEATURED VISUAL</span>
+                      <span className="label">IMAGE SLOT</span>
+                    </div>
+                    <ImageSlot slot={MEDIA_SLOTS.hubBanner} />
+                  </div>
+
+                  <div style={{ marginTop: 32 }}>
+                    <div className="sec-subhead" style={{ marginTop: 0 }}>
                       <span>FREE RESOURCES &amp; AUDITS</span>
                       <span className="label">START HERE</span>
                     </div>
@@ -390,6 +400,8 @@ export default function App() {
                           <span className="mono muted" style={{ fontSize: 12 }}>{p.caption}</span>
                         </div>
                       ))}
+                      <ImageSlot slot={MEDIA_SLOTS.whoEvent} compact />
+                      <ImageSlot slot={MEDIA_SLOTS.whoTeam} compact />
                     </div>
                   </div>
 
@@ -437,6 +449,10 @@ export default function App() {
                     </div>
                   </div>
 
+                  <div style={{ marginTop: 24 }}>
+                    <ImageSlot slot={MEDIA_SLOTS.whereScene} />
+                  </div>
+
                   <DelayedQuote pageKey="WHERE" quote={quote} onRoll={handleRollQuote} />
                 </div>
               </section>
@@ -462,6 +478,15 @@ export default function App() {
                     {WHEN_DATA.currentProjects.map((p, idx) => (
                       <SplitProjectCard key={p.id} project={p} index={idx} kind="current" onOpen={setActiveProject} />
                     ))}
+                  </div>
+
+                  <div id="when-samples" className="sec-subhead" style={{ marginTop: 42 }}>
+                    <span>CAMPAIGN &amp; SAMPLE VISUALS</span>
+                    <span className="label">IMAGE SLOTS</span>
+                  </div>
+                  <div className="g2">
+                    <ImageSlot slot={MEDIA_SLOTS.whenSample1} />
+                    <ImageSlot slot={MEDIA_SLOTS.whenSample2} />
                   </div>
 
                   <div id="when-past" className="sec-subhead" style={{ marginTop: 42 }}>
@@ -531,11 +556,13 @@ export default function App() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
               <span className="tag">{activeProject.period}</span>
               <button type="button" className="ctrl-btn" onClick={() => setActiveProject(null)}>
-                CLOSE [ESC]
+                Close
               </button>
             </div>
 
             <BrandMark project={activeProject} size="modal" />
+
+            <ImageSlot slot={buildProjectPreviewSlot(activeProject)} compact />
 
             <div>
               <h3 style={{ fontFamily: 'var(--dc-font-mono)', fontSize: 24 }}>{activeProject.name}</h3>

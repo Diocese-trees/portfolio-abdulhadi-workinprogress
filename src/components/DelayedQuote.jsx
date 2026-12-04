@@ -19,14 +19,14 @@ export default function DelayedQuote({ pageKey, quote, onRoll }) {
     >
       <div className="dq-inner">
         <div className="dq-meta">
-          <span className="label">[STOIC // {quote.theme}]</span>
+          <span className="label">Marcus Aurelius · {quote.theme}</span>
           <button
             type="button"
             className="ctrl-btn"
             onClick={onRoll}
             title="Roll another Marcus Aurelius quote"
           >
-            ⚄ ROLL QUOTE
+            New Quote
           </button>
         </div>
         <p className="serif dq-text">“{quote.text}”</p>

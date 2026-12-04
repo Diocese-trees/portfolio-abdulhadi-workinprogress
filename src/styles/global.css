@@ -381,6 +381,42 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 }
 .brand-swatch-dot { width: 12px; height: 12px; border: 1px solid rgba(255,255,255,0.28); flex-shrink: 0; }
 
+/* ===== Labeled Image Placeholders (Human, UX & LLM Guide) ===== */
+.image-slot {
+  border: 1.5px dashed var(--dc-border-strong);
+  border-radius: var(--dc-radius);
+  background: var(--dc-surface-2);
+  overflow: hidden;
+  min-height: 220px;
+  display: grid;
+}
+.image-slot.compact { min-height: 165px; }
+.image-slot.filled { border-style: solid; background: var(--dc-surface); }
+.image-slot.filled img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.image-slot-inner {
+  padding: 18px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+}
+.image-slot.compact .image-slot-inner { padding: 14px; gap: 10px; }
+.image-slot-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.image-slot-badge {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; padding: 3px 8px;
+  border: 1px solid var(--dc-emerald); color: var(--dc-emerald); border-radius: var(--dc-radius-sm);
+}
+.image-slot-id { font-size: 11px; color: var(--dc-muted); word-break: break-word; }
+.image-slot-center { display: grid; gap: 6px; justify-items: start; }
+.image-slot-icon { width: 28px; height: 28px; color: var(--dc-emerald); }
+.image-slot-title { font-family: var(--dc-font-mono); font-size: 15px; color: var(--dc-text); }
+.image-slot-purpose { font-size: 13.5px; color: var(--dc-muted); line-height: 1.45; }
+.image-slot-meta {
+  display: flex; flex-wrap: wrap; gap: 8px 14px;
+  padding-top: 10px; border-top: 1px solid var(--dc-border);
+  font-size: 11px; color: var(--dc-muted);
+}
+.image-slot-code { color: var(--dc-text); word-break: break-word; }
+
 /* ===== Delayed Stoic Quote ===== */
 .delayed-quote {
   margin-top: 32px; opacity: 0; transform: translateY(8px);

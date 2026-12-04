@@ -56,14 +56,14 @@ export default function BootGate({ onNext, onSkip }) {
           onSkip();
         }}
       >
-        [SKIP_BOOT]
+        Skip
       </button>
 
       <div className="gate-center">
-        <p className="gate-sys">PORTFOLIO // KARACHI, PK</p>
+        <p className="gate-sys">Karachi, Pakistan</p>
         <h1 className="gate-title flicker-boot">{label}</h1>
         <p className="gate-hint">
-          {resolved ? '[ CLICK ANYWHERE TO ENTER ]' : '[ LOADING... ]'}
+          {resolved ? 'Click anywhere to enter' : 'Loading...'}
         </p>
       </div>
     </div>

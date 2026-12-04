@@ -335,7 +335,7 @@ export const WHEN_DATA = {
     {
       id: 'target-fintech',
       name: 'Growing Fintech Apps',
-      role: 'How I Can Help // Trust & Clear Words',
+      role: 'Trust & Clear Words',
       period: 'OPEN TO TALK',
       brandColor: '#065F46',
       brandAccent: '#34D399',
@@ -349,7 +349,7 @@ export const WHEN_DATA = {
     {
       id: 'target-ai-studio',
       name: 'AI Video & Software Teams',
-      role: 'How I Can Help // AI Stories & Growth',
+      role: 'AI Stories & Growth',
       period: 'OPEN TO TALK',
       brandColor: '#3730A3',
       brandAccent: '#A5B4FC',
@@ -363,7 +363,7 @@ export const WHEN_DATA = {
     {
       id: 'target-consumer',
       name: 'Everyday Consumer Brands',
-      role: 'How I Can Help // Social + Real Events',
+      role: 'Social & Real Events',
       period: 'OPEN TO TALK',
       brandColor: '#991B1B',
       brandAccent: '#FCA5A5',

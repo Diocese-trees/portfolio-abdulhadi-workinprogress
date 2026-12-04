@@ -33,7 +33,7 @@ export default function DiceDossierDrawer({ onRollQuote }) {
           aria-expanded={open}
         >
           <span className="dice-cube" aria-hidden="true">⚄</span>
-          <span className="mono">[ RESUMES &amp; CVs ]</span>
+          <span className="mono">Resumes &amp; CVs</span>
         </button>
       </div>
 
@@ -49,7 +49,7 @@ export default function DiceDossierDrawer({ onRollQuote }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
               <span className="tag">RESUMES &amp; CVs</span>
               <button type="button" className="ctrl-btn" onClick={() => setOpen(false)}>
-                CLOSE [ESC]
+                Close
               </button>
             </div>
 
@@ -58,13 +58,13 @@ export default function DiceDossierDrawer({ onRollQuote }) {
                 Pick a CV (.pdf) or a role resume (.pdf or .md).
               </p>
               <button type="button" className="ctrl-btn on" onClick={onRollQuote}>
-                ⚄ NEW QUOTE
+                New Quote
               </button>
             </div>
 
             {/* Section 1: CVs (PDF only) */}
             <div className="dossier-block">
-              <h4>01 // CURRICULUM VITAE (.PDF ONLY)</h4>
+              <h4>Curriculum Vitae (PDF)</h4>
               <div className="doc-list">
                 {DOSSIER_DOCS.cvs.map((cv) => (
                   <div className="doc-row" key={cv.id}>
@@ -88,7 +88,7 @@ export default function DiceDossierDrawer({ onRollQuote }) {
 
             {/* Section 2: Role-Specific Resumes (.PDF + .MD + Preview) */}
             <div className="dossier-block">
-              <h4>02 // ROLE-SPECIFIC RESUMES (.PDF &amp; .MD)</h4>
+              <h4>Role Resumes (PDF &amp; Markdown)</h4>
               <div className="doc-list">
                 {DOSSIER_DOCS.resumes.map((res) => (
                   <div className="doc-card" key={res.id}>

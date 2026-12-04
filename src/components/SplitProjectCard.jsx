@@ -142,7 +142,7 @@ export default function SplitProjectCard({ project, onOpen, kind = 'current', in
 
             <div className="visa-chip-row">
               <EmvChipSvg />
-              <span className="mono visa-tier">CARD // {lastDigits}</span>
+              <span className="mono visa-tier">NO. {lastDigits}</span>
             </div>
 
             <div>
@@ -196,7 +196,7 @@ export default function SplitProjectCard({ project, onOpen, kind = 'current', in
                 </div>
               </div>
             ) : (
-              <div className="split-action-line mono">[ TAP CARD TO FLIP ]</div>
+              <div className="split-action-line mono">Tap card to flip</div>
             )}
 
             <div className="visa-brand-mark" aria-hidden="true">
@@ -213,7 +213,7 @@ export default function SplitProjectCard({ project, onOpen, kind = 'current', in
           </div>
 
           <div className="visa-sig-row">
-            <div className="visa-sig-band mono">ABDUL HADI // MARKETER</div>
+            <div className="visa-sig-band mono">Abdul Hadi — Marketer</div>
             <div className="visa-cvv">
               <span className="mono visa-cvv-label">SEC</span>
               <span className="mono visa-cvv-code">{secCode}</span>
@@ -242,7 +242,7 @@ export default function SplitProjectCard({ project, onOpen, kind = 'current', in
                 onOpen(project);
               }}
             >
-              [ FULL DETAILS → ]
+              Full Details
             </button>
             <button
               type="button"
@@ -252,7 +252,7 @@ export default function SplitProjectCard({ project, onOpen, kind = 'current', in
                 setFlipped(false);
               }}
             >
-              [ FLIP FRONT ↺ ]
+              Flip Front
             </button>
           </div>
         </div>

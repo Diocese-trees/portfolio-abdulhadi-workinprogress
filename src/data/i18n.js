@@ -11,13 +11,13 @@ export const UI_COPY = {
   en: {
     brandName: 'ABDUL HADI',
     designation: 'Marketer',
-    dormantHint: '[ CLICK ANYWHERE TO OPEN MENU ]',
-    bootSkip: '[ SKIP ]',
+    dormantHint: 'Click anywhere to open menu',
+    bootSkip: 'Skip',
     bootSub: 'LOADING PORTFOLIO',
-    bootClick: '[ CLICK ANYWHERE TO CONTINUE ]',
-    hubEyebrow: 'PORTFOLIO // MARKETER',
+    bootClick: 'Click anywhere to continue',
+    hubEyebrow: 'Marketer Portfolio',
     hubThesis: 'I help brands grow with honest words, smart social media, and real-world events.',
-    hubPrimaryCta: 'SEE MY WORK →',
+    hubPrimaryCta: 'See My Work',
     hubSecondaryCta: 'GET IN TOUCH',
     pillars: [
       { id: 'WHO', label: 'WHO', desc: 'My story, photos & track record', subs: [['who-bio', 'My Story'], ['who-portraits', 'Photos'], ['who-creds', 'My Track Record']] },
@@ -52,7 +52,7 @@ export const UI_COPY = {
       title: 'How',
       subtitle: 'Book a quick chat, ask for a free audit, or send a note about a job or project.',
     },
-    diceBtn: '[ OPEN RESUMES & CVs ]',
-    diceClose: 'CLOSE [ESC]',
+    diceBtn: 'Resumes & CVs',
+    diceClose: 'Close',
   },
 };
