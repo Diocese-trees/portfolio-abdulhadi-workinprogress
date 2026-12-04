@@ -239,36 +239,51 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .sec-subhead { font-family: var(--dc-font-mono); font-size: 18px; margin: 28px 0 16px; display: flex; justify-content: space-between; align-items: center; }
 .split-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .split-card {
-  display: grid; grid-template-columns: 1fr 6px 1fr; min-height: 220px;
+  display: grid; grid-template-columns: 1fr 12px 1fr; min-height: 230px;
   border-radius: var(--dc-radius); overflow: hidden; border: 1px solid var(--dc-border);
   cursor: pointer; transition: transform 0.18s var(--dc-ease-snap), border-color 0.18s;
 }
-.split-card:hover { transform: translateY(-3px); border-color: var(--dc-emerald); }
+.split-card:hover { transform: translateY(-3px); border-color: var(--brand-accent, var(--dc-emerald)); }
 .split-left {
   padding: 20px; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
 }
 .split-brand-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.split-logo { width: 42px; height: 42px; object-fit: cover; border-radius: 6px; background: #FFFFFF; border: 1px solid rgba(255,255,255,0.3); }
-.split-monogram { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid; border-radius: 6px; font-family: var(--dc-font-mono); font-weight: 700; font-size: 14px; }
+.split-logo-frame {
+  width: 48px; height: 48px; padding: 5px; display: grid; place-items: center;
+  border: 1px solid rgba(255,255,255,0.22); border-radius: var(--dc-radius-sm); flex-shrink: 0;
+}
+.split-logo-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.split-monogram { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid; border-radius: var(--dc-radius-sm); font-family: var(--dc-font-mono); font-weight: 700; font-size: 14px; }
 .split-period { font-size: 10.5px; letter-spacing: 0.08em; text-align: right; }
 .split-title { font-family: var(--dc-font-mono); font-size: 18px; line-height: 1.2; color: #FFFFFF; }
 .split-role { font-family: var(--dc-font-mono); font-size: 11.5px; margin-top: 4px; }
+.split-tagline { font-size: 12px; color: rgba(255,255,255,0.8); margin-top: 6px; line-height: 1.35; }
 
 .split-seam {
-  background: repeating-linear-gradient(
-    to bottom,
-    #00FF41 0px, #00FF41 6px,
-    #030504 6px, #030504 12px,
-    #FFFFFF 12px, #FFFFFF 15px,
-    #00FF41 15px, #00FF41 21px
-  );
-  transition: filter 0.15s;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      var(--brand-accent, #00FF41) 0px, var(--brand-accent, #00FF41) 6px,
+      #040705 6px, #040705 11px,
+      var(--brand-secondary, #1E293B) 11px, var(--brand-secondary, #1E293B) 17px,
+      #00FF41 17px, #00FF41 21px,
+      #040705 21px, #040705 26px
+    );
 }
-.split-card:hover .split-seam { filter: hue-rotate(40deg) brightness(1.3); }
 
 .split-right {
-  padding: 20px; background: #040705; color: #E5E7EB;
+  padding: 20px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--brand-secondary, #040705) 32%, #040705) 0%,
+    #040705 36%
+  );
+  color: #E5E7EB;
   display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  transition: box-shadow 0.18s var(--dc-ease-snap);
+}
+.split-card:hover .split-right {
+  box-shadow: inset 0 2px 0 0 var(--brand-accent, #00FF41);
 }
 .split-right-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #00FF41; }
 .split-open { opacity: 0.75; }
@@ -278,6 +293,25 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .split-bar-track { height: 7px; background: rgba(255,255,255,0.12); overflow: hidden; }
 .split-bar-fill { height: 100%; transition: width 0.5s ease; }
 .split-action-line { font-size: 11px; color: #00FF41; letter-spacing: 0.08em; }
+
+/* ===== Modal Brand Kit Display ===== */
+.modal-logo-frame {
+  width: 64px; height: 64px; padding: 8px; display: grid; place-items: center;
+  border: 1px solid var(--dc-border-strong); border-radius: var(--dc-radius-sm);
+}
+.modal-logo-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.modal-logo-banner {
+  min-height: 68px; max-width: 240px; padding: 10px 16px; display: grid; place-items: center;
+  border: 1px solid var(--dc-border-strong); border-radius: var(--dc-radius-sm);
+}
+.modal-logo-banner img { max-height: 48px; width: auto; max-width: 100%; object-fit: contain; display: block; }
+.brand-swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.brand-swatch {
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px;
+  border: 1px solid var(--dc-border); border-radius: var(--dc-radius-sm);
+  background: var(--dc-surface); font-family: var(--dc-font-mono); font-size: 11px;
+}
+.brand-swatch-dot { width: 12px; height: 12px; border: 1px solid rgba(255,255,255,0.28); flex-shrink: 0; }
 
 /* ===== Delayed Stoic Quote ===== */
 .delayed-quote {
@@ -357,7 +391,16 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 }
 @media (max-width: 640px) {
   .split-card { grid-template-columns: 1fr; }
-  .split-seam { height: 6px; background: repeating-linear-gradient(to right, #00FF41 0px, #00FF41 6px, #030504 6px, #030504 12px); }
+  .split-seam {
+    height: 10px;
+    background: repeating-linear-gradient(
+      to right,
+      var(--brand-accent, #00FF41) 0px, var(--brand-accent, #00FF41) 8px,
+      #040705 8px, #040705 14px,
+      var(--brand-secondary, #1E293B) 14px, var(--brand-secondary, #1E293B) 22px,
+      #00FF41 22px, #00FF41 28px
+    );
+  }
   .ctrl-btn, .filter-btn { min-height: 44px; padding: 6px 9px; font-size: 10px; }
   .hide-sm { display: none; }
   .header-inner { gap: 8px; }

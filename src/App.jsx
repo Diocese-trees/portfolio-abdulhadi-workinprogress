@@ -4,7 +4,7 @@ import BootGate from './components/BootGate.jsx';
 import Preloader3D from './components/Preloader3D.jsx';
 import DelayedQuote from './components/DelayedQuote.jsx';
 import CrtKarachiMap from './components/CrtKarachiMap.jsx';
-import SplitProjectCard from './components/SplitProjectCard.jsx';
+import SplitProjectCard, { BrandMark } from './components/SplitProjectCard.jsx';
 import DiceDossierDrawer from './components/DiceDossierDrawer.jsx';
 import ProtocolContact from './components/ProtocolContact.jsx';
 import { isSafeUrl, readStorage, writeStorage } from './utils/security.js';
@@ -535,12 +535,37 @@ export default function App() {
               </button>
             </div>
 
+            <BrandMark project={activeProject} size="modal" />
+
             <div>
               <h3 style={{ fontFamily: 'var(--dc-font-mono)', fontSize: 24 }}>{activeProject.name}</h3>
               <p className="mono muted" style={{ fontSize: 13, marginTop: 4 }}>{activeProject.role}</p>
+              {activeProject.tagline && (
+                <p style={{ fontSize: 14, color: 'var(--dc-emerald)', marginTop: 6 }}>{activeProject.tagline}</p>
+              )}
             </div>
 
             <p>{activeProject.summary}</p>
+
+            {(activeProject.palette || activeProject.brandRules) && (
+              <div className="dossier-block">
+                <h4>BRAND KIT</h4>
+                {activeProject.palette && (
+                  <div className="brand-swatch-row">
+                    {activeProject.palette.map((c) => (
+                      <span className="brand-swatch" key={c.hex}>
+                        <span className="brand-swatch-dot" style={{ background: c.hex }} />
+                        <span>{c.name}</span>
+                        <span className="muted">{c.hex}</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {activeProject.brandRules && (
+                  <p style={{ fontSize: 13.5, color: 'var(--dc-muted)' }}>{activeProject.brandRules}</p>
+                )}
+              </div>
+            )}
 
             <div className="dossier-block">
               <h4>KEY POINTS</h4>
