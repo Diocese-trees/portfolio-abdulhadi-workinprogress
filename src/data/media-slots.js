@@ -8,6 +8,15 @@
  */
 
 export const MEDIA_SLOTS = {
+  codSplashVideo: {
+    id: 'COD_SPLASH_VIDEO',
+    title: 'COD Matrix Game Loading Video',
+    aspect: '16 / 9',
+    recommendedPx: '1920 × 1080 (.mp4 / .webm)',
+    expectedPath: 'public/assets/cod-splash.mp4',
+    purpose: 'Optional MP4 or WebM video played inside the COD Matrix loading screen (falls back to coded animation when empty).',
+    src: '',
+  },
   hubBanner: {
     id: 'HUB_HERO_BANNER',
     title: 'Home Widescreen Banner',

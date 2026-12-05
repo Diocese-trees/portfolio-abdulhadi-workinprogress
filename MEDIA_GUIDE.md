@@ -12,7 +12,8 @@ Every visual placeholder on the site uses `<ImageSlot>` (`src/components/ImageSl
 
 | Slot ID (`data-image-slot`) | Page & Location | Expected File Path | Aspect Ratio | Recommended Size | Purpose |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `HUB_HERO_BANNER` | Home (`HUB`), below section tiles | `public/assets/hub-banner.jpg` | `16 / 9` | `1920 × 1080` | Widescreen hero visual, campaign montage, or abstract Matrix artwork |
+| `COD_SPLASH_VIDEO` | COD Splash Loader (`CodSplashLoader.jsx`) | `public/assets/cod-splash.mp4` | `16 / 9` | `1920 × 1080 (.mp4)` | Optional video played behind the Matrix tactical loader |
+| `HUB_HERO_BANNER` | Hero / Game Menu Preview or Overview | `public/assets/hub-banner.jpg` | `16 / 9` | `1920 × 1080` | Widescreen hero visual, campaign montage, or abstract Matrix artwork |
 | `WHO_EVENT_PHOTO` | `WHO`, right column below portrait | `public/assets/who-event-photo.jpg` | `4 / 3` | `1200 × 900` | Event, stage speaking, or community leadership photo |
 | `WHO_TEAM_PHOTO` | `WHO`, right column below event photo | `public/assets/who-team-photo.jpg` | `4 / 3` | `1200 × 900` | Behind-the-scenes team or workspace photo |
 | `WHERE_KARACHI_SCENE` | `WHERE`, below links & Karachi CRT map | `public/assets/where-karachi-scene.jpg` | `16 / 9` | `1600 × 900` | Karachi city visual, workspace photo, or event venue highlight |

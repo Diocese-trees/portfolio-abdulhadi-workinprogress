@@ -1,7 +1,14 @@
 import { memo } from 'react';
 import { isSafeUrl } from '../utils/security.js';
 
-const ImageSlot = memo(function ImageSlot({ slot, compact = false }) {
+const DEFAULT_SLOT_LABELS = {
+  imagePlaceholder: 'IMAGE PLACEHOLDER',
+  ratio: 'Ratio',
+  size: 'Size',
+  path: 'Path',
+};
+
+const ImageSlot = memo(function ImageSlot({ slot, compact = false, labels = DEFAULT_SLOT_LABELS }) {
   if (!slot) return null;
   const hasImage = Boolean(slot.src) && isSafeUrl(slot.src);
 
@@ -20,8 +27,8 @@ const ImageSlot = memo(function ImageSlot({ slot, compact = false }) {
       ) : (
         <div className="image-slot-inner">
           <div className="image-slot-head">
-            <span className="image-slot-badge mono">IMAGE PLACEHOLDER</span>
-            <span className="image-slot-id mono">{slot.id}</span>
+            <span className="image-slot-badge mono">{labels.imagePlaceholder}</span>
+            <span className="image-slot-id mono" dir="ltr">{slot.id}</span>
           </div>
 
           <div className="image-slot-center">
@@ -35,9 +42,9 @@ const ImageSlot = memo(function ImageSlot({ slot, compact = false }) {
           </div>
 
           <div className="image-slot-meta mono">
-            <span>Ratio: {slot.aspect}</span>
-            <span>Size: {slot.recommendedPx}</span>
-            <span className="image-slot-code">Path: {slot.expectedPath}</span>
+            <span dir="ltr">{labels.ratio}: {slot.aspect}</span>
+            <span dir="ltr">{labels.size}: {slot.recommendedPx}</span>
+            <span className="image-slot-code" dir="ltr">{labels.path}: {slot.expectedPath}</span>
           </div>
         </div>
       )}

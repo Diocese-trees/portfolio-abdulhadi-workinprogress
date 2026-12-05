@@ -122,7 +122,7 @@ export function BrandMark({ project, size = 'card' }) {
             <rect x="9" y="7" width="6" height="26" fill="#FFFFFF" />
           </svg>
         </div>
-        {!isModal && <span className="visa-wordmark mono">{project.name.toUpperCase()}</span>}
+        {!isModal && <span className="visa-wordmark mono" dir="ltr">{project.name.toUpperCase()}</span>}
       </div>
     );
   }
@@ -157,7 +157,7 @@ export function BrandMark({ project, size = 'card' }) {
           <div className={`visa-logo-circle${project.id === 'discreet' ? ' circle-zoom' : ''}`} style={{ background: surface }}>
             <img src={project.logo} alt={`${project.name} logo`} loading="lazy" decoding="async" />
           </div>
-          <span className="visa-wordmark mono">{project.name.toUpperCase()}</span>
+          <span className="visa-wordmark mono" dir="ltr">{project.name.toUpperCase()}</span>
         </div>
       );
     }
@@ -167,17 +167,17 @@ export function BrandMark({ project, size = 'card' }) {
         <div className="visa-logo-icon" style={{ background: surface }}>
           <img src={project.logo} alt={`${project.name} logo`} loading="lazy" decoding="async" />
         </div>
-        <span className="visa-wordmark mono">{project.id === 'brandvegen' ? 'ADVEGEN' : project.name.toUpperCase()}</span>
+        <span className="visa-wordmark mono" dir="ltr">{project.id === 'brandvegen' ? 'ADVEGEN' : project.name.toUpperCase()}</span>
       </div>
     );
   }
 
   return (
     <div className="visa-logo-lockup">
-      <span className="visa-monogram-lg mono" style={{ borderColor: accent, color: accent }}>
+      <span className="visa-monogram-lg mono" style={{ borderColor: accent, color: accent }} dir="ltr">
         {project.name.slice(0, 2).toUpperCase()}
       </span>
-      {!isModal && <span className="visa-wordmark mono">{project.name.toUpperCase()}</span>}
+      {!isModal && <span className="visa-wordmark mono" dir="ltr">{project.name.toUpperCase()}</span>}
     </div>
   );
 }
@@ -216,7 +216,25 @@ function ContactlessSvg() {
   );
 }
 
-const SplitProjectCard = memo(function SplitProjectCard({ project, onOpen, kind = 'current', index = 0 }) {
+const DEFAULT_CARD_LABELS = {
+  active: 'Active',
+  completed: 'Completed',
+  open: 'Open',
+  flip: 'Flip',
+  fullDetails: 'Full Details',
+  flipFront: 'Flip Front',
+  valid: 'VALID',
+  sigName: 'Abdul Hadi — Marketer',
+};
+
+const SplitProjectCard = memo(function SplitProjectCard({
+  project,
+  onOpen,
+  onSound,
+  kind = 'current',
+  index = 0,
+  labels = DEFAULT_CARD_LABELS,
+}) {
   const [flipped, setFlipped] = useState(false);
 
   const bg = project.brandColor || '#111318';
@@ -229,11 +247,14 @@ const SplitProjectCard = memo(function SplitProjectCard({ project, onOpen, kind 
   const cardNumber = `4096  ${midDigits}  2026  ${lastDigits}`;
   const secCode = String(project.progress ?? 100).padStart(3, '0');
 
-  const statusLabel = kind === 'current' ? 'Active' : kind === 'past' ? 'Completed' : 'Open';
+  const statusLabel = kind === 'current' ? labels.active : kind === 'past' ? labels.completed : labels.open;
   const statusColor = kind === 'current' ? '#FF1E38' : kind === 'past' ? '#00FF41' : '#FFFFFF';
   const firstDetail = (project.details || [])[0];
 
-  const handleToggle = () => setFlipped((prev) => !prev);
+  const flipCard = (nextState) => {
+    setFlipped((prev) => (typeof nextState === 'boolean' ? nextState : !prev));
+    if (onSound) onSound('flip');
+  };
 
   return (
     <div className="visa-scene">
@@ -245,25 +266,30 @@ const SplitProjectCard = memo(function SplitProjectCard({ project, onOpen, kind 
           '--brand-accent': brandAccent,
           '--matrix-bleed': matrixBleed,
         }}
-        onClick={handleToggle}
-        role="button"
-        tabIndex={0}
-        aria-pressed={flipped}
-        aria-label={`${project.name} card — click to ${flipped ? 'show front' : 'flip for details'}`}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            handleToggle();
-          }
-        }}
       >
-        {/* FRONT FACE: HBL Platinum / NOMAD Physical Card Layout */}
-        <div className="visa-face visa-front" aria-hidden={flipped}>
+        {/* FRONT FACE: Clicking anywhere on card front or using the dedicated Flip button flips cleanly */}
+        <div
+          className="visa-face visa-front"
+          aria-hidden={flipped}
+          inert={flipped ? '' : undefined}
+          onClick={() => flipCard(true)}
+        >
           <CardEmbossPattern project={project} />
 
           <div className="visa-top-row">
             <BrandMark project={project} size="card" />
-            <span className="mono visa-flip-cue">Flip</span>
+            <button
+              type="button"
+              className="mono visa-flip-cue"
+              tabIndex={flipped ? -1 : 0}
+              aria-label={`${project.name}: ${labels.flip}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                flipCard(true);
+              }}
+            >
+              {labels.flip}
+            </button>
           </div>
 
           <div className="visa-chip-nfc-row">
@@ -273,16 +299,16 @@ const SplitProjectCard = memo(function SplitProjectCard({ project, onOpen, kind 
 
           <div className="visa-bottom-band">
             <div className="visa-holder-block">
-              <h3 className="visa-holder-name mono">{project.name.toUpperCase()}</h3>
+              <h3 className="visa-holder-name mono" dir="ltr">{project.name.toUpperCase()}</h3>
               <p className="visa-holder-role mono">{project.role}</p>
             </div>
 
             <div className="visa-network-block">
-              <div className="visa-brand-mark" aria-hidden="true">
+              <div className="visa-brand-mark" aria-hidden="true" dir="ltr">
                 <span className="visa-slash" />
                 <span className="mono">MATRIX</span>
               </div>
-              <span className="mono visa-subtier">
+              <span className="mono visa-subtier" dir="ltr">
                 <span className="visa-status-dot" style={{ background: statusColor }} />
                 {typeof project.progress === 'number' ? `${project.progress}% ${statusLabel}` : statusLabel}
               </span>
@@ -302,15 +328,20 @@ const SplitProjectCard = memo(function SplitProjectCard({ project, onOpen, kind 
           )}
         </div>
 
-        {/* BACK FACE: Magnetic Stripe, SEC Code, Number & Full Details */}
-        <div className="visa-face visa-back" aria-hidden={!flipped}>
+        {/* BACK FACE */}
+        <div
+          className="visa-face visa-back"
+          aria-hidden={!flipped}
+          inert={!flipped ? '' : undefined}
+          onClick={() => flipCard(false)}
+        >
           <div className="visa-magstripe">
             <div className="visa-mag-redline" />
           </div>
 
           <div className="visa-sig-row">
-            <div className="visa-sig-band mono">Abdul Hadi — Marketer</div>
-            <div className="visa-cvv">
+            <div className="visa-sig-band mono">{labels.sigName}</div>
+            <div className="visa-cvv" dir="ltr">
               <span className="mono visa-cvv-label">SEC</span>
               <span className="mono visa-cvv-code">{secCode}</span>
             </div>
@@ -318,11 +349,11 @@ const SplitProjectCard = memo(function SplitProjectCard({ project, onOpen, kind 
 
           <div className="visa-back-body">
             <div className="visa-back-title-row">
-              <span className="mono" style={{ color: '#FFFFFF', fontSize: 12, fontWeight: 700, letterSpacing: '0.08em' }}>
+              <span className="mono" dir="ltr" style={{ color: '#FFFFFF', fontSize: 12, fontWeight: 700, letterSpacing: '0.08em' }}>
                 {cardNumber}
               </span>
-              <span className="mono" style={{ color: '#9CA3AF', fontSize: 11 }}>
-                VALID {project.period}
+              <span className="mono" dir="ltr" style={{ color: '#9CA3AF', fontSize: 11 }}>
+                {labels.valid} {project.period}
               </span>
             </div>
             <p className="visa-back-summary">{project.summary}</p>
@@ -333,22 +364,24 @@ const SplitProjectCard = memo(function SplitProjectCard({ project, onOpen, kind 
             <button
               type="button"
               className="visa-action-btn primary mono"
+              tabIndex={flipped ? 0 : -1}
               onClick={(e) => {
                 e.stopPropagation();
                 onOpen(project);
               }}
             >
-              Full Details
+              {labels.fullDetails}
             </button>
             <button
               type="button"
               className="visa-action-btn ghost mono"
+              tabIndex={flipped ? 0 : -1}
               onClick={(e) => {
                 e.stopPropagation();
-                setFlipped(false);
+                flipCard(false);
               }}
             >
-              Flip Front
+              {labels.flipFront}
             </button>
           </div>
         </div>

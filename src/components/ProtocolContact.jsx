@@ -4,7 +4,7 @@ import { isSafeUrl, isValidEmail, stripControl } from '../utils/security.js';
 
 const COOLDOWN_MS = 30000;
 
-export default function ProtocolContact({ preselectedOffer = '', prefilledMessage = '' }) {
+export default function ProtocolContact({ preselectedOffer = '', prefilledMessage = '', copy }) {
   const mountedAt = useRef(Date.now());
   const lastSentAt = useRef(0);
   const [copied, setCopied] = useState(false);
@@ -99,30 +99,30 @@ export default function ProtocolContact({ preselectedOffer = '', prefilledMessag
   return (
     <div className="g2">
       <div id="how-comms" className="surface-panel card">
-        <span className="tag">HOW I WORK</span>
-        <h3>Simple Rules for Working Together</h3>
+        <span className="tag">{copy.howWorkTag}</span>
+        <h3>{copy.howWorkTitle}</h3>
         <div className="signal-kv" style={{ marginTop: 6 }}>
-          <div><span>WORK STYLE</span><b>{IDENTITY.howIWork.style}</b></div>
-          <div><span>MESSAGES</span><b>{IDENTITY.howIWork.messageRule}</b></div>
-          <div><span>CALLS</span><b>{IDENTITY.howIWork.meetingRule}</b></div>
-          <div><span>BEST HOURS</span><b>{IDENTITY.howIWork.bestHoursPKT.join(' / ')}</b></div>
+          <div><span>{copy.workStyleLabel}</span><b>{IDENTITY.howIWork.style}</b></div>
+          <div><span>{copy.messagesLabel}</span><b>{IDENTITY.howIWork.messageRule}</b></div>
+          <div><span>{copy.callsLabel}</span><b>{IDENTITY.howIWork.meetingRule}</b></div>
+          <div><span>{copy.hoursLabel}</span><b dir="ltr">{IDENTITY.howIWork.bestHoursPKT.join(' / ')}</b></div>
         </div>
 
         <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid var(--dc-border)' }}>
-          <p className="label" style={{ marginBottom: 8 }}>EMAIL &amp; LINKS</p>
+          <p className="label" style={{ marginBottom: 8 }}>{copy.emailLinksLabel}</p>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-            <a className="mono" href={`mailto:${IDENTITY.email}`} style={{ fontSize: 15 }}>
+            <a className="mono" href={`mailto:${IDENTITY.email}`} dir="ltr" style={{ fontSize: 15 }}>
               {IDENTITY.email}
             </a>
             <button type="button" className="ctrl-btn on" onClick={copyEmail}>
-              {copied ? 'COPIED ✓' : 'COPY EMAIL'}
+              {copied ? copy.copied : copy.copyEmail}
             </button>
           </div>
           <div className="chips" style={{ marginTop: 14 }}>
             {IDENTITY.socials
               .filter((s) => isSafeUrl(s.url))
               .map((s) => (
-                <a className="chip" key={s.label} href={s.url} target="_blank" rel="noopener noreferrer">
+                <a className="chip" key={s.label} href={s.url} target="_blank" rel="noopener noreferrer" dir="ltr">
                   {s.label}: {s.handle}
                 </a>
               ))}
@@ -131,10 +131,10 @@ export default function ProtocolContact({ preselectedOffer = '', prefilledMessag
       </div>
 
       <div className="surface-panel card">
-        <span className="tag">CONTACT FORM</span>
-        <h3>Send Me a Message</h3>
+        <span className="tag">{copy.formTag}</span>
+        <h3>{copy.formTitle}</h3>
         <div className="filter-row" style={{ marginTop: 4 }}>
-          {['Discovery Call', 'Free Social Media Audit', 'Free Marketing Audit', 'Job or Project'].map((opt) => (
+          {copy.subjects.map((opt) => (
             <button
               type="button"
               key={opt}
@@ -147,25 +147,26 @@ export default function ProtocolContact({ preselectedOffer = '', prefilledMessag
         </div>
         <form className="form" onSubmit={onSubmit} noValidate>
           <label>
-            Your Name
-            <input value={form.name} onChange={set('name')} maxLength={100} required autoComplete="name" placeholder="Your name" />
+            {copy.nameLabel}
+            <input value={form.name} onChange={set('name')} maxLength={100} required autoComplete="name" placeholder={copy.namePlaceholder} />
           </label>
           <label>
-            Your Email
-            <input type="email" value={form.email} onChange={set('email')} maxLength={200} required autoComplete="email" placeholder="you@example.com" />
+            {copy.emailLabel}
+            <input type="email" value={form.email} onChange={set('email')} maxLength={200} required autoComplete="email" dir="ltr" placeholder={copy.emailPlaceholder} />
           </label>
           <label>
-            What Is This About?
-            <input value={form.subject} onChange={set('subject')} maxLength={160} placeholder="e.g. Free Social Media Audit" />
+            {copy.subjectLabel}
+            <input value={form.subject} onChange={set('subject')} maxLength={160} placeholder={copy.subjectPlaceholder} />
           </label>
           <label>
-            Your Message
-            <textarea value={form.message} onChange={set('message')} maxLength={3000} required placeholder="Tell me what you need help with and your timeline." />
+            {copy.messageLabel}
+            <textarea value={form.message} onChange={set('message')} maxLength={3000} required placeholder={copy.messagePlaceholder} />
           </label>
           <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.company} onChange={set('company')} name="company" />
           <button className="btn btn-signal" type="submit" disabled={status.state === 'sending'} style={{ justifyContent: 'center' }}>
-            {status.state === 'sending' ? 'Sending...' : 'Send Message'}
+            {status.state === 'sending' ? copy.sendingBtn : copy.sendBtn}
           </button>
+          <p className="muted" style={{ fontSize: 12.5 }}>{copy.privacyNote}</p>
           {status.msg && <div className={`form-msg ${status.state}`} role="status">{status.msg}</div>}
         </form>
       </div>
