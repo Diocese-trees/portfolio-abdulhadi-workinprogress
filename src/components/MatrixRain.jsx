@@ -3,20 +3,13 @@ import { useEffect, useRef } from 'react';
 const GLYPHS =
   'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
-const DEPTH_LAYERS = [
-  { size: 10, speed: 0.55, alpha: 0.35 },
-  { size: 15, speed: 0.9, alpha: 0.65 },
-  { size: 22, speed: 1.35, alpha: 0.95 },
-];
+const randomGlyph = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
 
 export default function MatrixRain({
   enabled = true,
   theme = 'dark',
   speed = 1,
   zoom = 1,
-  direction = 'down',
-  waveX = false,
-  waveY = false,
   color = '#00FF41',
 }) {
   const ref = useRef(null);
@@ -27,39 +20,51 @@ export default function MatrixRain({
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const ctx = canvas.getContext('2d');
+    if (!ctx) return undefined;
+
+    const fontSize = Math.max(12, Math.round(16 * zoom));
+    const colStep = Math.round(fontSize * 1.18);
+    const rowStep = Math.round(fontSize * 1.22);
+
     let width = 0;
     let height = 0;
-    let streams = [];
+    let maxRows = 0;
+    let columns = [];
     let raf = 0;
     let last = 0;
-    let tick = 0;
 
-    const buildStreams = () => {
-      streams = [];
-      DEPTH_LAYERS.forEach((layer) => {
-        const fontSize = Math.max(8, Math.round(layer.size * zoom));
-        const isHoriz = direction === 'left' || direction === 'right';
-        const span = isHoriz ? height : width;
-        const count = Math.max(8, Math.floor(span / (fontSize * 1.35)));
-        for (let i = 0; i < count; i += 1) {
-          const lane = i * fontSize * 1.35 + (Math.random() * fontSize * 0.4);
-          const maxAxis = isHoriz ? width : height;
-          streams.push({
-            lane,
-            pos: Math.random() * maxAxis,
-            fontSize,
-            speed: layer.speed * (0.85 + Math.random() * 0.45),
-            alpha: layer.alpha,
-            phase: Math.random() * Math.PI * 2,
-          });
-        }
-      });
+    const buildColumns = () => {
+      const count = Math.max(8, Math.floor(width / colStep));
+      maxRows = Math.max(12, Math.ceil(height / rowStep));
+      columns = [];
+      for (let i = 0; i < count; i += 1) {
+        const trailLen = 10 + Math.floor(Math.random() * 13); // 10..22
+        const headRow = Math.random() * (maxRows + 12);
+        const chars = Array.from({ length: trailLen }, randomGlyph);
+        columns.push({
+          x: i * colStep + 2,
+          headRow,
+          lastHeadInt: Math.floor(headRow),
+          trailLen,
+          speed: 0.28 + Math.random() * 0.34,
+          brightness: 0.55 + Math.random() * 0.45,
+          chars,
+        });
+      }
     };
 
     const resize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      buildStreams();
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width > 0 ? rect.width : window.innerWidth;
+      height = rect.height > 0 ? rect.height : window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.textBaseline = 'top';
+      ctx.font = `600 ${fontSize}px "JetBrains Mono", monospace`;
+      buildColumns();
     };
 
     resize();
@@ -67,61 +72,58 @@ export default function MatrixRain({
 
     const draw = (now) => {
       if (!reduced) raf = requestAnimationFrame(draw);
-      if (!reduced && (document.hidden || now - last < 34)) return; // ~30 fps cap
+      if (!reduced && (document.hidden || now - last < 34)) return;
       last = now;
-      tick += 0.06;
 
-      // Smooth fade trail adapted to dark or white mode
-      ctx.fillStyle = theme === 'light' ? 'rgba(255, 255, 255, 0.14)' : 'rgba(0, 0, 0, 0.09)';
-      ctx.fillRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
+      ctx.font = `600 ${fontSize}px "JetBrains Mono", monospace`;
+      ctx.textBaseline = 'top';
 
-      for (let i = 0; i < streams.length; i += 1) {
-        const s = streams[i];
-        const char = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-        const step = s.fontSize * 0.52 * s.speed * speed;
-        const wOffX = waveX ? Math.sin(tick + s.phase) * s.fontSize * 0.7 : 0;
-        const wOffY = waveY ? Math.cos(tick + s.phase) * s.fontSize * 0.7 : 0;
+      const trailColor = theme === 'light' && color === '#00FF41' ? '#047857' : color;
+      const headColor = theme === 'light' ? '#0B0F0D' : '#FFFFFF';
 
-        let x = s.lane + wOffX;
-        let y = s.pos + wOffY;
+      for (let i = 0; i < columns.length; i += 1) {
+        const col = columns[i];
+        if (!reduced) {
+          col.headRow += col.speed * speed;
+        }
+        const headInt = Math.floor(col.headRow);
 
-        if (direction === 'up') {
-          y = height - s.pos + wOffY;
-        } else if (direction === 'right') {
-          x = s.pos + wOffX;
-          y = s.lane + wOffY;
-        } else if (direction === 'left') {
-          x = width - s.pos + wOffX;
-          y = s.lane + wOffY;
+        while (col.lastHeadInt < headInt) {
+          col.chars.pop();
+          col.chars.unshift(randomGlyph());
+          col.lastHeadInt += 1;
         }
 
-        ctx.font = `600 ${s.fontSize}px "JetBrains Mono", monospace`;
+        if (!reduced && Math.random() < 0.08 && col.trailLen > 2) {
+          const mutIdx = 1 + Math.floor(Math.random() * (col.trailLen - 1));
+          col.chars[mutIdx] = randomGlyph();
+        }
 
-        // Leading glyph
-        ctx.globalAlpha = Math.min(1, s.alpha + 0.15);
-        ctx.fillStyle = theme === 'light' ? '#0B0F0D' : '#FFFFFF';
-        ctx.fillText(char, x, y);
+        for (let t = 0; t < col.trailLen; t += 1) {
+          const y = (headInt - t) * rowStep;
+          if (y < -rowStep || y > height) continue;
 
-        // Trailing colored glyph right behind head
-        const trailChar = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-        ctx.globalAlpha = s.alpha;
-        ctx.fillStyle = theme === 'light' && color === '#00FF41' ? '#047857' : color;
-        if (direction === 'down') ctx.fillText(trailChar, x, y - s.fontSize);
-        else if (direction === 'up') ctx.fillText(trailChar, x, y + s.fontSize);
-        else if (direction === 'right') ctx.fillText(trailChar, x - s.fontSize, y);
-        else ctx.fillText(trailChar, x + s.fontSize, y);
+          if (t === 0) {
+            ctx.globalAlpha = col.brightness;
+            ctx.fillStyle = headColor;
+          } else {
+            ctx.globalAlpha = col.brightness * (1 - t / col.trailLen) * 0.85;
+            ctx.fillStyle = trailColor;
+          }
+          ctx.fillText(col.chars[t], col.x, y);
+        }
 
-        s.pos += step;
-        const limit = direction === 'left' || direction === 'right' ? width + s.fontSize * 4 : height + s.fontSize * 4;
-        if (s.pos > limit && Math.random() > 0.92) {
-          s.pos = -s.fontSize * 2;
+        if (headInt - col.trailLen > maxRows) {
+          col.headRow = -Math.random() * 8;
+          col.lastHeadInt = Math.floor(col.headRow);
         }
       }
       ctx.globalAlpha = 1;
     };
 
     if (reduced) {
-      for (let f = 0; f < 6; f += 1) draw(performance.now() + f * 40);
+      draw(performance.now());
       return () => window.removeEventListener('resize', resize);
     }
 
@@ -130,7 +132,7 @@ export default function MatrixRain({
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
     };
-  }, [enabled, theme, speed, zoom, direction, waveX, waveY, color]);
+  }, [enabled, theme, speed, zoom, color]);
 
   if (!enabled) return null;
   return <canvas ref={ref} className="matrix-canvas" aria-hidden="true" />;
