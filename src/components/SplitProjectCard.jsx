@@ -91,6 +91,19 @@ function CardEmbossPattern({ project }) {
     );
   }
 
+  if (id === 'mamas-nuggets') {
+    return (
+      <svg className="visa-emboss" viewBox="0 0 260 170" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+        <g fill="#FBBF24">
+          <polygon points="212,12 216,24 228,28 216,32 212,44 208,32 196,28 208,24" opacity="0.18" />
+          <polygon points="242,46 244,54 252,56 244,58 242,66 240,58 232,56 240,54" opacity="0.14" />
+          <polygon points="184,48 186,54 192,56 186,58 184,64 182,58 176,56 182,54" opacity="0.12" />
+        </g>
+        <path d="M148 16 C184 36, 220 12, 256 32" fill="none" stroke="#FEF3C7" strokeWidth="5" strokeLinecap="round" opacity="0.10" />
+      </svg>
+    );
+  }
+
   return (
     <svg className="visa-emboss" viewBox="0 0 260 170" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
       <polygon points="150,0 190,0 170,35" fill="#FFFFFF" opacity="0.10" />

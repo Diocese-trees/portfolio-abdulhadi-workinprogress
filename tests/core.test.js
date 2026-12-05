@@ -28,11 +28,13 @@ describe('Portfolio business logic & data', () => {
     }
   });
 
-  it('includes 8 ongoing projects with Alfaaz Commons and Abdul Hadi pinned at 200%', () => {
-    expect(WHEN_DATA.currentProjects.length).toBe(8);
+  it('includes 9 ongoing projects with Alfaaz Commons, Mama\'s Nuggets (100%), and Abdul Hadi pinned at 200%', () => {
+    expect(WHEN_DATA.currentProjects.length).toBe(9);
     const alfaaz = WHEN_DATA.currentProjects.find((p) => p.id === 'alfaaz-commons');
+    const mamas = WHEN_DATA.currentProjects.find((p) => p.id === 'mamas-nuggets');
     const abdul = WHEN_DATA.currentProjects.find((p) => p.id === 'abdul-hadi');
     expect(alfaaz).toBeTruthy();
+    expect(mamas.progress).toBe(100);
     expect(abdul.progress).toBe(200);
   });
 });
