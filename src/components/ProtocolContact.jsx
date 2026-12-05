@@ -4,7 +4,7 @@ import { isSafeUrl, isValidEmail, stripControl } from '../utils/security.js';
 
 const COOLDOWN_MS = 30000;
 
-export default function ProtocolContact({ preselectedOffer = '' }) {
+export default function ProtocolContact({ preselectedOffer = '', prefilledMessage = '' }) {
   const mountedAt = useRef(Date.now());
   const lastSentAt = useRef(0);
   const [copied, setCopied] = useState(false);
@@ -12,7 +12,7 @@ export default function ProtocolContact({ preselectedOffer = '' }) {
     name: '',
     email: '',
     subject: preselectedOffer || '',
-    message: '',
+    message: prefilledMessage || '',
     company: '',
   });
   const [status, setStatus] = useState({ state: 'idle', msg: '' });

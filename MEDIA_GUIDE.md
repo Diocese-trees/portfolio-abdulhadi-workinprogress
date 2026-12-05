@@ -18,5 +18,7 @@ Every visual placeholder on the site uses `<ImageSlot>` (`src/components/ImageSl
 | `WHERE_KARACHI_SCENE` | `WHERE`, below links & Karachi CRT map | `public/assets/where-karachi-scene.jpg` | `16 / 9` | `1600 × 900` | Karachi city visual, workspace photo, or event venue highlight |
 | `WHEN_SAMPLE_VISUAL_1` | `WHEN`, Campaign & Sample Visuals (left) | `public/assets/when-sample-1.jpg` | `16 / 9` | `1600 × 900` | Featured campaign visual, reel cover, or social post grid |
 | `WHEN_SAMPLE_VISUAL_2` | `WHEN`, Campaign & Sample Visuals (right) | `public/assets/when-sample-2.jpg` | `16 / 9` | `1600 × 900` | Second campaign highlight, event banner, or ad creative sample |
+| `WHEN_VIDEO_REEL` | `WHEN`, Video & Reel Highlights (left) | `public/assets/hvp-viral-reel-cover.jpg` | `16 / 9` | `1280 × 720` | Thumbnail or preview frame for the 1st Place 2025 HVP Viral Reel |
+| `WHEN_VIDEO_AIFILM` | `WHEN`, Video & Reel Highlights (right) | `public/assets/absolutely-ai-film-cover.jpg` | `16 / 9` | `1280 × 720` | Still frame or poster for the 60s AI short film (Absolutely AI) |
 | `HOW_AUDIT_SAMPLE` | `HOW`, below contact & work info grid | `public/assets/how-audit-sample.jpg` | `16 / 9` | `1600 × 900` | Example screenshot of a 48-hour social audit, discovery call deck, or client result |
 | `PROJECT_<ID>_PREVIEW` | `WHEN` Project Detail Modal (`activeProject`) | `public/assets/projects/<id>-preview.jpg` | `16 / 9` | `1280 × 720` | Campaign screenshot, event poster, or work sample for that specific project (`previewImage` in `portfolio-registry.js`) |

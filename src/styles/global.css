@@ -490,6 +490,44 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .footer { padding: 26px 0 84px; border-top: 1px solid var(--dc-border); font-family: var(--dc-font-mono); font-size: 12px; color: var(--dc-muted); margin-top: auto; }
 .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
 
+/* ===== Before & After Teardowns & 60s Brand Checkup ===== */
+.teardown-card { gap: 14px; }
+.teardown-step {
+  padding-top: 10px;
+  border-top: 1px solid var(--dc-border);
+  display: grid;
+  gap: 4px;
+}
+.teardown-step.result { border-top-color: var(--dc-emerald); }
+.teardown-label { font-size: 10.5px; letter-spacing: 0.12em; color: var(--dc-muted); }
+.teardown-step.result .teardown-label { color: var(--dc-emerald); }
+
+.checkup-box { gap: 16px; }
+.checkup-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.checkup-score-badge {
+  display: grid; justify-items: center; padding: 10px 16px;
+  border: 1px solid var(--dc-border-strong); border-radius: var(--dc-radius-sm);
+  background: var(--dc-surface-2); min-width: 92px;
+}
+.checkup-score-num { font-size: 22px; font-weight: 700; line-height: 1.1; }
+.checkup-bar-track { height: 7px; background: var(--dc-surface-2); border: 1px solid var(--dc-border); overflow: hidden; }
+.checkup-bar-fill { height: 100%; transition: width 0.25s ease, background-color 0.25s ease; }
+.checkup-list { display: grid; gap: 10px; }
+.checkup-item {
+  display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px;
+  border: 1px solid var(--dc-border); border-radius: var(--dc-radius-sm);
+  background: var(--dc-surface-2); cursor: pointer; font-size: 15px; transition: border-color 0.15s;
+}
+.checkup-item:hover, .checkup-item.checked { border-color: var(--dc-emerald); }
+.checkup-item input[type='checkbox'] {
+  width: 18px; height: 18px; margin-top: 3px; accent-color: var(--dc-emerald); flex-shrink: 0; cursor: pointer;
+}
+.checkup-footer { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+[dir='rtl'] .lang-menu { right: auto; left: 0; }
+[dir='rtl'] .dq-inner { border-left: 1px solid var(--dc-border); border-right: 3px solid var(--dc-emerald); }
+[dir='rtl'] .boot-quote { border-left: 0; padding-left: 0; border-right: 2px solid #00FF41; padding-right: 18px; }
+
 @media (max-width: 960px) {
   .pillar-nav { display: none; }
   .burger { display: grid; }

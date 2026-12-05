@@ -8,6 +8,8 @@ import SplitProjectCard, { BrandMark } from './components/SplitProjectCard.jsx';
 import DiceDossierDrawer from './components/DiceDossierDrawer.jsx';
 import ProtocolContact from './components/ProtocolContact.jsx';
 import ImageSlot from './components/ImageSlot.jsx';
+import TeardownGrid from './components/TeardownGrid.jsx';
+import BrandCheckup from './components/BrandCheckup.jsx';
 import { MEDIA_SLOTS, buildProjectPreviewSlot } from './data/media-slots.js';
 import { isSafeUrl, readStorage, writeStorage } from './utils/security.js';
 import { LANGUAGES, UI_COPY } from './data/i18n.js';
@@ -37,6 +39,7 @@ export default function App() {
   });
 
   const [theme, setTheme] = useState(() => readStorage('ah_theme', 'light'));
+  const [lang, setLang] = useState(() => readStorage('ah_lang', 'en'));
   const [langOpen, setLangOpen] = useState(false);
   const [hubAwake, setHubAwake] = useState(() => readStorage('ah_theme', 'light') === 'dark');
   const [idlePulse, setIdlePulse] = useState(false);
@@ -45,8 +48,15 @@ export default function App() {
   const [quote, setQuote] = useState(() => STOIC_QUOTES[1]);
   const [activeProject, setActiveProject] = useState(null);
   const [preselectedSubject, setPreselectedSubject] = useState('Discovery Call');
+  const [prefilledMessage, setPrefilledMessage] = useState('');
 
-  const t = UI_COPY.en;
+  const t = UI_COPY[lang] || UI_COPY.en;
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
+    writeStorage('ah_lang', lang);
+  }, [lang]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -171,7 +181,7 @@ export default function App() {
                   aria-expanded={langOpen}
                   aria-label="Language options"
                 >
-                  Language: EN
+                  Language: {lang.toUpperCase()}
                 </button>
                 {langOpen && (
                   <div className="lang-menu" role="menu">
@@ -179,12 +189,15 @@ export default function App() {
                       <button
                         key={l.code}
                         type="button"
-                        className={`lang-opt${l.ready ? ' active' : ''}`}
+                        className={`lang-opt${lang === l.code ? ' active' : ''}`}
                         disabled={!l.ready}
-                        onClick={() => setLangOpen(false)}
+                        onClick={() => {
+                          if (l.ready) setLang(l.code);
+                          setLangOpen(false);
+                        }}
                       >
                         <span>{l.name}</span>
-                        <span>{l.ready ? 'ACTIVE' : 'SOON'}</span>
+                        <span>{lang === l.code ? 'ACTIVE' : l.ready ? 'SELECT' : 'SOON'}</span>
                       </button>
                     ))}
                   </div>
@@ -240,7 +253,16 @@ export default function App() {
               <span className="label" style={{ display: 'block', marginBottom: 8 }}>LANGUAGE</span>
               <div className="filter-row">
                 {LANGUAGES.map((l) => (
-                  <button key={l.code} type="button" className={`filter-btn${l.ready ? ' on' : ''}`} disabled={!l.ready}>
+                  <button
+                    key={l.code}
+                    type="button"
+                    className={`filter-btn${lang === l.code ? ' on' : ''}`}
+                    disabled={!l.ready}
+                    onClick={() => {
+                      if (l.ready) setLang(l.code);
+                      setMenuOpen(false);
+                    }}
+                  >
                     {l.name}
                   </button>
                 ))}
@@ -489,6 +511,21 @@ export default function App() {
                     <ImageSlot slot={MEDIA_SLOTS.whenSample2} />
                   </div>
 
+                  <div id="when-teardowns" className="sec-subhead" style={{ marginTop: 42 }}>
+                    <span>BEFORE &amp; AFTER TEARDOWNS</span>
+                    <span className="label">CASE PROOF</span>
+                  </div>
+                  <TeardownGrid />
+
+                  <div id="when-videos" className="sec-subhead" style={{ marginTop: 42 }}>
+                    <span>VIDEO &amp; REEL HIGHLIGHTS</span>
+                    <span className="label">IMAGE SLOTS</span>
+                  </div>
+                  <div className="g2">
+                    <ImageSlot slot={MEDIA_SLOTS.whenVideoReel} />
+                    <ImageSlot slot={MEDIA_SLOTS.whenVideoAiFilm} />
+                  </div>
+
                   <div id="when-past" className="sec-subhead" style={{ marginTop: 42 }}>
                     <span>{t.when.pastHead} ({WHEN_DATA.pastProjects.length})</span>
                   </div>
@@ -524,8 +561,21 @@ export default function App() {
 
               <section className="section" style={{ paddingTop: 0 }}>
                 <div className="container">
+                  <BrandCheckup
+                    onSendGaps={(gapsMsg) => {
+                      setPreselectedSubject('Free Marketing Audit');
+                      setPrefilledMessage(gapsMsg);
+                      requestAnimationFrame(() => {
+                        document.getElementById('how-form')?.scrollIntoView({ behavior: 'smooth' });
+                      });
+                    }}
+                  />
                   <div id="how-form">
-                    <ProtocolContact key={preselectedSubject} preselectedOffer={preselectedSubject} />
+                    <ProtocolContact
+                      key={`${preselectedSubject}-${prefilledMessage}`}
+                      preselectedOffer={preselectedSubject}
+                      prefilledMessage={prefilledMessage}
+                    />
                   </div>
                   <div style={{ marginTop: 24 }}>
                     <ImageSlot slot={MEDIA_SLOTS.howBanner} />

@@ -1,9 +1,8 @@
-// Future-ready localization dictionary.
-// To add Urdu ('ur') or Arabic ('ar'), copy `en`, translate the strings, and set `ready: true`.
+// Localization dictionary (English + Urdu RTL).
 
 export const LANGUAGES = [
-  { code: 'en', label: 'EN', name: 'English (Simple)', ready: true },
-  { code: 'ur', label: 'UR', name: 'Urdu (Coming Soon)', ready: false },
+  { code: 'en', label: 'EN', name: 'English', ready: true },
+  { code: 'ur', label: 'UR', name: 'اردو (Urdu)', ready: true },
   { code: 'ar', label: 'AR', name: 'Arabic (Coming Soon)', ready: false },
 ];
 
@@ -41,7 +40,7 @@ export const UI_COPY = {
     when: {
       eyebrow: 'MY WORK & PROJECTS',
       title: 'When',
-      subtitle: 'What I am building right now, work I have already finished, and brands I would love to help. Click any card to read more.',
+      subtitle: 'What I am building right now, work I have already finished, and brands I would love to help. Click any card to flip it.',
       currentHead: "WHAT I'M BUILDING NOW",
       currentSub: '7 ONGOING PROJECTS',
       pastHead: "WORK I'VE DONE",
@@ -50,9 +49,56 @@ export const UI_COPY = {
     how: {
       eyebrow: 'WORK WITH ME',
       title: 'How',
-      subtitle: 'Book a quick chat, ask for a free audit, or send a note about a job or project.',
+      subtitle: 'Book a quick chat, run a 60-second checkup, or send a note about a job or project.',
     },
     diceBtn: 'Resumes & CVs',
     diceClose: 'Close',
+  },
+  ur: {
+    brandName: 'عبدالہادی',
+    designation: 'مارکیٹر',
+    dormantHint: 'مینو کھولنے کے لیے کہیں بھی کلک کریں',
+    bootSkip: 'آگے بڑھیں',
+    bootSub: 'پورٹ فولیو لوڈ ہو رہا ہے',
+    bootClick: 'جاری رکھنے کے لیے کلک کریں',
+    hubEyebrow: 'مارکیٹر پورٹ فولیو',
+    hubThesis: 'میں سادہ الفاظ، سوشل میڈیا اور حقیقی ایونٹس کے ذریعے برانڈز کو آگے بڑھنے میں مدد دیتا ہوں۔',
+    hubPrimaryCta: 'میرا کام دیکھیں',
+    hubSecondaryCta: 'رابطہ کریں',
+    pillars: [
+      { id: 'WHO', label: 'کون', desc: 'میرا تعارف، تصاویر اور ریکارڈ', subs: [['who-bio', 'میری کہانی'], ['who-portraits', 'تصاویر'], ['who-creds', 'اہم کامیابیاں']] },
+      { id: 'WHERE', label: 'کہاں', desc: 'میرے لنکس اور کراچی نقشہ', subs: [['where-links', 'سوشل لنکس'], ['where-crt', 'کراچی لائیو نقشہ']] },
+      { id: 'WHEN', label: 'کب', desc: 'جاری منصوبے، پچھلا کام اور برانڈز', subs: [['when-current', 'جاری منصوبے (7)'], ['when-past', 'مکمل شدہ کام'], ['when-target', 'ہدف برانڈز']] },
+      { id: 'HOW', label: 'کیسے', desc: 'کام کا طریقہ اور پیغام بھیجیں', subs: [['how-form', 'پیغام بھیجیں'], ['how-comms', 'ای میل اور لنکس']] },
+    ],
+    who: {
+      eyebrow: 'میرا تعارف',
+      title: 'کون',
+      bioTag: 'میری کہانی',
+      credsLabel: 'میرا ریکارڈ',
+    },
+    where: {
+      eyebrow: 'مجھ سے کہاں ملیں',
+      title: 'کہاں',
+      subtitle: 'کراچی، پاکستان میں مقیم — دنیا بھر کی ٹیموں کے ساتھ کام۔',
+      linksTag: 'میرے لنکس',
+      linksTitle: 'آن لائن موجودگی',
+    },
+    when: {
+      eyebrow: 'میرا کام اور منصوبے',
+      title: 'کب',
+      subtitle: 'جاری منصوبے، مکمل شدہ کام اور وہ برانڈز جن کی میں مدد کرنا چاہتا ہوں۔ پلٹنے کے لیے کارڈ پر کلک کریں۔',
+      currentHead: 'موجودہ منصوبے',
+      currentSub: '7 جاری منصوبے',
+      pastHead: 'پچھلا کام',
+      targetHead: 'جن برانڈز کے ساتھ کام کرنا چاہتا ہوں',
+    },
+    how: {
+      eyebrow: 'میرے ساتھ کام کریں',
+      title: 'کیسے',
+      subtitle: 'کال بک کریں، 60 سیکنڈ برانڈ چیک اپ کریں، یا پروجیکٹ کے لیے پیغام بھیجیں۔',
+    },
+    diceBtn: 'ریزیومے اور سی وی',
+    diceClose: 'بند کریں',
   },
 };

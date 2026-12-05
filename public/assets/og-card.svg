@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#000000" />
+  <rect x="32" y="32" width="1136" height="566" fill="#050806" stroke="#00FF41" stroke-width="2" />
+  <rect x="64" y="64" width="14" height="14" fill="#00FF41" />
+  <text x="92" y="77" fill="#00FF41" font-family="monospace" font-size="18" font-weight="700" letter-spacing="3">
+    MARKETER PORTFOLIO · KARACHI, PAKISTAN
+  </text>
+  <text x="64" y="250" fill="#FFFFFF" font-family="monospace" font-size="78" font-weight="700">
+    Abdul Hadi Lakhpatwala
+  </text>
+  <text x="64" y="320" fill="#A3B3A8" font-family="sans-serif" font-size="32">
+    Clear words, smart social media, and real-world events.
+  </text>
+  <line x1="64" y1="390" x2="1136" y2="390" stroke="#1F2937" stroke-width="2" />
+  <text x="64" y="455" fill="#00FF41" font-family="monospace" font-size="26" font-weight="700">
+    3+ Years Experience   ·   31,000+ Organic Views   ·   700+ Event Signups
+  </text>
+  <text x="64" y="540" fill="#9CA3AF" font-family="monospace" font-size="20">
+    Brandvegen · Emplowise · Emplowstart · The Creative Nexus · ELITE · DISCREET
+  </text>
+</svg>

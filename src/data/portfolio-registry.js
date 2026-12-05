@@ -481,3 +481,30 @@ export const FREE_RESOURCES = [
     targetSubject: 'Free Marketing Audit',
   },
 ];
+
+export const TEARDOWNS = [
+  {
+    id: 'td-content-kitchen',
+    project: 'Content Kitchen',
+    tag: 'SHORT-FORM VIDEO',
+    before: 'Brand-new channel with slow openings and low early watch time.',
+    changed: 'Tested sharper 3-second video hooks and cleaned up the social bio and link flow.',
+    result: '11,000+ real organic views with zero ad spend.',
+  },
+  {
+    id: 'td-advegen',
+    project: 'Advegen & Brandvegen',
+    tag: 'AD COPY & STRATEGY',
+    before: 'Generic marketing hype and vague claims that weaken buyer trust.',
+    changed: 'Wrote a 17-page honest ad guide and a 100-point checklist banning fake numbers or urgency.',
+    result: 'Clearer, policy-safe Google and Meta ads built around real customer decisions.',
+  },
+  {
+    id: 'td-naqsh',
+    project: 'Naqsh Media & Baithak 2.0',
+    tag: 'FOUNDER BRAND + EVENT',
+    before: 'Valuable founder insights stayed offline with low local reach across Karachi.',
+    changed: 'Wrote daily posts, short video scripts, and worked directly with local creators for event promotion.',
+    result: '20,000+ founder brand views and 500+ signups at JS Auditorium.',
+  },
+];
