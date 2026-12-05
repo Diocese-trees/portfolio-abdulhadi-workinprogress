@@ -1,10 +1,95 @@
-import { memo, useState } from 'react';
+import { memo, useId, useState } from 'react';
 
 const GOLD_HEXES = new Set(['#D4AF37', '#C89B3C']);
 
 function resolveMatrixAccent(hex) {
   if (!hex || GOLD_HEXES.has(hex.toUpperCase())) return '#FF1E38';
   return hex;
+}
+
+function CardEmbossPattern({ project }) {
+  const id = project?.id || 'default';
+
+  if (id === 'brandvegen') {
+    return (
+      <svg className="visa-emboss" viewBox="0 0 260 170" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+        <polygon points="150,0 205,0 178,48" fill="#FFFFFF" opacity="0.11" />
+        <polygon points="205,0 260,0 232,48" fill="#C1A4D2" opacity="0.13" />
+        <polygon points="178,48 232,48 205,0" fill="#FFFFFF" opacity="0.06" />
+        <polygon points="178,48 232,48 205,96" fill="#C1A4D2" opacity="0.09" />
+        <polygon points="232,48 260,48 260,96" fill="#FFFFFF" opacity="0.10" />
+        <polygon points="205,96 260,96 232,144" fill="#FFFFFF" opacity="0.05" />
+      </svg>
+    );
+  }
+
+  if (id === 'emplowise' || id === 'emplowstart') {
+    return (
+      <svg className="visa-emboss" viewBox="0 0 260 170" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+        <g fill="#5EEAD4">
+          <rect x="155" y="10" width="28" height="10" opacity="0.11" />
+          <rect x="190" y="10" width="60" height="10" opacity="0.14" />
+          <rect x="172" y="28" width="46" height="10" opacity="0.09" />
+          <rect x="224" y="28" width="26" height="10" opacity="0.13" />
+          <rect x="190" y="46" width="60" height="10" opacity="0.10" />
+          <rect x="210" y="64" width="40" height="10" opacity="0.07" />
+        </g>
+        <rect x="145" y="10" width="4" height="64" fill="#FFFFFF" opacity="0.09" />
+      </svg>
+    );
+  }
+
+  if (id === 'tcn') {
+    return (
+      <svg className="visa-emboss" viewBox="0 0 260 170" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+        <g fill="none" stroke="#FFFFFF">
+          <circle cx="236" cy="24" r="36" strokeWidth="1.5" opacity="0.12" />
+          <circle cx="236" cy="24" r="62" strokeWidth="1" opacity="0.09" />
+          <circle cx="236" cy="24" r="90" strokeWidth="1" opacity="0.07" />
+          <line x1="130" y1="24" x2="260" y2="24" strokeWidth="0.8" opacity="0.08" />
+          <line x1="236" y1="0" x2="236" y2="130" strokeWidth="0.8" opacity="0.08" />
+        </g>
+        <circle cx="236" cy="24" r="6" fill="#FFFFFF" opacity="0.13" />
+      </svg>
+    );
+  }
+
+  if (id === 'elite') {
+    return (
+      <svg className="visa-emboss" viewBox="0 0 260 170" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+        <g fill="none" stroke="#FFFFFF">
+          <polygon points="215,6 250,41 215,76 180,41" strokeWidth="1.4" opacity="0.13" />
+          <polygon points="215,18 238,41 215,64 192,41" strokeWidth="1" opacity="0.09" />
+          <line x1="215" y1="0" x2="215" y2="120" strokeWidth="1" opacity="0.08" />
+          <line x1="168" y1="0" x2="168" y2="90" strokeWidth="0.8" opacity="0.06" />
+        </g>
+      </svg>
+    );
+  }
+
+  if (id === 'abdul-hadi') {
+    return (
+      <svg className="visa-emboss" viewBox="0 0 260 170" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+        <polygon points="145,0 185,0 165,36" fill="#00FF41" opacity="0.14" />
+        <polygon points="185,0 225,0 205,36" fill="#FFFFFF" opacity="0.11" />
+        <polygon points="225,0 260,0 245,36" fill="#00FF41" opacity="0.16" />
+        <polygon points="165,36 205,36 185,72" fill="#FFFFFF" opacity="0.08" />
+        <polygon points="205,36 245,36 225,72" fill="#00FF41" opacity="0.12" />
+        <polygon points="225,72 260,72 245,108" fill="#FFFFFF" opacity="0.07" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg className="visa-emboss" viewBox="0 0 260 170" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+      <polygon points="150,0 190,0 170,35" fill="#FFFFFF" opacity="0.10" />
+      <polygon points="190,0 230,0 210,35" fill="#FFFFFF" opacity="0.06" />
+      <polygon points="230,0 260,0 250,35" fill="#FFFFFF" opacity="0.12" />
+      <polygon points="170,35 210,35 190,70" fill="#FFFFFF" opacity="0.08" />
+      <polygon points="210,35 250,35 230,70" fill="#FFFFFF" opacity="0.11" />
+      <polygon points="210,70 250,70 230,105" fill="#FFFFFF" opacity="0.05" />
+    </svg>
+  );
 }
 
 export function BrandMark({ project, size = 'card' }) {
@@ -14,32 +99,49 @@ export function BrandMark({ project, size = 'card' }) {
 
   if (project.logoType === 'svg-advegen') {
     return (
-      <div
-        className={isModal ? 'modal-logo-frame' : 'split-logo-frame'}
-        style={{ background: surface, borderColor: 'rgba(255,255,255,0.22)' }}
-        aria-label={`${project.name} mark`}
-      >
-        <svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true">
-          <polygon points="20,5 34,34 27.5,34 20,17 12.5,34 6,34" fill="#FFFFFF" />
-          <rect x="14" y="24" width="12" height="3.5" fill="#C1A4D2" />
-        </svg>
+      <div className="visa-logo-lockup">
+        <div
+          className={isModal ? 'modal-logo-frame' : 'visa-logo-square'}
+          style={{ background: surface, borderColor: 'rgba(255,255,255,0.22)' }}
+          aria-label={`${project.name} mark`}
+        >
+          <svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true">
+            <polygon points="20,5 34,34 27.5,34 20,17 12.5,34 6,34" fill="#FFFFFF" />
+            <rect x="14" y="24" width="12" height="3.5" fill="#C1A4D2" />
+          </svg>
+        </div>
+        {!isModal && <span className="visa-wordmark mono">ADVEGEN</span>}
       </div>
     );
   }
 
   if (project.logoType === 'svg-emplowise') {
     return (
+      <div className="visa-logo-lockup">
+        <div
+          className={isModal ? 'modal-logo-frame' : 'visa-logo-square'}
+          style={{ background: surface, borderColor: 'rgba(255,255,255,0.22)' }}
+          aria-label={`${project.name} mark`}
+        >
+          <svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true">
+            <polygon points="9,7 31,7 27,13 9,13" fill="#FFFFFF" />
+            <polygon points="9,17 26,17 22,23 9,23" fill="#5EEAD4" />
+            <polygon points="9,27 31,27 27,33 9,33" fill="#FFFFFF" />
+            <rect x="9" y="7" width="6" height="26" fill="#FFFFFF" />
+          </svg>
+        </div>
+        {!isModal && <span className="visa-wordmark mono">{project.name.toUpperCase()}</span>}
+      </div>
+    );
+  }
+
+  if (!isModal && project.modalLogo) {
+    return (
       <div
-        className={isModal ? 'modal-logo-frame' : 'split-logo-frame'}
-        style={{ background: surface, borderColor: 'rgba(255,255,255,0.22)' }}
-        aria-label={`${project.name} mark`}
+        className="visa-logo-wide"
+        style={{ background: surface, borderColor: 'rgba(255,255,255,0.24)' }}
       >
-        <svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true">
-          <polygon points="9,7 31,7 27,13 9,13" fill="#FFFFFF" />
-          <polygon points="9,17 26,17 22,23 9,23" fill="#5EEAD4" />
-          <polygon points="9,27 31,27 27,33 9,33" fill="#FFFFFF" />
-          <rect x="9" y="7" width="6" height="26" fill="#FFFFFF" />
-        </svg>
+        <img src={project.modalLogo} alt={`${project.name} logo`} loading="lazy" decoding="async" />
       </div>
     );
   }
@@ -47,35 +149,48 @@ export function BrandMark({ project, size = 'card' }) {
   const imgSrc = isModal && project.modalLogo ? project.modalLogo : project.logo;
   if (imgSrc) {
     return (
-      <div
-        className={isModal && project.modalLogo ? 'modal-logo-banner' : isModal ? 'modal-logo-frame' : 'split-logo-frame'}
-        style={{ background: surface, borderColor: 'rgba(255,255,255,0.22)' }}
-      >
-        <img src={imgSrc} alt={`${project.name} logo`} loading={isModal ? 'eager' : 'lazy'} decoding="async" />
+      <div className="visa-logo-lockup">
+        <div
+          className={isModal && project.modalLogo ? 'modal-logo-banner' : isModal ? 'modal-logo-frame' : 'visa-logo-wide'}
+          style={{ background: surface, borderColor: 'rgba(255,255,255,0.22)' }}
+        >
+          <img src={imgSrc} alt={`${project.name} logo`} loading={isModal ? 'eager' : 'lazy'} decoding="async" />
+        </div>
+        {!isModal && project.id === 'discreet' && <span className="visa-wordmark mono">DISCREET</span>}
       </div>
     );
   }
 
   return (
-    <span className="split-monogram" style={{ borderColor: accent, color: accent }}>
-      {project.name.slice(0, 2).toUpperCase()}
-    </span>
+    <div className="visa-logo-lockup">
+      <span className="visa-monogram-lg mono" style={{ borderColor: accent, color: accent }}>
+        {project.name.slice(0, 2).toUpperCase()}
+      </span>
+      {!isModal && <span className="visa-wordmark mono">{project.name.toUpperCase()}</span>}
+    </div>
   );
 }
 
 function EmvChipSvg() {
+  const gradId = useId();
   return (
-    <svg className="visa-chip" viewBox="0 0 46 34" aria-hidden="true">
-      <rect x="1" y="1" width="44" height="32" rx="4" fill="#D1D5DB" stroke="#6B7280" strokeWidth="1.5" />
-      <rect x="6" y="7" width="34" height="20" rx="2" fill="#9CA3AF" stroke="#374151" strokeWidth="1" />
-      <line x1="17" y1="1" x2="17" y2="33" stroke="#374151" strokeWidth="1.2" />
-      <line x1="29" y1="1" x2="29" y2="33" stroke="#374151" strokeWidth="1.2" />
-      <line x1="1" y1="12" x2="17" y2="12" stroke="#374151" strokeWidth="1.2" />
-      <line x1="29" y1="12" x2="45" y2="12" stroke="#374151" strokeWidth="1.2" />
-      <line x1="1" y1="22" x2="17" y2="22" stroke="#374151" strokeWidth="1.2" />
-      <line x1="29" y1="22" x2="45" y2="22" stroke="#374151" strokeWidth="1.2" />
-      <rect x="19" y="13" width="8" height="8" rx="1" fill="#111827" stroke="#00FF41" strokeWidth="1" />
-      <circle cx="23" cy="17" r="1.5" fill="#00FF41" />
+    <svg className="visa-chip" viewBox="0 0 50 38" aria-hidden="true">
+      <defs>
+        <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#F3F4F6" />
+          <stop offset="48%" stopColor="#D1D5DB" />
+          <stop offset="100%" stopColor="#6B7280" />
+        </linearGradient>
+      </defs>
+      <rect x="1" y="1" width="48" height="36" rx="5" fill={`url(#${gradId})`} stroke="#4B5563" strokeWidth="1.2" />
+      <rect x="7" y="8" width="36" height="22" rx="2.5" fill="none" stroke="#374151" strokeWidth="1.1" />
+      <line x1="18" y1="1" x2="18" y2="37" stroke="#374151" strokeWidth="1.2" />
+      <line x1="32" y1="1" x2="32" y2="37" stroke="#374151" strokeWidth="1.2" />
+      <line x1="1" y1="13" x2="18" y2="13" stroke="#374151" strokeWidth="1.2" />
+      <line x1="32" y1="13" x2="49" y2="13" stroke="#374151" strokeWidth="1.2" />
+      <line x1="1" y1="25" x2="18" y2="25" stroke="#374151" strokeWidth="1.2" />
+      <line x1="32" y1="25" x2="49" y2="25" stroke="#374151" strokeWidth="1.2" />
+      <rect x="21" y="15" width="8" height="8" rx="1.5" fill="#9CA3AF" stroke="#374151" strokeWidth="1" />
     </svg>
   );
 }
@@ -83,10 +198,9 @@ function EmvChipSvg() {
 function ContactlessSvg() {
   return (
     <svg className="visa-nfc" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M8.5 16.5a6.5 6.5 0 0 0 0-9" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M12 18.5a9.5 9.5 0 0 0 0-13" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M15.5 20.5a12.5 12.5 0 0 0 0-17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <circle cx="5.5" cy="12" r="1.3" fill="currentColor" />
+      <path d="M7.5 16.5a6.5 6.5 0 0 0 0-9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M11.5 18.5a9.5 9.5 0 0 0 0-13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M15.5 20.5a12.5 12.5 0 0 0 0-17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -104,7 +218,7 @@ const SplitProjectCard = memo(function SplitProjectCard({ project, onOpen, kind 
   const cardNumber = `4096  ${midDigits}  2026  ${lastDigits}`;
   const secCode = String(project.progress ?? 100).padStart(3, '0');
 
-  const statusLabel = kind === 'current' ? 'BUILDING' : kind === 'past' ? 'DONE' : 'OPEN';
+  const statusLabel = kind === 'current' ? 'Active' : kind === 'past' ? 'Completed' : 'Open';
   const statusColor = kind === 'current' ? '#FF1E38' : kind === 'past' ? '#00FF41' : '#FFFFFF';
   const firstDetail = (project.details || [])[0];
 
@@ -132,81 +246,52 @@ const SplitProjectCard = memo(function SplitProjectCard({ project, onOpen, kind 
           }
         }}
       >
-        {/* FRONT FACE: 50/50 Brand Kit + EMV Chip & Matrix Visa Terminal */}
+        {/* FRONT FACE: HBL Platinum / NOMAD Physical Card Layout */}
         <div className="visa-face visa-front" aria-hidden={flipped}>
-          <div className="visa-front-left" style={{ background: bg }}>
-            <div className="split-brand-top">
-              <BrandMark project={project} size="card" />
-              <ContactlessSvg />
-            </div>
+          <CardEmbossPattern project={project} />
 
-            <div className="visa-chip-row">
-              <EmvChipSvg />
-              <span className="mono visa-tier">NO. {lastDigits}</span>
-            </div>
-
-            <div>
-              <h3 className="split-title">{project.name}</h3>
-              <p className="split-role" style={{ color: brandAccent }}>
-                {project.role}
-              </p>
-              {project.tagline && <p className="split-tagline">{project.tagline}</p>}
-            </div>
+          <div className="visa-top-row">
+            <BrandMark project={project} size="card" />
+            <span className="mono visa-flip-cue">Flip</span>
           </div>
 
-          {/* Center Matrix Bleed Seam (no gold) */}
-          <div className="visa-seam" aria-hidden="true" />
+          <div className="visa-chip-nfc-row">
+            <EmvChipSvg />
+            <ContactlessSvg />
+          </div>
 
-          <div className="visa-front-right">
-            <div className="visa-status-row">
-              <span className="mono visa-status-pill">
+          <div className="visa-bottom-band">
+            <div className="visa-holder-block">
+              <h3 className="visa-holder-name mono">{project.name.toUpperCase()}</h3>
+              <p className="visa-holder-role mono">{project.role}</p>
+            </div>
+
+            <div className="visa-network-block">
+              <div className="visa-brand-mark" aria-hidden="true">
+                <span className="visa-slash" />
+                <span className="mono">MATRIX</span>
+              </div>
+              <span className="mono visa-subtier">
                 <span className="visa-status-dot" style={{ background: statusColor }} />
-                {statusLabel}
+                {typeof project.progress === 'number' ? `${project.progress}% ${statusLabel}` : statusLabel}
               </span>
-              <span className="mono visa-flip-cue">Flip</span>
-            </div>
-
-            <div className="mono visa-number">{cardNumber}</div>
-
-            <div className="visa-meta-row">
-              <div>
-                <span className="mono visa-meta-k">VALID THRU</span>
-                <span className="mono visa-meta-v">{project.period}</span>
-              </div>
-              <div>
-                <span className="mono visa-meta-k">HOLDER</span>
-                <span className="mono visa-meta-v">ABDUL HADI</span>
-              </div>
-            </div>
-
-            {typeof project.progress === 'number' ? (
-              <div className="split-progress">
-                <div className="split-progress-meta">
-                  <span className="mono">PROGRESS</span>
-                  <span className="mono" style={{ color: '#00FF41' }}>{project.progress}%</span>
-                </div>
-                <div className="split-bar-track">
-                  <div
-                    className="split-bar-fill"
-                    style={{
-                      width: `${project.progress}%`,
-                      background: `linear-gradient(90deg, ${matrixBleed} 0%, #00FF41 100%)`,
-                    }}
-                  />
-                </div>
-              </div>
-            ) : (
-              <div className="split-action-line mono">Tap card to flip</div>
-            )}
-
-            <div className="visa-brand-mark" aria-hidden="true">
-              <span className="visa-slash" />
-              <span className="mono">MATRIX</span>
             </div>
           </div>
+
+          {typeof project.progress === 'number' && (
+            <div className="visa-edge-progress" aria-hidden="true">
+              <div
+                className="visa-edge-fill"
+                style={{
+                  width: `${project.progress}%`,
+                  background: `linear-gradient(90deg, ${matrixBleed} 0%, #00FF41 100%)`,
+                }}
+              />
+            </div>
+          )}
         </div>
 
-        {/* BACK FACE: Pure Industrial Matrix Visa Card Back (no gold) */}
+        {/* BACK FACE: Magnetic Stripe, SEC Code, Number & Full Details */}
         <div className="visa-face visa-back" aria-hidden={!flipped}>
           <div className="visa-magstripe">
             <div className="visa-mag-redline" />
@@ -222,11 +307,11 @@ const SplitProjectCard = memo(function SplitProjectCard({ project, onOpen, kind 
 
           <div className="visa-back-body">
             <div className="visa-back-title-row">
-              <span className="mono" style={{ color: '#00FF41', fontSize: 12, fontWeight: 700 }}>
-                {project.name}
+              <span className="mono" style={{ color: '#FFFFFF', fontSize: 12, fontWeight: 700, letterSpacing: '0.08em' }}>
+                {cardNumber}
               </span>
               <span className="mono" style={{ color: '#9CA3AF', fontSize: 11 }}>
-                {project.period}
+                VALID {project.period}
               </span>
             </div>
             <p className="visa-back-summary">{project.summary}</p>

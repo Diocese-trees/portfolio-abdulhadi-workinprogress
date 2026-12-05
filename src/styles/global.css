@@ -235,34 +235,110 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .crt-ping { transform-origin: 180px 110px; animation: radarPing 2.2s ease-out infinite; }
 @keyframes radarPing { 0% { transform: scale(0.7); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
 
-/* ===== WHEN: Flippable 50/50 Brand-to-Matrix Visa Cards ===== */
+/* ===== WHEN: HBL Platinum & NOMAD Inspired Flippable Visa Cards ===== */
 .sec-subhead { font-family: var(--dc-font-mono); font-size: 18px; margin: 28px 0 16px; display: flex; justify-content: space-between; align-items: center; }
-.split-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.split-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 
-.visa-scene { perspective: 1200px; content-visibility: auto; contain-intrinsic-size: auto 280px; }
+.visa-scene { perspective: 1200px; content-visibility: auto; contain-intrinsic-size: auto 310px; }
 .visa-card {
   position: relative; display: grid; grid-template-areas: 'face';
-  min-height: 278px; transform-style: preserve-3d;
+  aspect-ratio: 1.586 / 1; min-height: 280px; transform-style: preserve-3d;
   transition: transform 0.62s var(--dc-ease-snap);
-  cursor: pointer; border-radius: var(--dc-radius);
+  cursor: pointer; border-radius: 14px;
 }
-.visa-card:hover { transform: translateY(-3px); }
+.visa-card:hover { transform: translateY(-4px); }
 .visa-card.is-flipped { transform: rotateY(180deg); }
-.visa-card.is-flipped:hover { transform: rotateY(180deg) translateY(-3px); }
+.visa-card.is-flipped:hover { transform: rotateY(180deg) translateY(-4px); }
 
 .visa-face {
   grid-area: face; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  border-radius: var(--dc-radius); overflow: hidden;
-  border: 1px solid var(--dc-border);
+  border-radius: 14px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   transition: border-color 0.18s var(--dc-ease-snap);
 }
 .visa-card:hover .visa-face { border-color: #00FF41; }
 
 .visa-front {
-  display: grid; grid-template-columns: 1fr 24px 1.15fr;
-  background: #000000; pointer-events: auto;
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: linear-gradient(
+    135deg,
+    var(--brand-bg, #111318) 0%,
+    color-mix(in srgb, var(--brand-bg, #111318) 55%, #050706) 52%,
+    #050706 100%
+  );
+  color: #FFFFFF; pointer-events: auto;
 }
 .visa-card.is-flipped .visa-front { pointer-events: none; }
+
+.visa-emboss {
+  position: absolute; top: 0; right: 0; width: 58%; height: 64%;
+  pointer-events: none; z-index: 0;
+}
+
+.visa-top-row {
+  position: relative; z-index: 1;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  padding: 22px 24px 0;
+}
+.visa-logo-lockup { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.visa-logo-square {
+  width: 58px; height: 58px; padding: 7px; display: grid; place-items: center;
+  border: 1px solid rgba(255,255,255,0.22); border-radius: 8px; flex-shrink: 0; overflow: hidden;
+}
+.visa-logo-wide {
+  height: 58px; min-width: 68px; max-width: 175px; padding: 6px 14px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,255,255,0.22); border-radius: 8px; flex-shrink: 0; overflow: hidden;
+}
+.visa-logo-square img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.visa-logo-wide img { max-height: 100%; max-width: 100%; height: 100%; width: auto; object-fit: contain; display: block; }
+.visa-monogram-lg {
+  width: 52px; height: 52px; display: grid; place-items: center;
+  border: 1.5px solid; border-radius: 8px; font-weight: 700; font-size: 18px; flex-shrink: 0;
+}
+.visa-wordmark {
+  font-size: 15px; font-weight: 700; letter-spacing: 0.14em; color: #FFFFFF;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.visa-flip-cue { font-size: 11px; color: rgba(255, 255, 255, 0.72); letter-spacing: 0.08em; flex-shrink: 0; }
+.visa-card:hover .visa-flip-cue { color: #00FF41; }
+
+.visa-chip-nfc-row {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 14px;
+  padding: 0 24px;
+}
+.visa-chip { width: 50px; height: 38px; display: block; flex-shrink: 0; }
+.visa-nfc { width: 22px; height: 22px; color: rgba(255,255,255,0.82); flex-shrink: 0; }
+
+.visa-bottom-band {
+  position: relative; z-index: 1;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 14px;
+  padding: 16px 24px 20px;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(0, 0, 0, 0.42) 0px, rgba(0, 0, 0, 0.42) 2px,
+    rgba(255, 255, 255, 0.03) 2px, rgba(255, 255, 255, 0.03) 4px
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+.visa-holder-block { min-width: 0; display: grid; gap: 3px; }
+.visa-holder-name {
+  font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: #F8FAFC;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.visa-holder-role { font-size: 11px; color: #D1D5DB; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.visa-network-block { display: grid; justify-items: end; gap: 4px; flex-shrink: 0; }
+.visa-brand-mark { display: flex; align-items: center; gap: 6px; font-style: italic; font-weight: 700; font-size: 16px; letter-spacing: 0.14em; color: #FFFFFF; }
+.visa-slash { width: 16px; height: 4px; background: linear-gradient(90deg, #FF1E38 50%, #00FF41 50%); transform: skewX(-24deg); display: inline-block; }
+.visa-subtier { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; letter-spacing: 0.08em; color: #E5E7EB; }
+.visa-status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+.visa-edge-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.12); z-index: 2; }
+.visa-edge-fill { height: 100%; transition: width 0.5s ease; }
 
 .visa-back {
   transform: rotateY(180deg);
@@ -271,67 +347,6 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   pointer-events: none;
 }
 .visa-card.is-flipped .visa-back { pointer-events: auto; border-color: var(--dc-strike-red, #FF1E38); }
-
-.visa-front-left {
-  padding: 18px; color: #FFFFFF;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-}
-.split-brand-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.split-logo-frame {
-  width: 44px; height: 44px; padding: 5px; display: grid; place-items: center;
-  border: 1px solid rgba(255,255,255,0.22); border-radius: var(--dc-radius-sm); flex-shrink: 0;
-}
-.split-logo-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.split-monogram { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid; border-radius: var(--dc-radius-sm); font-family: var(--dc-font-mono); font-weight: 700; font-size: 14px; }
-
-.visa-nfc { width: 20px; height: 20px; color: rgba(255,255,255,0.75); flex-shrink: 0; }
-.visa-chip-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.visa-chip { width: 42px; height: 31px; display: block; flex-shrink: 0; }
-.visa-tier { font-size: 10px; letter-spacing: 0.1em; color: #D1D5DB; }
-
-.split-title { font-family: var(--dc-font-mono); font-size: 17px; line-height: 1.2; color: #FFFFFF; }
-.split-role { font-family: var(--dc-font-mono); font-size: 11px; margin-top: 4px; }
-.split-tagline { font-size: 11.5px; color: rgba(255,255,255,0.78); margin-top: 5px; line-height: 1.35; }
-
-.visa-seam {
-  background: linear-gradient(
-    90deg,
-    var(--brand-bg, #111318) 0%,
-    color-mix(in srgb, var(--brand-bg, #111318) 45%, #040705) 50%,
-    #040705 100%
-  );
-}
-
-.visa-front-right {
-  padding: 18px;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--brand-bg, #040705) 22%, #040705) 0%,
-    #040705 28%,
-    #000000 100%
-  );
-  color: #F8FAFC;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-}
-.visa-status-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.visa-status-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; letter-spacing: 0.1em; color: #E5E7EB; }
-.visa-status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-.visa-flip-cue { font-size: 10.5px; color: #00FF41; letter-spacing: 0.08em; }
-
-.visa-number { font-size: 14.5px; letter-spacing: 0.11em; color: #FFFFFF; font-weight: 700; white-space: nowrap; }
-.visa-meta-row { display: flex; justify-content: space-between; gap: 10px; }
-.visa-meta-row > div { display: grid; gap: 2px; }
-.visa-meta-k { font-size: 9px; letter-spacing: 0.12em; color: #9CA3AF; }
-.visa-meta-v { font-size: 11px; color: #F8FAFC; }
-
-.split-progress { display: grid; gap: 5px; }
-.split-progress-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: #9CA3AF; }
-.split-bar-track { height: 6px; background: rgba(255,255,255,0.14); overflow: hidden; }
-.split-bar-fill { height: 100%; transition: width 0.5s ease; }
-.split-action-line { font-size: 10.5px; color: #00FF41; letter-spacing: 0.08em; }
-
-.visa-brand-mark { display: flex; align-items: center; justify-content: flex-end; gap: 6px; font-style: italic; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; color: #FFFFFF; }
-.visa-slash { width: 16px; height: 4px; background: linear-gradient(90deg, #FF1E38 50%, #00FF41 50%); transform: skewX(-24deg); display: inline-block; }
 
 .visa-magstripe { margin-top: 18px; height: 38px; background: #18181B; border-top: 1px solid #3F3F46; border-bottom: 2px solid #FF1E38; position: relative; }
 .visa-mag-redline { position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: rgba(255, 255, 255, 0.25); }
@@ -347,7 +362,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .visa-cvv-label { font-size: 9.5px; color: #9CA3AF; }
 .visa-cvv-code { font-size: 12.5px; font-weight: 700; color: #FF1E38; }
 
-.visa-back-body { padding: 12px 18px; display: grid; gap: 6px; }
+.visa-back-body { padding: 10px 18px; display: grid; gap: 6px; }
 .visa-back-title-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .visa-back-summary { font-size: 13px; line-height: 1.45; color: #E5E7EB; }
 .visa-back-detail { font-size: 12px; line-height: 1.4; color: #9CA3AF; }
@@ -534,21 +549,13 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   .hub-hero, .who-grid, .split-grid, .g2, .g3, .g4, .hub-pillars { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .visa-card { min-height: 360px; }
-  .visa-front { grid-template-columns: 1fr; }
-  .visa-seam {
-    height: 18px;
-    background: linear-gradient(180deg, var(--brand-bg, #111318) 0%, #040705 100%);
-  }
-  .visa-front-right {
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--brand-bg, #040705) 22%, #040705) 0%,
-      #040705 24%,
-      #000000 100%
-    );
-  }
-  .visa-number { font-size: 13px; letter-spacing: 0.08em; }
+  .visa-card { aspect-ratio: auto; min-height: 255px; }
+  .visa-top-row { padding: 16px 16px 0; }
+  .visa-chip-nfc-row { padding: 12px 16px; }
+  .visa-bottom-band { padding: 12px 16px 16px; }
+  .visa-logo-square { width: 48px; height: 48px; }
+  .visa-logo-wide { height: 48px; min-width: 58px; max-width: 145px; padding: 5px 10px; }
+  .visa-wordmark { font-size: 13px; }
   .ctrl-btn, .filter-btn { min-height: 44px; padding: 6px 9px; font-size: 10px; }
   .hide-sm { display: none; }
   .header-inner { gap: 8px; }
