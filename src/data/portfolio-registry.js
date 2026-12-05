@@ -231,11 +231,11 @@ export const WHEN_DATA = {
       brandAccent: '#00FF41',
       tagline: 'Clear words. Honest work.',
       palette: [
-        { name: 'Matrix Black', hex: '#000000' },
+        { name: 'Decipher Obsidian', hex: '#050806' },
         { name: 'Signal Green', hex: '#00FF41' },
         { name: 'Terminal Ink', hex: '#F8FAFC' },
       ],
-      brandRules: 'Industrial Matrix style: sharp square borders, pure black ground, Signal Green (#00FF41) highlights.',
+      brandRules: 'Industrial Decipher style: sharp geometry, deep obsidian ground, Signal Green (#00FF41) highlights.',
       summary: 'My own marketing work: helping brands fix their social media, write better copy, and run 48-hour audits.',
       details: [
         '31,000+ real organic views built across founder accounts and short videos.',
