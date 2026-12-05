@@ -259,7 +259,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .visa-card:hover .visa-face { border-color: #00FF41; }
 
 .visa-front {
-  display: grid; grid-template-columns: 1fr 10px 1.15fr;
+  display: grid; grid-template-columns: 1fr 24px 1.15fr;
   background: #000000; pointer-events: auto;
 }
 .visa-card.is-flipped .visa-front { pointer-events: none; }
@@ -294,20 +294,22 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .split-tagline { font-size: 11.5px; color: rgba(255,255,255,0.78); margin-top: 5px; line-height: 1.35; }
 
 .visa-seam {
-  background: repeating-linear-gradient(
-    to bottom,
-    #00FF41 0px, #00FF41 6px,
-    #000000 6px, #000000 10px,
-    #FF1E38 10px, #FF1E38 15px,
-    #4B5563 15px, #4B5563 19px,
-    #FFFFFF 19px, #FFFFFF 22px,
-    #000000 22px, #000000 27px
+  background: linear-gradient(
+    90deg,
+    var(--brand-bg, #111318) 0%,
+    color-mix(in srgb, var(--brand-bg, #111318) 45%, #040705) 50%,
+    #040705 100%
   );
 }
 
 .visa-front-right {
   padding: 18px;
-  background: linear-gradient(90deg, rgba(0, 255, 65, 0.08) 0%, #040705 26%, #000000 100%);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--brand-bg, #040705) 22%, #040705) 0%,
+    #040705 28%,
+    #000000 100%
+  );
   color: #F8FAFC;
   display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
 }
@@ -497,15 +499,15 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   .visa-card { min-height: 360px; }
   .visa-front { grid-template-columns: 1fr; }
   .visa-seam {
-    height: 10px;
-    background: repeating-linear-gradient(
-      to right,
-      #00FF41 0px, #00FF41 8px,
-      #000000 8px, #000000 13px,
-      #FF1E38 13px, #FF1E38 20px,
-      #4B5563 20px, #4B5563 25px,
-      #FFFFFF 25px, #FFFFFF 29px,
-      #000000 29px, #000000 35px
+    height: 18px;
+    background: linear-gradient(180deg, var(--brand-bg, #111318) 0%, #040705 100%);
+  }
+  .visa-front-right {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--brand-bg, #040705) 22%, #040705) 0%,
+      #040705 24%,
+      #000000 100%
     );
   }
   .visa-number { font-size: 13px; letter-spacing: 0.08em; }
