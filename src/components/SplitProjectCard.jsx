@@ -1,4 +1,5 @@
 import { memo, useId, useState } from 'react';
+import DecipherLogo from './DecipherLogo.jsx';
 
 const GOLD_HEXES = new Set(['#D4AF37', '#C89B3C']);
 
@@ -102,12 +103,19 @@ function CardEmbossPattern({ project }) {
   );
 }
 
-export function BrandMark({ project, size = 'card' }) {
+export function BrandMark({ project, size = 'card', theme = 'dark' }) {
   const accent = project.brandAccent || '#00FF41';
   const surface = project.logoSurface || project.brandColor || '#0B192C';
   const isModal = size === 'modal';
 
   if (isModal) {
+    if (project.id === 'abdul-hadi') {
+      return (
+        <div className="modal-logo-banner is-decipher-plaque" style={{ background: '#050806', borderColor: '#00FF41' }}>
+          <DecipherLogo size="hero" />
+        </div>
+      );
+    }
     const modalImg = project.modalLogo || project.logo;
     const modalBg = project.modalLogoSurface || surface;
     if (modalImg) {
@@ -122,7 +130,35 @@ export function BrandMark({ project, size = 'card' }) {
     }
   }
 
+  if (!isModal && project.id === 'abdul-hadi') {
+    const isLight = theme === 'light';
+    return (
+      <div className={isLight ? 'visa-decipher-light-pill' : 'visa-decipher-hero'}>
+        <DecipherLogo size="hero" />
+      </div>
+    );
+  }
+
   if (!isModal && project.logo) {
+    if (project.logoMode === 'full-banner') {
+      return (
+        <div className="visa-logo-full">
+          <img src={project.logo} alt={`${project.name} logo`} loading="lazy" decoding="async" />
+        </div>
+      );
+    }
+
+    if (project.logoMode === 'full-lockup') {
+      return (
+        <div className="visa-logo-lockup">
+          <div className="visa-logo-transparent-mark">
+            <img src={project.logo} alt={`${project.name} logo`} loading="lazy" decoding="async" />
+          </div>
+          <span className="visa-wordmark mono" dir="ltr">{project.id === 'brandvegen' ? 'ADVEGEN' : project.name.toUpperCase()}</span>
+        </div>
+      );
+    }
+
     if (project.logoMode === 'wordmark') {
       return (
         <div className="visa-logo-wordmark" style={{ background: surface }}>
@@ -159,21 +195,6 @@ export function BrandMark({ project, size = 'card' }) {
           <img src={project.logo} alt={`${project.name} logo`} loading="lazy" decoding="async" />
         </div>
         <span className="visa-wordmark mono" dir="ltr">{project.id === 'brandvegen' ? 'ADVEGEN' : project.name.toUpperCase()}</span>
-      </div>
-    );
-  }
-
-  if (project.id === 'abdul-hadi') {
-    return (
-      <div className="visa-logo-lockup">
-        <span className="visa-decipher-badge" aria-label="DECIPHER emblem">
-          <svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true">
-            <rect x="2" y="2" width="36" height="36" rx="7" fill="#050806" stroke="#00FF41" strokeWidth="1.6" />
-            <path d="M12 10h9c5.2 0 9 4.2 9 10s-3.8 10-9 10h-9V10Zm5 4.5v11h3.8c2.6 0 4.3-2.2 4.3-5.5s-1.7-5.5-4.3-5.5H17Z" fill="#FFFFFF" />
-            <polygon points="10,27 30,11 30,15 10,31" fill="#00FF41" opacity="0.88" />
-          </svg>
-        </span>
-        {!isModal && <span className="visa-wordmark mono" dir="ltr">ABDUL HADI</span>}
       </div>
     );
   }
@@ -247,14 +268,10 @@ function ContactlessSvg() {
   );
 }
 
-function DecipherNetworkMark({ accent }) {
+function DecipherNetworkMark() {
   return (
     <div className="visa-brand-mark" aria-hidden="true" dir="ltr">
-      <svg className="visa-decipher-glyph" viewBox="0 0 22 16" aria-hidden="true">
-        <path d="M 4 2 H 10 C 13.4 2 15.5 4.5 15.5 8 C 15.5 11.5 13.4 14 10 14 H 4 Z" fill="none" stroke="#FFFFFF" strokeWidth="1.8" />
-        <line x1="1.5" y1="14" x2="19.5" y2="2" stroke={accent} strokeWidth="2.1" strokeLinecap="round" />
-      </svg>
-      <span className="mono visa-decipher-wordmark">DECIPHER</span>
+      <DecipherLogo size="network" />
     </div>
   );
 }
@@ -296,13 +313,15 @@ const SplitProjectCard = memo(function SplitProjectCard({
   onSound,
   kind = 'current',
   index = 0,
+  theme = 'dark',
   labels = DEFAULT_CARD_LABELS,
 }) {
   const [flipped, setFlipped] = useState(false);
 
-  const bg = project.brandColor || '#111318';
-  const secondary = project.brandSecondary || bg;
-  const brandAccent = project.brandAccent || '#00FF41';
+  const isAbdulLight = project.id === 'abdul-hadi' && theme === 'light';
+  const bg = isAbdulLight ? '#E2E8F0' : (project.brandColor || '#111318');
+  const secondary = isAbdulLight ? '#CBD5E1' : (project.brandSecondary || bg);
+  const brandAccent = isAbdulLight ? '#059669' : (project.brandAccent || '#00FF41');
   const safeAccent = resolveCardAccent(brandAccent);
 
   const hasPct = typeof project.progress === 'number';
@@ -324,7 +343,7 @@ const SplitProjectCard = memo(function SplitProjectCard({
   return (
     <div className="visa-scene">
       <article
-        className={`visa-card${flipped ? ' is-flipped' : ''}`}
+        className={`visa-card${flipped ? ' is-flipped' : ''}${isAbdulLight ? ' is-abdul-light' : ''}`}
         style={{
           '--brand-bg': bg,
           '--brand-secondary': secondary,
@@ -342,7 +361,7 @@ const SplitProjectCard = memo(function SplitProjectCard({
           <CardEmbossPattern project={project} />
 
           <div className="visa-top-row">
-            <BrandMark project={project} size="card" />
+            <BrandMark project={project} size="card" theme={theme} />
             <button
               type="button"
               className="mono visa-flip-cue"
@@ -369,7 +388,7 @@ const SplitProjectCard = memo(function SplitProjectCard({
             </div>
 
             <div className="visa-network-block">
-              <DecipherNetworkMark accent={safeAccent} />
+              <DecipherNetworkMark />
               <div className="visa-telemetry" dir="ltr">
                 {hasPct && (
                   <span className="visa-micro-meter" aria-hidden="true">

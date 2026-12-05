@@ -181,14 +181,11 @@ export default function App() {
             <GameMenuShell
               t={t}
               lang={lang}
-              theme={theme}
               soundOn={soundOn}
               quote={quote}
               onSelectPage={(id) => openPage(id)}
               onToggleLang={() => setLang((c) => (c === 'en' ? 'ur' : 'en'))}
-              onToggleTheme={() => setTheme((c) => (c === 'light' ? 'dark' : 'light'))}
               onToggleSound={() => setSoundOn((s) => !s)}
-              onSwitchDoors={() => setStage('doors')}
               onRollQuote={handleRollQuote}
               onPlaySound={soundTrigger}
             />
@@ -206,13 +203,6 @@ export default function App() {
                     <button type="button" className="ctrl-btn" onClick={() => setLang((c) => (c === 'en' ? 'ur' : 'en'))}>
                       {lang === 'en' ? 'اردو (UR)' : 'English (EN)'}
                     </button>
-                    <button
-                      type="button"
-                      className={`ctrl-btn${theme === 'dark' ? ' on' : ''}`}
-                      onClick={() => setTheme((c) => (c === 'light' ? 'dark' : 'light'))}
-                    >
-                      {theme === 'light' ? t.menu.themeLight : t.menu.themeDark}
-                    </button>
                   </div>
                 </div>
               </div>
@@ -221,6 +211,7 @@ export default function App() {
                 {page === 'CAMPAIGN' && (
                   <CampaignPage
                     t={t}
+                    theme={theme}
                     quote={quote}
                     onRollQuote={handleRollQuote}
                     onOpenProject={setActiveProject}
@@ -258,9 +249,7 @@ export default function App() {
                     theme={theme}
                     soundOn={soundOn}
                     onSelectLang={setLang}
-                    onSelectTheme={setTheme}
                     onToggleSound={() => setSoundOn((s) => !s)}
-                    onReplayDoors={() => setStage('doors')}
                     onReplayLoader={() => setStage('loading')}
                   />
                 )}
@@ -293,7 +282,7 @@ export default function App() {
               </button>
             </div>
 
-            <BrandMark project={activeProject} size="modal" />
+            <BrandMark project={activeProject} size="modal" theme={theme} />
 
             <ImageSlot slot={projectPreviewSlot} compact labels={t.common} />
 

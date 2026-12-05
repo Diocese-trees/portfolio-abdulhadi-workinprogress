@@ -1,4 +1,4 @@
-export default function DualLanding({ t, lang, onSelectLang, onPickDoor, onSkipToMenu }) {
+export default function DualLanding({ t, lang, onSelectLang, onPickDoor }) {
   return (
     <div className="doors-screen" role="region" aria-label={t.doors.heading}>
       <div className="doors-topbar container">
@@ -49,12 +49,6 @@ export default function DualLanding({ t, lang, onSelectLang, onPickDoor, onSkipT
               <p>{t.doors.matrixDesc}</p>
             </div>
             <span className="mono door-cta">{t.doors.matrixCta}</span>
-          </button>
-        </div>
-
-        <div className="doors-skip-wrap">
-          <button type="button" className="ctrl-btn" onClick={onSkipToMenu}>
-            {t.doors.skipToMenu}
           </button>
         </div>
       </div>

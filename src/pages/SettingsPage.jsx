@@ -6,9 +6,7 @@ export default function SettingsPage({
   theme,
   soundOn,
   onSelectLang,
-  onSelectTheme,
   onToggleSound,
-  onReplayDoors,
   onReplayLoader,
 }) {
   return (
@@ -42,28 +40,6 @@ export default function SettingsPage({
 
             <div className="surface-panel card">
               <span className="tag">02</span>
-              <h2 style={{ fontFamily: 'var(--dc-font-mono)', fontSize: 20 }}>{t.settings.themeHead}</h2>
-              <p className="muted" style={{ fontSize: 14.5 }}>{t.settings.themeDesc}</p>
-              <div className="filter-row" style={{ marginTop: 8 }}>
-                <button
-                  type="button"
-                  className={`filter-btn${theme === 'light' ? ' on' : ''}`}
-                  onClick={() => onSelectTheme('light')}
-                >
-                  {t.menu.themeLight}
-                </button>
-                <button
-                  type="button"
-                  className={`filter-btn${theme === 'dark' ? ' on' : ''}`}
-                  onClick={() => onSelectTheme('dark')}
-                >
-                  {t.menu.themeDark}
-                </button>
-              </div>
-            </div>
-
-            <div className="surface-panel card">
-              <span className="tag">03</span>
               <h2 style={{ fontFamily: 'var(--dc-font-mono)', fontSize: 20 }}>{t.settings.audioHead}</h2>
               <p className="muted" style={{ fontSize: 14.5 }}>{t.settings.audioDesc}</p>
               <div className="filter-row" style={{ marginTop: 8 }}>
@@ -78,15 +54,23 @@ export default function SettingsPage({
             </div>
 
             <div className="surface-panel card">
-              <span className="tag">04</span>
+              <span className="tag">03</span>
               <h2 style={{ fontFamily: 'var(--dc-font-mono)', fontSize: 20 }}>{t.settings.replayHead}</h2>
               <div className="btn-row" style={{ marginTop: 8 }}>
-                <button type="button" className="ctrl-btn on" onClick={onReplayDoors}>
-                  {t.settings.replayDoorsBtn}
-                </button>
-                <button type="button" className="ctrl-btn" onClick={onReplayLoader}>
+                <button type="button" className="ctrl-btn on" onClick={onReplayLoader}>
                   {t.settings.replayLoaderBtn}
                 </button>
+              </div>
+            </div>
+
+            <div className="surface-panel card">
+              <span className="tag">04</span>
+              <h2 style={{ fontFamily: 'var(--dc-font-mono)', fontSize: 20 }}>{t.settings.themeHead}</h2>
+              <p className="muted" style={{ fontSize: 14.5 }}>{t.settings.themeDesc}</p>
+              <div className="btn-row" style={{ marginTop: 8 }}>
+                <span className="tag" style={{ borderColor: 'var(--dc-emerald)', color: 'var(--dc-emerald)' }}>
+                  {theme === 'light' ? t.menu.themeLight : t.menu.themeDark}
+                </span>
               </div>
             </div>
           </div>

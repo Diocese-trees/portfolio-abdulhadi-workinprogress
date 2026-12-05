@@ -4,14 +4,11 @@ import { IDENTITY } from '../data/portfolio-registry.js';
 export default function GameMenuShell({
   t,
   lang,
-  theme,
   soundOn,
   quote,
   onSelectPage,
   onToggleLang,
-  onToggleTheme,
   onToggleSound,
-  onSwitchDoors,
   onRollQuote,
   onPlaySound,
 }) {
@@ -53,14 +50,8 @@ export default function GameMenuShell({
           <button type="button" className="ctrl-btn" onClick={onToggleLang}>
             {lang === 'en' ? 'اردو (UR)' : 'English (EN)'}
           </button>
-          <button type="button" className={`ctrl-btn${theme === 'dark' ? ' on' : ''}`} onClick={onToggleTheme}>
-            {theme === 'light' ? t.menu.themeLight : t.menu.themeDark}
-          </button>
           <button type="button" className={`ctrl-btn${soundOn ? ' on' : ''}`} onClick={onToggleSound}>
             {soundOn ? t.menu.soundOn : t.menu.soundOff}
-          </button>
-          <button type="button" className="ctrl-btn" onClick={onSwitchDoors}>
-            {t.common.changeDoor}
           </button>
         </div>
       </div>

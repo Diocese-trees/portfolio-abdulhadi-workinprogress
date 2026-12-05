@@ -3,7 +3,7 @@ import TeardownGrid from '../components/TeardownGrid.jsx';
 import DelayedQuote from '../components/DelayedQuote.jsx';
 import { WHEN_DATA } from '../data/portfolio-registry.js';
 
-export default function CampaignPage({ t, quote, onRollQuote, onOpenProject, onSound }) {
+export default function CampaignPage({ t, theme, quote, onRollQuote, onOpenProject, onSound }) {
   return (
     <div className="page-view">
       <div className="container page-header">
@@ -25,6 +25,7 @@ export default function CampaignPage({ t, quote, onRollQuote, onOpenProject, onS
                 project={p}
                 index={idx}
                 kind="current"
+                theme={theme}
                 onOpen={onOpenProject}
                 onSound={onSound}
                 labels={t.card}
@@ -48,6 +49,7 @@ export default function CampaignPage({ t, quote, onRollQuote, onOpenProject, onS
                 project={p}
                 index={idx}
                 kind="past"
+                theme={theme}
                 onOpen={onOpenProject}
                 onSound={onSound}
                 labels={t.card}
@@ -65,6 +67,7 @@ export default function CampaignPage({ t, quote, onRollQuote, onOpenProject, onS
                 project={p}
                 index={idx}
                 kind="target"
+                theme={theme}
                 onOpen={onOpenProject}
                 onSound={onSound}
                 labels={t.card}
