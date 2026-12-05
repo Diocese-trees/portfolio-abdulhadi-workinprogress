@@ -79,7 +79,7 @@ export default function DiceDossierDrawer({ onRollQuote }) {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      PDF ↓
+                      Download PDF
                     </a>
                   </div>
                 ))}

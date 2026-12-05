@@ -171,7 +171,7 @@ export default function App() {
                   aria-expanded={langOpen}
                   aria-label="Language options"
                 >
-                  LANG: EN ▾
+                  Language: EN
                 </button>
                 {langOpen && (
                   <div className="lang-menu" role="menu">
@@ -230,7 +230,7 @@ export default function App() {
                 <div className="m-sub">
                   {p.subs.map(([aid, alabel]) => (
                     <button key={aid} type="button" onClick={() => navigate(p.id, aid)}>
-                      ↳ {alabel}
+                      {alabel}
                     </button>
                   ))}
                 </div>
@@ -340,7 +340,7 @@ export default function App() {
                           <div style={{ marginTop: 'auto', paddingTop: 6 }}>
                             {isSafeUrl(res.url) ? (
                               <a className="ctrl-btn on" href={res.url} target="_blank" rel="noopener noreferrer">
-                                {res.actionLabel} ↗
+                                {res.actionLabel}
                               </a>
                             ) : (
                               <button
@@ -348,7 +348,7 @@ export default function App() {
                                 className="ctrl-btn on"
                                 onClick={() => navigate('HOW', 'how-form', res.targetSubject)}
                               >
-                                {res.actionLabel} →
+                                {res.actionLabel}
                               </button>
                             )}
                           </div>
@@ -438,7 +438,7 @@ export default function App() {
                               className="doc-row"
                             >
                               <span className="mono" style={{ color: 'var(--dc-emerald)', fontSize: 12 }}>{s.label}</span>
-                              <span className="mono" style={{ fontSize: 14 }}>{s.handle} ↗</span>
+                              <span className="mono" style={{ fontSize: 14 }}>{s.handle}</span>
                             </a>
                           ))}
                       </div>
@@ -527,6 +527,9 @@ export default function App() {
                   <div id="how-form">
                     <ProtocolContact key={preselectedSubject} preselectedOffer={preselectedSubject} />
                   </div>
+                  <div style={{ marginTop: 24 }}>
+                    <ImageSlot slot={MEDIA_SLOTS.howBanner} />
+                  </div>
                   <DelayedQuote pageKey="HOW" quote={quote} onRoll={handleRollQuote} />
                 </div>
               </section>
@@ -604,7 +607,7 @@ export default function App() {
             {isSafeUrl(activeProject.url) && (
               <div className="dossier-block">
                 <a className="btn btn-signal" href={activeProject.url} target="_blank" rel="noopener noreferrer">
-                  OPEN PROJECT ↗
+                  Open Project
                 </a>
               </div>
             )}

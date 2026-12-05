@@ -163,7 +163,7 @@ export default function SplitProjectCard({ project, onOpen, kind = 'current', in
                 <span className="visa-status-dot" style={{ background: statusColor }} />
                 {statusLabel}
               </span>
-              <span className="mono visa-flip-cue">FLIP ↻</span>
+              <span className="mono visa-flip-cue">Flip</span>
             </div>
 
             <div className="mono visa-number">{cardNumber}</div>

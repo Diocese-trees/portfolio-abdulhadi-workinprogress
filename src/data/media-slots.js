@@ -62,6 +62,15 @@ export const MEDIA_SLOTS = {
     purpose: 'Second campaign highlight, event banner, or ad creative sample.',
     src: '',
   },
+  howBanner: {
+    id: 'HOW_AUDIT_SAMPLE',
+    title: 'Sample Audit or Work Preview',
+    aspect: '16 / 9',
+    recommendedPx: '1600 × 900',
+    expectedPath: 'public/assets/how-audit-sample.jpg',
+    purpose: 'Example screenshot of a 48-hour social audit, discovery call deck, or client result.',
+    src: '',
+  },
 };
 
 export function buildProjectPreviewSlot(project) {

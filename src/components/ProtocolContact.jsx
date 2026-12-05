@@ -123,7 +123,7 @@ export default function ProtocolContact({ preselectedOffer = '' }) {
               .filter((s) => isSafeUrl(s.url))
               .map((s) => (
                 <a className="chip" key={s.label} href={s.url} target="_blank" rel="noopener noreferrer">
-                  {s.label}: {s.handle} ↗
+                  {s.label}: {s.handle}
                 </a>
               ))}
           </div>
@@ -164,7 +164,7 @@ export default function ProtocolContact({ preselectedOffer = '' }) {
           </label>
           <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.company} onChange={set('company')} name="company" />
           <button className="btn btn-signal" type="submit" disabled={status.state === 'sending'} style={{ justifyContent: 'center' }}>
-            {status.state === 'sending' ? 'SENDING...' : 'SEND MESSAGE →'}
+            {status.state === 'sending' ? 'Sending...' : 'Send Message'}
           </button>
           {status.msg && <div className={`form-msg ${status.state}`} role="status">{status.msg}</div>}
         </form>
