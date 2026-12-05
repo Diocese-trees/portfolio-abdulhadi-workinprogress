@@ -21,7 +21,7 @@ export const UI_COPY = {
     pillars: [
       { id: 'WHO', label: 'WHO', desc: 'My story, photos & track record', subs: [['who-bio', 'My Story'], ['who-portraits', 'Photos'], ['who-creds', 'My Track Record']] },
       { id: 'WHERE', label: 'WHERE', desc: 'My links & Karachi live map', subs: [['where-links', 'My Links'], ['where-crt', 'Karachi Live Map']] },
-      { id: 'WHEN', label: 'WHEN', desc: 'What I am building, past work & brands', subs: [['when-current', "What I'm Building Now (7)"], ['when-past', "Work I've Done"], ['when-target', 'Brands I Want to Work With']] },
+      { id: 'WHEN', label: 'WHEN', desc: 'What I am building, past work & brands', subs: [['when-current', "What I'm Building Now (8)"], ['when-past', "Work I've Done"], ['when-target', 'Brands I Want to Work With']] },
       { id: 'HOW', label: 'HOW', desc: 'How I work & send a message', subs: [['how-form', 'Send Me a Message'], ['how-comms', 'Copy Email & Links']] },
     ],
     who: {
@@ -42,7 +42,7 @@ export const UI_COPY = {
       title: 'When',
       subtitle: 'What I am building right now, work I have already finished, and brands I would love to help. Click any card to flip it.',
       currentHead: "WHAT I'M BUILDING NOW",
-      currentSub: '7 ONGOING PROJECTS',
+      currentSub: '8 ONGOING PROJECTS',
       pastHead: "WORK I'VE DONE",
       targetHead: 'BRANDS I WANT TO WORK WITH',
     },
@@ -68,7 +68,7 @@ export const UI_COPY = {
     pillars: [
       { id: 'WHO', label: 'کون', desc: 'میرا تعارف، تصاویر اور ریکارڈ', subs: [['who-bio', 'میری کہانی'], ['who-portraits', 'تصاویر'], ['who-creds', 'اہم کامیابیاں']] },
       { id: 'WHERE', label: 'کہاں', desc: 'میرے لنکس اور کراچی نقشہ', subs: [['where-links', 'سوشل لنکس'], ['where-crt', 'کراچی لائیو نقشہ']] },
-      { id: 'WHEN', label: 'کب', desc: 'جاری منصوبے، پچھلا کام اور برانڈز', subs: [['when-current', 'جاری منصوبے (7)'], ['when-past', 'مکمل شدہ کام'], ['when-target', 'ہدف برانڈز']] },
+      { id: 'WHEN', label: 'کب', desc: 'جاری منصوبے، پچھلا کام اور برانڈز', subs: [['when-current', 'جاری منصوبے (8)'], ['when-past', 'مکمل شدہ کام'], ['when-target', 'ہدف برانڈز']] },
       { id: 'HOW', label: 'کیسے', desc: 'کام کا طریقہ اور پیغام بھیجیں', subs: [['how-form', 'پیغام بھیجیں'], ['how-comms', 'ای میل اور لنکس']] },
     ],
     who: {
@@ -89,7 +89,7 @@ export const UI_COPY = {
       title: 'کب',
       subtitle: 'جاری منصوبے، مکمل شدہ کام اور وہ برانڈز جن کی میں مدد کرنا چاہتا ہوں۔ پلٹنے کے لیے کارڈ پر کلک کریں۔',
       currentHead: 'موجودہ منصوبے',
-      currentSub: '7 جاری منصوبے',
+      currentSub: '8 جاری منصوبے',
       pastHead: 'پچھلا کام',
       targetHead: 'جن برانڈز کے ساتھ کام کرنا چاہتا ہوں',
     },

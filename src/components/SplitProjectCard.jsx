@@ -80,6 +80,16 @@ function CardEmbossPattern({ project }) {
     );
   }
 
+  if (id === 'alfaaz-commons') {
+    return (
+      <svg className="visa-emboss" viewBox="0 0 260 170" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+        <path d="M135 28 C168 4, 212 44, 255 18" fill="none" stroke="#E08E55" strokeWidth="10" strokeLinecap="round" opacity="0.15" />
+        <path d="M150 56 C185 32, 220 72, 258 46" fill="none" stroke="#F3D5B5" strokeWidth="6" strokeLinecap="round" opacity="0.12" />
+        <circle cx="222" cy="86" r="14" fill="#E08E55" opacity="0.10" />
+      </svg>
+    );
+  }
+
   return (
     <svg className="visa-emboss" viewBox="0 0 260 170" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
       <polygon points="150,0 190,0 170,35" fill="#FFFFFF" opacity="0.10" />
@@ -96,24 +106,6 @@ export function BrandMark({ project, size = 'card' }) {
   const accent = project.brandAccent || '#00FF41';
   const surface = project.logoSurface || project.brandColor || '#0B192C';
   const isModal = size === 'modal';
-
-  if (project.logoType === 'svg-advegen') {
-    return (
-      <div className="visa-logo-lockup">
-        <div
-          className={isModal ? 'modal-logo-frame' : 'visa-logo-square'}
-          style={{ background: surface, borderColor: 'rgba(255,255,255,0.22)' }}
-          aria-label={`${project.name} mark`}
-        >
-          <svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true">
-            <polygon points="20,5 34,34 27.5,34 20,17 12.5,34 6,34" fill="#FFFFFF" />
-            <rect x="14" y="24" width="12" height="3.5" fill="#C1A4D2" />
-          </svg>
-        </div>
-        {!isModal && <span className="visa-wordmark mono">ADVEGEN</span>}
-      </div>
-    );
-  }
 
   if (project.logoType === 'svg-emplowise') {
     return (
@@ -135,28 +127,47 @@ export function BrandMark({ project, size = 'card' }) {
     );
   }
 
-  if (!isModal && project.modalLogo) {
-    return (
-      <div
-        className="visa-logo-wide"
-        style={{ background: surface, borderColor: 'rgba(255,255,255,0.24)' }}
-      >
-        <img src={project.modalLogo} alt={`${project.name} logo`} loading="lazy" decoding="async" />
-      </div>
-    );
+  if (isModal) {
+    const modalImg = project.modalLogo || project.logo;
+    const modalBg = project.modalLogoSurface || surface;
+    if (modalImg) {
+      return (
+        <div
+          className={project.modalLogo ? 'modal-logo-banner' : 'modal-logo-frame'}
+          style={{ background: modalBg, borderColor: 'rgba(255,255,255,0.22)' }}
+        >
+          <img src={modalImg} alt={`${project.name} logo`} loading="eager" decoding="async" />
+        </div>
+      );
+    }
   }
 
-  const imgSrc = isModal && project.modalLogo ? project.modalLogo : project.logo;
-  if (imgSrc) {
+  if (!isModal && project.logo) {
+    if (project.logoMode === 'wordmark') {
+      return (
+        <div className="visa-logo-wordmark" style={{ background: surface }}>
+          <img src={project.logo} alt={`${project.name} logo`} loading="lazy" decoding="async" />
+        </div>
+      );
+    }
+
+    if (project.logoMode === 'circle') {
+      return (
+        <div className="visa-logo-lockup">
+          <div className={`visa-logo-circle${project.id === 'discreet' ? ' circle-zoom' : ''}`} style={{ background: surface }}>
+            <img src={project.logo} alt={`${project.name} logo`} loading="lazy" decoding="async" />
+          </div>
+          <span className="visa-wordmark mono">{project.name.toUpperCase()}</span>
+        </div>
+      );
+    }
+
     return (
       <div className="visa-logo-lockup">
-        <div
-          className={isModal && project.modalLogo ? 'modal-logo-banner' : isModal ? 'modal-logo-frame' : 'visa-logo-wide'}
-          style={{ background: surface, borderColor: 'rgba(255,255,255,0.22)' }}
-        >
-          <img src={imgSrc} alt={`${project.name} logo`} loading={isModal ? 'eager' : 'lazy'} decoding="async" />
+        <div className="visa-logo-icon" style={{ background: surface }}>
+          <img src={project.logo} alt={`${project.name} logo`} loading="lazy" decoding="async" />
         </div>
-        {!isModal && project.id === 'discreet' && <span className="visa-wordmark mono">DISCREET</span>}
+        <span className="visa-wordmark mono">{project.id === 'brandvegen' ? 'ADVEGEN' : project.name.toUpperCase()}</span>
       </div>
     );
   }
@@ -213,7 +224,7 @@ const SplitProjectCard = memo(function SplitProjectCard({ project, onOpen, kind 
   const brandAccent = project.brandAccent || '#00FF41';
   const matrixBleed = resolveMatrixAccent(brandAccent);
 
-  const midDigits = `${String(project.progress ?? 99).padStart(2, '0')}00`;
+  const midDigits = `${String(Math.min(99, project.progress ?? 99)).padStart(2, '0')}00`;
   const lastDigits = String(index + 1).padStart(4, '0');
   const cardNumber = `4096  ${midDigits}  2026  ${lastDigits}`;
   const secCode = String(project.progress ?? 100).padStart(3, '0');
@@ -283,7 +294,7 @@ const SplitProjectCard = memo(function SplitProjectCard({ project, onOpen, kind 
               <div
                 className="visa-edge-fill"
                 style={{
-                  width: `${project.progress}%`,
+                  width: `${Math.min(100, project.progress)}%`,
                   background: `linear-gradient(90deg, ${matrixBleed} 0%, #00FF41 100%)`,
                 }}
               />
