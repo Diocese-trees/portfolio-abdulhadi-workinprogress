@@ -107,26 +107,6 @@ export function BrandMark({ project, size = 'card' }) {
   const surface = project.logoSurface || project.brandColor || '#0B192C';
   const isModal = size === 'modal';
 
-  if (project.logoType === 'svg-emplowise') {
-    return (
-      <div className="visa-logo-lockup">
-        <div
-          className={isModal ? 'modal-logo-frame' : 'visa-logo-square'}
-          style={{ background: surface, borderColor: 'rgba(255,255,255,0.22)' }}
-          aria-label={`${project.name} mark`}
-        >
-          <svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true">
-            <polygon points="9,7 31,7 27,13 9,13" fill="#FFFFFF" />
-            <polygon points="9,17 26,17 22,23 9,23" fill="#5EEAD4" />
-            <polygon points="9,27 31,27 27,33 9,33" fill="#FFFFFF" />
-            <rect x="9" y="7" width="6" height="26" fill="#FFFFFF" />
-          </svg>
-        </div>
-        {!isModal && <span className="visa-wordmark mono" dir="ltr">{project.name.toUpperCase()}</span>}
-      </div>
-    );
-  }
-
   if (isModal) {
     const modalImg = project.modalLogo || project.logo;
     const modalBg = project.modalLogoSurface || surface;
@@ -147,6 +127,17 @@ export function BrandMark({ project, size = 'card' }) {
       return (
         <div className="visa-logo-wordmark" style={{ background: surface }}>
           <img src={project.logo} alt={`${project.name} logo`} loading="lazy" decoding="async" />
+        </div>
+      );
+    }
+
+    if (project.logoMode === 'emblem') {
+      return (
+        <div className="visa-logo-lockup">
+          <div className="visa-logo-emblem" style={{ background: surface }}>
+            <img src={project.logo} alt={`${project.name} mark`} loading="lazy" decoding="async" />
+          </div>
+          <span className="visa-wordmark mono" dir="ltr">{project.name.toUpperCase()}</span>
         </div>
       );
     }
