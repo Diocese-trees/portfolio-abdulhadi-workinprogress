@@ -19,5 +19,16 @@ export default defineConfig(({ command }) => ({
     },
   ],
   base: './',
+  build: {
+    target: 'es2020',
+    cssMinify: true,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom'],
+        },
+      },
+    },
+  },
   server: { port: 5174, host: '127.0.0.1', cors: false },
 }));

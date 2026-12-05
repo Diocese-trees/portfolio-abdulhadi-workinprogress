@@ -1,6 +1,7 @@
+import { memo } from 'react';
 import { isSafeUrl } from '../utils/security.js';
 
-export default function ImageSlot({ slot, compact = false }) {
+const ImageSlot = memo(function ImageSlot({ slot, compact = false }) {
   if (!slot) return null;
   const hasImage = Boolean(slot.src) && isSafeUrl(slot.src);
 
@@ -15,7 +16,7 @@ export default function ImageSlot({ slot, compact = false }) {
       style={{ aspectRatio: hasImage ? slot.aspect : undefined }}
     >
       {hasImage ? (
-        <img src={slot.src} alt={slot.title} loading="lazy" />
+        <img src={slot.src} alt={slot.title} loading="lazy" decoding="async" />
       ) : (
         <div className="image-slot-inner">
           <div className="image-slot-head">
@@ -42,4 +43,6 @@ export default function ImageSlot({ slot, compact = false }) {
       )}
     </figure>
   );
-}
+});
+
+export default ImageSlot;

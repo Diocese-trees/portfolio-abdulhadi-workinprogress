@@ -32,13 +32,14 @@ export default function MatrixRain({
     let columns = [];
     let raf = 0;
     let last = 0;
+    let resizeTimer = 0;
 
     const buildColumns = () => {
       const count = Math.max(8, Math.floor(width / colStep));
       maxRows = Math.max(12, Math.ceil(height / rowStep));
       columns = [];
       for (let i = 0; i < count; i += 1) {
-        const trailLen = 10 + Math.floor(Math.random() * 13); // 10..22
+        const trailLen = 10 + Math.floor(Math.random() * 13);
         const headRow = Math.random() * (maxRows + 12);
         const chars = Array.from({ length: trailLen }, randomGlyph);
         columns.push({
@@ -67,20 +68,29 @@ export default function MatrixRain({
       buildColumns();
     };
 
+    const handleResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resize, 120);
+    };
+
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', handleResize);
+
+    const trailColor = theme === 'light' && color === '#00FF41' ? '#047857' : color;
+    const headColor = theme === 'light' ? '#0B0F0D' : '#FFFFFF';
 
     const draw = (now) => {
-      if (!reduced) raf = requestAnimationFrame(draw);
-      if (!reduced && (document.hidden || now - last < 34)) return;
+      if (!reduced) {
+        if (document.hidden) {
+          raf = 0;
+          return;
+        }
+        raf = requestAnimationFrame(draw);
+        if (now - last < 34) return;
+      }
       last = now;
 
       ctx.clearRect(0, 0, width, height);
-      ctx.font = `600 ${fontSize}px "JetBrains Mono", monospace`;
-      ctx.textBaseline = 'top';
-
-      const trailColor = theme === 'light' && color === '#00FF41' ? '#047857' : color;
-      const headColor = theme === 'light' ? '#0B0F0D' : '#FFFFFF';
 
       for (let i = 0; i < columns.length; i += 1) {
         const col = columns[i];
@@ -122,15 +132,35 @@ export default function MatrixRain({
       ctx.globalAlpha = 1;
     };
 
+    const handleVisibility = () => {
+      if (reduced) return;
+      if (document.hidden) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      } else if (!raf) {
+        last = 0;
+        raf = requestAnimationFrame(draw);
+      }
+    };
+
     if (reduced) {
       draw(performance.now());
-      return () => window.removeEventListener('resize', resize);
+      return () => {
+        clearTimeout(resizeTimer);
+        window.removeEventListener('resize', handleResize);
+      };
     }
 
-    raf = requestAnimationFrame(draw);
+    document.addEventListener('visibilitychange', handleVisibility);
+    if (!document.hidden) {
+      raf = requestAnimationFrame(draw);
+    }
+
     return () => {
+      clearTimeout(resizeTimer);
       cancelAnimationFrame(raf);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', handleResize);
+      document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, [enabled, theme, speed, zoom, color]);
 

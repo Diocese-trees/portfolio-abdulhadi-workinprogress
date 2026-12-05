@@ -27,7 +27,7 @@ export default function ProtocolContact({ preselectedOffer = '', prefilledMessag
     }
   };
 
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  const set = (k) => (e) => setForm((prev) => ({ ...prev, [k]: e.target.value }));
 
   const onSubmit = async (e) => {
     e.preventDefault();

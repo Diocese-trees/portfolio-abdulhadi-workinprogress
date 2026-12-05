@@ -1,16 +1,17 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import MatrixRain from './components/MatrixRain.jsx';
 import BootGate from './components/BootGate.jsx';
-import Preloader3D from './components/Preloader3D.jsx';
 import DelayedQuote from './components/DelayedQuote.jsx';
-import CrtKarachiMap from './components/CrtKarachiMap.jsx';
 import SplitProjectCard, { BrandMark } from './components/SplitProjectCard.jsx';
-import DiceDossierDrawer from './components/DiceDossierDrawer.jsx';
-import ProtocolContact from './components/ProtocolContact.jsx';
 import ImageSlot from './components/ImageSlot.jsx';
-import TeardownGrid from './components/TeardownGrid.jsx';
-import BrandCheckup from './components/BrandCheckup.jsx';
 import { MEDIA_SLOTS, buildProjectPreviewSlot } from './data/media-slots.js';
+
+const Preloader3D = lazy(() => import('./components/Preloader3D.jsx'));
+const CrtKarachiMap = lazy(() => import('./components/CrtKarachiMap.jsx'));
+const DiceDossierDrawer = lazy(() => import('./components/DiceDossierDrawer.jsx'));
+const ProtocolContact = lazy(() => import('./components/ProtocolContact.jsx'));
+const TeardownGrid = lazy(() => import('./components/TeardownGrid.jsx'));
+const BrandCheckup = lazy(() => import('./components/BrandCheckup.jsx'));
 import { isSafeUrl, readStorage, writeStorage } from './utils/security.js';
 import { LANGUAGES, UI_COPY } from './data/i18n.js';
 import {
@@ -115,13 +116,21 @@ export default function App() {
     }
   };
 
-  const handleRollQuote = () => setQuote((prev) => rollStoicQuote(prev?.id));
+  const handleRollQuote = useCallback(() => setQuote((prev) => rollStoicQuote(prev?.id)), []);
+  const projectPreviewSlot = useMemo(
+    () => (activeProject ? buildProjectPreviewSlot(activeProject) : null),
+    [activeProject]
+  );
 
   if (stage === 'boot') {
     return <BootGate onNext={() => setStage('preloader')} onSkip={finishBoot} />;
   }
   if (stage === 'preloader') {
-    return <Preloader3D quote={quote} onComplete={finishBoot} onSkip={finishBoot} />;
+    return (
+      <Suspense fallback={null}>
+        <Preloader3D quote={quote} onComplete={finishBoot} onSkip={finishBoot} />
+      </Suspense>
+    );
   }
 
   const showNav = theme === 'dark' || hubAwake || page !== 'HUB';
@@ -272,6 +281,7 @@ export default function App() {
         )}
 
         <main id="main-content">
+          <Suspense fallback={null}>
           {/* 1.0 DORMANT LIGHT HUB */}
           {page === 'HUB' && !showNav && (
             <div
@@ -417,7 +427,7 @@ export default function App() {
                       {IDENTITY.portraits.map((p) => (
                         <div className="surface-panel card" style={{ padding: 16 }} key={p.src}>
                           <div className="portrait-frame">
-                            <img src={p.src} alt={p.alt} />
+                            <img src={p.src} alt={p.alt} decoding="async" />
                           </div>
                           <span className="mono muted" style={{ fontSize: 12 }}>{p.caption}</span>
                         </div>
@@ -585,6 +595,7 @@ export default function App() {
               </section>
             </div>
           )}
+          </Suspense>
         </main>
 
         <footer className="footer no-print">
@@ -595,7 +606,11 @@ export default function App() {
         </footer>
       </div>
 
-      {showDice && <DiceDossierDrawer onRollQuote={handleRollQuote} />}
+      {showDice && (
+        <Suspense fallback={null}>
+          <DiceDossierDrawer onRollQuote={handleRollQuote} />
+        </Suspense>
+      )}
 
       {activeProject && (
         <div
@@ -615,7 +630,7 @@ export default function App() {
 
             <BrandMark project={activeProject} size="modal" />
 
-            <ImageSlot slot={buildProjectPreviewSlot(activeProject)} compact />
+            <ImageSlot slot={projectPreviewSlot} compact />
 
             <div>
               <h3 style={{ fontFamily: 'var(--dc-font-mono)', fontSize: 24 }}>{activeProject.name}</h3>

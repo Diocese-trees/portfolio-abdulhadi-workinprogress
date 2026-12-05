@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 
 const GOLD_HEXES = new Set(['#D4AF37', '#C89B3C']);
 
@@ -51,7 +51,7 @@ export function BrandMark({ project, size = 'card' }) {
         className={isModal && project.modalLogo ? 'modal-logo-banner' : isModal ? 'modal-logo-frame' : 'split-logo-frame'}
         style={{ background: surface, borderColor: 'rgba(255,255,255,0.22)' }}
       >
-        <img src={imgSrc} alt={`${project.name} logo`} loading={isModal ? 'eager' : 'lazy'} />
+        <img src={imgSrc} alt={`${project.name} logo`} loading={isModal ? 'eager' : 'lazy'} decoding="async" />
       </div>
     );
   }
@@ -91,7 +91,7 @@ function ContactlessSvg() {
   );
 }
 
-export default function SplitProjectCard({ project, onOpen, kind = 'current', index = 0 }) {
+const SplitProjectCard = memo(function SplitProjectCard({ project, onOpen, kind = 'current', index = 0 }) {
   const [flipped, setFlipped] = useState(false);
 
   const bg = project.brandColor || '#111318';
@@ -259,4 +259,6 @@ export default function SplitProjectCard({ project, onOpen, kind = 'current', in
       </article>
     </div>
   );
-}
+});
+
+export default SplitProjectCard;

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { IDENTITY } from '../data/portfolio-registry.js';
 
-function getKarachiTime() {
+const KARACHI_FMT = (() => {
   try {
     return new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Asia/Karachi',
@@ -9,17 +9,24 @@ function getKarachiTime() {
       minute: '2-digit',
       second: '2-digit',
       hour12: false,
-    }).format(new Date());
+    });
   } catch {
-    return 'PKT LIVE';
+    return null;
   }
+})();
+
+function getKarachiTime() {
+  if (!KARACHI_FMT) return 'PKT LIVE';
+  return KARACHI_FMT.format(new Date());
 }
 
 export default function CrtKarachiMap() {
   const [time, setTime] = useState(getKarachiTime);
 
   useEffect(() => {
-    const t = setInterval(() => setTime(getKarachiTime()), 1000);
+    const t = setInterval(() => {
+      if (!document.hidden) setTime(getKarachiTime());
+    }, 1000);
     return () => clearInterval(t);
   }, []);
 

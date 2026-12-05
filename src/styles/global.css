@@ -239,7 +239,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .sec-subhead { font-family: var(--dc-font-mono); font-size: 18px; margin: 28px 0 16px; display: flex; justify-content: space-between; align-items: center; }
 .split-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 
-.visa-scene { perspective: 1200px; }
+.visa-scene { perspective: 1200px; content-visibility: auto; contain-intrinsic-size: auto 280px; }
 .visa-card {
   position: relative; display: grid; grid-template-areas: 'face';
   min-height: 278px; transform-style: preserve-3d;
