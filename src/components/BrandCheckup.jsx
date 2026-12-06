@@ -2,7 +2,8 @@ import { useState } from 'react';
 
 export default function BrandCheckup({ onSendGaps, copy }) {
   const [checked, setChecked] = useState({});
-  const [focusArea, setFocusArea] = useState(copy.presets[0]);
+  const [presetIndex, setPresetIndex] = useState(0);
+  const focusArea = copy.presets[presetIndex] || copy.presets[0] || '';
 
   const toggle = (id) => {
     setChecked((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -52,12 +53,12 @@ export default function BrandCheckup({ onSendGaps, copy }) {
       <div>
         <p className="label" style={{ marginBottom: 8 }}>{copy.presetHeading}</p>
         <div className="filter-row">
-          {copy.presets.map((preset) => (
+          {copy.presets.map((preset, idx) => (
             <button
               type="button"
               key={preset}
-              className={`filter-btn${focusArea === preset ? ' on' : ''}`}
-              onClick={() => setFocusArea(preset)}
+              className={`filter-btn${presetIndex === idx ? ' on' : ''}`}
+              onClick={() => setPresetIndex(idx)}
             >
               {preset}
             </button>

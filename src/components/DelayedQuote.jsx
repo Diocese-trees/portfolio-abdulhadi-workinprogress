@@ -22,6 +22,7 @@ export default function DelayedQuote({
       className={`delayed-quote${visible ? ' show' : ''}`}
       aria-live="polite"
       aria-hidden={!visible}
+      inert={!visible ? '' : undefined}
     >
       <div className="dq-inner">
         <div className="dq-meta">

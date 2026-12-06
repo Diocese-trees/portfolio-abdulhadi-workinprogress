@@ -1,14 +1,28 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { isSafeUrl, isValidEmail, stripControl } from '../src/utils/security.js';
-import { STOIC_QUOTES, rollStoicQuote, WHEN_DATA } from '../src/data/portfolio-registry.js';
+import {
+  DOSSIER_DOCS,
+  IDENTITY,
+  STOIC_QUOTES,
+  WHEN_DATA,
+  rollStoicQuote,
+} from '../src/data/portfolio-registry.js';
 import { UI_COPY } from '../src/data/i18n.js';
 
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+
 describe('Security helpers', () => {
-  it('allows safe protocols and relative paths while blocking javascript/data XSS URLs', () => {
+  it('allows safe protocols and relative paths while blocking XSS schemes', () => {
     expect(isSafeUrl('https://diocese-trees.github.io/')).toBe(true);
     expect(isSafeUrl('mailto:abdulhadi.45879@gmail.com')).toBe(true);
-    expect(isSafeUrl('./assets/tcn-navy.png')).toBe(true);
+    expect(isSafeUrl('./assets/tcn-full-transparent.png')).toBe(true);
     expect(isSafeUrl('javascript:alert(1)')).toBe(false);
+    expect(isSafeUrl('  JAVASCRIPT:alert(1)')).toBe(false);
+    expect(isSafeUrl('vbscript:msgbox(1)')).toBe(false);
     expect(isSafeUrl('data:text/html,<script>alert(1)</script>')).toBe(false);
     expect(isSafeUrl('')).toBe(false);
   });
@@ -20,7 +34,7 @@ describe('Security helpers', () => {
   });
 });
 
-describe('Portfolio business logic & data', () => {
+describe('Portfolio business logic & data integrity', () => {
   it('never repeats the previous Marcus Aurelius quote when rolling', () => {
     const first = STOIC_QUOTES[0];
     for (let i = 0; i < 15; i += 1) {
@@ -28,7 +42,7 @@ describe('Portfolio business logic & data', () => {
     }
   });
 
-  it('includes 9 ongoing projects, 4 completed cards (incl. Zeekhay Labs & separate Naqsh Media), and 10 achievement badges with zero AWS', () => {
+  it('includes 9 ongoing projects, 4 completed cards, 10 achievement badges, and zero AWS mentions', () => {
     expect(WHEN_DATA.currentProjects.length).toBe(9);
     const alfaaz = WHEN_DATA.currentProjects.find((p) => p.id === 'alfaaz-commons');
     const mamas = WHEN_DATA.currentProjects.find((p) => p.id === 'mamas-nuggets');
@@ -44,13 +58,36 @@ describe('Portfolio business logic & data', () => {
     expect(WHEN_DATA.achievements.some((a) => a.id === 'tech-baithak-freelancers-baithak')).toBe(true);
     expect(JSON.stringify(WHEN_DATA).toLowerCase()).not.toContain('aws');
   });
+
+  it('verifies every configured relative asset and document path exists in public/', () => {
+    const relPaths = [];
+    IDENTITY.portraits.forEach((p) => relPaths.push(p.src));
+    [...WHEN_DATA.currentProjects, ...WHEN_DATA.pastProjects, ...WHEN_DATA.targetBrands].forEach((p) => {
+      if (p.logo) relPaths.push(p.logo);
+      if (p.modalLogo) relPaths.push(p.modalLogo);
+    });
+    DOSSIER_DOCS.cvs.forEach((d) => relPaths.push(d.pdfUrl));
+    DOSSIER_DOCS.resumes.forEach((d) => {
+      relPaths.push(d.pdfUrl);
+      relPaths.push(d.mdUrl);
+    });
+
+    relPaths.forEach((rel) => {
+      const cleaned = rel.replace(/^\.\//, '');
+      const full = path.join(PUBLIC_DIR, cleaned);
+      expect(fs.existsSync(full), `Missing static file: ${cleaned}`).toBe(true);
+    });
+  });
 });
 
 describe('English & Urdu translation completeness', () => {
-  it('has identical top-level and section keys across EN and UR', () => {
+  it('has identical top-level and nested section keys across EN and UR', () => {
     const enKeys = Object.keys(UI_COPY.en).sort();
     const urKeys = Object.keys(UI_COPY.ur).sort();
     expect(urKeys).toEqual(enKeys);
+    expect(Object.keys(UI_COPY.ur.comms).sort()).toEqual(Object.keys(UI_COPY.en.comms).sort());
+    expect(Object.keys(UI_COPY.ur.achievements).sort()).toEqual(Object.keys(UI_COPY.en.achievements).sort());
+    expect(Object.keys(UI_COPY.ur.settings).sort()).toEqual(Object.keys(UI_COPY.en.settings).sort());
     expect(UI_COPY.ur.menu.sections.map((s) => s.id)).toEqual(UI_COPY.en.menu.sections.map((s) => s.id));
     expect(UI_COPY.ur.checkup.questions.length).toBe(UI_COPY.en.checkup.questions.length);
   });

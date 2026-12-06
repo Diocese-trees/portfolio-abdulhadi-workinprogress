@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import MatrixRain from './components/MatrixRain.jsx';
 import DualLanding from './components/DualLanding.jsx';
 import GameMenuShell from './components/GameMenuShell.jsx';
@@ -55,8 +55,9 @@ export default function App() {
   const [soundOn, setSoundOn] = useState(() => Boolean(readStorage('ah_sound', false)));
   const [quote, setQuote] = useState(() => STOIC_QUOTES[1]);
   const [activeProject, setActiveProject] = useState(null);
-  const [preselectedSubject, setPreselectedSubject] = useState('Discovery Call');
+  const [preselectedSubject, setPreselectedSubject] = useState('');
   const [prefilledMessage, setPrefilledMessage] = useState('');
+  const lastTriggerRef = useRef(null);
 
   const t = UI_COPY[lang] || UI_COPY.en;
 
@@ -87,14 +88,28 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
+  const closeModal = useCallback(() => {
+    setActiveProject(null);
+    const prev = lastTriggerRef.current;
+    lastTriggerRef.current = null;
+    if (prev && typeof prev.focus === 'function') {
+      requestAnimationFrame(() => prev.focus());
+    }
+  }, []);
+
+  const handleOpenProject = useCallback((item) => {
+    lastTriggerRef.current = document.activeElement;
+    setActiveProject(item);
+  }, []);
+
   useEffect(() => {
     if (!activeProject) return undefined;
     const onKey = (e) => {
-      if (e.key === 'Escape') setActiveProject(null);
+      if (e.key === 'Escape') closeModal();
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [activeProject]);
+  }, [activeProject, closeModal]);
 
   const soundTrigger = useCallback((type) => playUiTone(type, soundOn), [soundOn]);
   const handleRollQuote = useCallback(() => {
@@ -214,7 +229,7 @@ export default function App() {
                     theme={theme}
                     quote={quote}
                     onRollQuote={handleRollQuote}
-                    onOpenProject={setActiveProject}
+                    onOpenProject={handleOpenProject}
                     onSound={soundTrigger}
                   />
                 )}
@@ -238,7 +253,7 @@ export default function App() {
                     t={t}
                     quote={quote}
                     onRollQuote={handleRollQuote}
-                    preselectedSubject={preselectedSubject}
+                    preselectedSubject={preselectedSubject || t.comms.subjects[0]}
                     prefilledMessage={prefilledMessage}
                   />
                 )}
@@ -272,12 +287,12 @@ export default function App() {
           role="dialog"
           aria-modal="true"
           aria-label={`${activeProject.name} Details`}
-          onClick={(e) => e.target === e.currentTarget && setActiveProject(null)}
+          onClick={(e) => e.target === e.currentTarget && closeModal()}
         >
           <aside className="dossier-drawer">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
               <span className="tag" dir="ltr">{activeProject.period}</span>
-              <button type="button" className="ctrl-btn" onClick={() => setActiveProject(null)}>
+              <button type="button" autoFocus className="ctrl-btn" onClick={closeModal}>
                 {t.common.close}
               </button>
             </div>

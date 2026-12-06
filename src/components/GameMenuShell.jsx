@@ -69,10 +69,11 @@ export default function GameMenuShell({
             {sections.map((sec, idx) => {
               const isSelected = sec.id === selected.id;
               return (
-                <button
-                  type="button"
-                  key={sec.id}
-                  className={`gm-item${isSelected ? ' active' : ''}`}
+                  <button
+                    type="button"
+                    key={sec.id}
+                    aria-current={isSelected ? 'true' : undefined}
+                    className={`gm-item${isSelected ? ' active' : ''}`}
                   onMouseEnter={() => {
                     if (selectedId !== sec.id) {
                       setSelectedId(sec.id);

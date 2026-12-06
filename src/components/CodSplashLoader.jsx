@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import MatrixRain from './MatrixRain.jsx';
 import { IDENTITY } from '../data/portfolio-registry.js';
 import { MEDIA_SLOTS } from '../data/media-slots.js';
@@ -6,15 +6,29 @@ import { isSafeUrl } from '../utils/security.js';
 
 export default function CodSplashLoader({ t, quote, onComplete, onSkip }) {
   const [progress, setProgress] = useState(0);
+  const completedRef = useRef(false);
   const videoSlot = MEDIA_SLOTS.codSplashVideo;
   const hasVideo = Boolean(videoSlot?.src) && isSafeUrl(videoSlot.src);
 
+  const finishOnce = useCallback(
+    (cb) => {
+      if (completedRef.current) return;
+      completedRef.current = true;
+      cb();
+    },
+    []
+  );
+
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let doneTimer = 0;
+
     if (reduced) {
       setProgress(100);
-      const quick = setTimeout(onComplete, 450);
-      return () => clearTimeout(quick);
+      doneTimer = window.setTimeout(() => finishOnce(onComplete), 450);
+      return () => clearTimeout(doneTimer);
     }
 
     const start = performance.now();
@@ -27,12 +41,15 @@ export default function CodSplashLoader({ t, quote, onComplete, onSkip }) {
       if (pct < 100) {
         raf = requestAnimationFrame(tick);
       } else {
-        setTimeout(onComplete, 260);
+        doneTimer = window.setTimeout(() => finishOnce(onComplete), 260);
       }
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [onComplete]);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(doneTimer);
+    };
+  }, [finishOnce, onComplete]);
 
   const tips = t.loader.tips || [];
   const tipIndex = tips.length ? Math.min(tips.length - 1, Math.floor((progress / 100) * tips.length)) : 0;
@@ -55,14 +72,14 @@ export default function CodSplashLoader({ t, quote, onComplete, onSkip }) {
         <div className="cod-loader-grid" />
       </div>
 
-      <button type="button" className="gate-skip" onClick={onSkip}>
+      <button type="button" className="gate-skip" onClick={() => finishOnce(onSkip)}>
         {t.loader.skipBtn}
       </button>
 
       <div className="cod-brief-stage">
         <div className="cod-brief-top mono">
           <span className="cod-live-dot">
-            <span className="visa-status-dot" style={{ background: '#FF1E38' }} />
+            <span className="cod-live-indicator" />
             {t.loader.sysTag}
           </span>
           <span dir="ltr">{IDENTITY.coordinates}</span>

@@ -3,6 +3,7 @@ import ImageSlot from '../components/ImageSlot.jsx';
 import DelayedQuote from '../components/DelayedQuote.jsx';
 import { DOSSIER_DOCS } from '../data/portfolio-registry.js';
 import { MEDIA_SLOTS } from '../data/media-slots.js';
+import { isSafeUrl } from '../utils/security.js';
 
 export default function IntelPage({ t, quote, onRollQuote }) {
   const [previewId, setPreviewId] = useState(null);
@@ -28,15 +29,17 @@ export default function IntelPage({ t, quote, onRollQuote }) {
                       <strong>{cv.title}</strong>
                       <p className="muted" style={{ fontSize: 13 }}>{cv.subtitle}</p>
                     </div>
-                    <a
-                      className="ctrl-btn on"
-                      href={cv.pdfUrl}
-                      download={cv.filename}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {t.intel.downloadPdf}
-                    </a>
+                    {isSafeUrl(cv.pdfUrl) && (
+                      <a
+                        className="ctrl-btn on"
+                        href={cv.pdfUrl}
+                        download={cv.filename}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t.intel.downloadPdf}
+                      </a>
+                    )}
                   </div>
                 ))}
               </div>
@@ -54,22 +57,26 @@ export default function IntelPage({ t, quote, onRollQuote }) {
                         <p className="muted" style={{ fontSize: 13 }}>{res.focus}</p>
                       </div>
                       <div className="dock-btns">
-                        <a
-                          className="ctrl-btn on"
-                          href={res.pdfUrl}
-                          download={`${res.id}_Abdul_Hadi.pdf`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          .PDF
-                        </a>
-                        <a
-                          className="ctrl-btn"
-                          href={res.mdUrl}
-                          download={`${res.id}_Abdul_Hadi.md`}
-                        >
-                          .MD
-                        </a>
+                        {isSafeUrl(res.pdfUrl) && (
+                          <a
+                            className="ctrl-btn on"
+                            href={res.pdfUrl}
+                            download={`${res.id}_Abdul_Hadi.pdf`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            .PDF
+                          </a>
+                        )}
+                        {isSafeUrl(res.mdUrl) && (
+                          <a
+                            className="ctrl-btn"
+                            href={res.mdUrl}
+                            download={`${res.id}_Abdul_Hadi.md`}
+                          >
+                            .MD
+                          </a>
+                        )}
                         <button
                           type="button"
                           className={`ctrl-btn${previewId === res.id ? ' on' : ''}`}

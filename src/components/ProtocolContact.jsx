@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CONTACT_CONFIG, IDENTITY } from '../data/portfolio-registry.js';
 import { isSafeUrl, isValidEmail, stripControl } from '../utils/security.js';
 
@@ -7,6 +7,7 @@ const COOLDOWN_MS = 30000;
 export default function ProtocolContact({ preselectedOffer = '', prefilledMessage = '', copy }) {
   const mountedAt = useRef(Date.now());
   const lastSentAt = useRef(0);
+  const copyTimerRef = useRef(0);
   const [copied, setCopied] = useState(false);
   const [form, setForm] = useState({
     name: '',
@@ -17,11 +18,14 @@ export default function ProtocolContact({ preselectedOffer = '', prefilledMessag
   });
   const [status, setStatus] = useState({ state: 'idle', msg: '' });
 
+  useEffect(() => () => clearTimeout(copyTimerRef.current), []);
+
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(IDENTITY.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 2000);
     } catch {
       /* clipboard unavailable */
     }
@@ -34,7 +38,7 @@ export default function ProtocolContact({ preselectedOffer = '', prefilledMessag
     if (form.company) return;
     if (Date.now() - mountedAt.current < 1200) return;
     if (Date.now() - lastSentAt.current < COOLDOWN_MS) {
-      setStatus({ state: 'err', msg: 'Please wait 30 seconds before sending another message.' });
+      setStatus({ state: 'err', msg: copy.errCooldown || 'Please wait 30 seconds before sending another message.' });
       return;
     }
 
@@ -44,11 +48,11 @@ export default function ProtocolContact({ preselectedOffer = '', prefilledMessag
     const cleanMessage = form.message.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, 3000);
 
     if (!cleanName || !cleanMessage) {
-      setStatus({ state: 'err', msg: 'Please add your name and message first.' });
+      setStatus({ state: 'err', msg: copy.errRequired || 'Please add your name and message first.' });
       return;
     }
     if (!isValidEmail(cleanEmail)) {
-      setStatus({ state: 'err', msg: 'Please enter a valid email address.' });
+      setStatus({ state: 'err', msg: copy.errEmail || 'Please enter a valid email address.' });
       return;
     }
 
@@ -65,7 +69,7 @@ export default function ProtocolContact({ preselectedOffer = '', prefilledMessag
       window.location.href = `mailto:${IDENTITY.email}?subject=${sub}&body=${body}`;
       setStatus({
         state: 'ok',
-        msg: 'Opening your email app with your message filled in.',
+        msg: copy.okMailto || 'Opening your email app with your message filled in.',
       });
       return;
     }
@@ -90,9 +94,9 @@ export default function ProtocolContact({ preselectedOffer = '', prefilledMessag
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       lastSentAt.current = Date.now();
       setForm({ name: '', email: '', subject: preselectedOffer || '', message: '', company: '' });
-      setStatus({ state: 'ok', msg: 'Message sent! Abdul Hadi will reply soon.' });
+      setStatus({ state: 'ok', msg: copy.okSent || 'Message sent! Abdul Hadi will reply soon.' });
     } catch (err) {
-      setStatus({ state: 'err', msg: `Could not send (${err.message}). Please use Copy Email instead.` });
+      setStatus({ state: 'err', msg: `${copy.errFailed || 'Could not send.'} (${err.message})` });
     }
   };
 
