@@ -28,7 +28,7 @@ describe('Portfolio business logic & data', () => {
     }
   });
 
-  it('includes 9 ongoing projects with Alfaaz Commons, Mama\'s Nuggets (100%), and Abdul Hadi pinned at 200%', () => {
+  it('includes 9 ongoing projects, 4 completed cards (incl. Zeekhay Labs & separate Naqsh Media), and 10 achievement badges with zero AWS', () => {
     expect(WHEN_DATA.currentProjects.length).toBe(9);
     const alfaaz = WHEN_DATA.currentProjects.find((p) => p.id === 'alfaaz-commons');
     const mamas = WHEN_DATA.currentProjects.find((p) => p.id === 'mamas-nuggets');
@@ -36,6 +36,13 @@ describe('Portfolio business logic & data', () => {
     expect(alfaaz).toBeTruthy();
     expect(mamas.progress).toBe(100);
     expect(abdul.progress).toBe(200);
+
+    const pastIds = WHEN_DATA.pastProjects.map((p) => p.id);
+    expect(pastIds).toEqual(['naqsh-media', 'content-kitchen', 'zeekhay-labs', 'absolutely-ai']);
+
+    expect(WHEN_DATA.achievements.length).toBe(10);
+    expect(WHEN_DATA.achievements.some((a) => a.id === 'tech-baithak-freelancers-baithak')).toBe(true);
+    expect(JSON.stringify(WHEN_DATA).toLowerCase()).not.toContain('aws');
   });
 });
 

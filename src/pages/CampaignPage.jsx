@@ -1,4 +1,5 @@
 import SplitProjectCard from '../components/SplitProjectCard.jsx';
+import AchievementGrid from '../components/AchievementGrid.jsx';
 import TeardownGrid from '../components/TeardownGrid.jsx';
 import DelayedQuote from '../components/DelayedQuote.jsx';
 import { WHEN_DATA } from '../data/portfolio-registry.js';
@@ -41,6 +42,7 @@ export default function CampaignPage({ t, theme, quote, onRollQuote, onOpenProje
 
           <div id="campaign-past" className="sec-subhead" style={{ marginTop: 42 }}>
             <span>{t.campaign.pastHead} ({WHEN_DATA.pastProjects.length})</span>
+            <span className="label">{t.campaign.pastSub}</span>
           </div>
           <div className="split-grid">
             {WHEN_DATA.pastProjects.map((p, idx) => (
@@ -56,6 +58,16 @@ export default function CampaignPage({ t, theme, quote, onRollQuote, onOpenProje
               />
             ))}
           </div>
+
+          <div id="campaign-achievements" className="sec-subhead" style={{ marginTop: 46 }}>
+            <span>{t.campaign.achievementHead} ({WHEN_DATA.achievements.length})</span>
+            <span className="label">{t.campaign.achievementSub}</span>
+          </div>
+          <AchievementGrid
+            labels={t.achievements}
+            onOpenBadge={onOpenProject}
+            onSound={onSound}
+          />
 
           <div id="campaign-target" className="sec-subhead" style={{ marginTop: 42 }}>
             <span>{t.campaign.targetHead} ({WHEN_DATA.targetBrands.length})</span>

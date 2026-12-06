@@ -1,5 +1,6 @@
 import { memo, useId, useState } from 'react';
 import DecipherLogo from './DecipherLogo.jsx';
+import { TrophyPlaceholderIcon } from './AchievementGrid.jsx';
 
 const GOLD_HEXES = new Set(['#D4AF37', '#C89B3C']);
 
@@ -122,6 +123,26 @@ export function BrandMark({ project, size = 'card', theme = 'dark' }) {
   const isModal = size === 'modal';
 
   if (isModal) {
+    if (project.isAchievement) {
+      if (project.badgeAsset) {
+        return (
+          <div className="modal-logo-banner" style={{ background: surface, borderColor: 'rgba(255,255,255,0.22)' }}>
+            <img src={project.badgeAsset} alt={`${project.name} badge`} loading="eager" decoding="async" />
+          </div>
+        );
+      }
+      return (
+        <div className="modal-trophy-banner" style={{ '--trophy-accent': accent }}>
+          <div className="trophy-medallion is-modal">
+            <TrophyPlaceholderIcon index={0} accent="currentColor" />
+          </div>
+          <div className="mono" style={{ display: 'grid', gap: 4 }}>
+            <span className="trophy-tier" dir="ltr">{project.tier}</span>
+            <span style={{ fontSize: 12, color: 'var(--dc-muted)' }} dir="ltr">{project.stat}</span>
+          </div>
+        </div>
+      );
+    }
     if (project.id === 'abdul-hadi') {
       return (
         <div className="modal-logo-banner is-decipher-plaque" style={{ background: '#050806', borderColor: '#00FF41' }}>

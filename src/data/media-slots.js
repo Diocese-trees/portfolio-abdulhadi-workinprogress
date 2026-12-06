@@ -102,6 +102,17 @@ export const MEDIA_SLOTS = {
 
 export function buildProjectPreviewSlot(project) {
   const safeId = (project?.id || 'project').replace(/[^a-z0-9-_]/gi, '-').toLowerCase();
+  if (project?.isAchievement) {
+    return {
+      id: `BADGE_${safeId.toUpperCase()}_ART`,
+      title: `${project?.name || 'Achievement'} Badge Artwork`,
+      aspect: '1 / 1',
+      recommendedPx: '512 × 512 (.png / .svg)',
+      expectedPath: project?.expectedAsset || `public/assets/badges/${safeId}.png`,
+      purpose: `Unlocked achievement badge artwork for ${project?.name || 'this milestone'}.`,
+      src: project?.badgeAsset || '',
+    };
+  }
   return {
     id: `PROJECT_${safeId.toUpperCase()}_PREVIEW`,
     title: `${project?.name || 'Project'} Visual Preview`,
