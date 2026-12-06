@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { IDENTITY } from '../data/portfolio-registry.js';
+import CountUpMetric from './CountUpMetric.jsx';
 
 export default function GameMenuShell({
   t,
@@ -9,6 +10,7 @@ export default function GameMenuShell({
   onSelectPage,
   onToggleLang,
   onToggleSound,
+  onOpenJump,
   onRollQuote,
   onPlaySound,
 }) {
@@ -47,6 +49,9 @@ export default function GameMenuShell({
         </div>
 
         <div className="gm-controls">
+          <button type="button" className="ctrl-btn" onClick={onOpenJump}>
+            {t.jump.btnLabel}
+          </button>
           <button type="button" className="ctrl-btn" onClick={onToggleLang}>
             {lang === 'en' ? 'اردو (UR)' : 'English (EN)'}
           </button>
@@ -91,6 +96,7 @@ export default function GameMenuShell({
                   <span className="gm-item-text">
                     <span className="mono gm-code" dir="ltr">{sec.code}</span>
                     <span className="gm-plain">{sec.plainTitle}</span>
+                    <span className="gm-mobile-desc muted">{sec.shortDesc}</span>
                   </span>
                 </button>
               );
@@ -122,7 +128,9 @@ export default function GameMenuShell({
               <div className="g2" style={{ gap: 10, marginTop: 10 }}>
                 {IDENTITY.proofMetrics.map((m) => (
                   <div className="surface-panel gm-stat" key={m.label}>
-                    <b className="mono" dir="ltr" style={{ fontSize: 18, color: 'var(--dc-emerald)' }}>{m.value}</b>
+                    <b className="mono" dir="ltr" style={{ fontSize: 18, color: 'var(--dc-emerald)' }}>
+                      <CountUpMetric value={m.value} />
+                    </b>
                     <span className="muted" style={{ fontSize: 13 }}>{m.label}</span>
                   </div>
                 ))}

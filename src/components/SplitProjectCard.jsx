@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import DecipherLogo from './DecipherLogo.jsx';
 import { TrophyPlaceholderIcon } from './AchievementGrid.jsx';
 import {
@@ -7,6 +7,7 @@ import {
   DecipherHologramSvg,
   EmvChipSvg,
 } from './CardArtwork.jsx';
+import { useReveal } from '../utils/useReveal.js';
 
 const GOLD_HEXES = new Set(['#D4AF37', '#C89B3C']);
 
@@ -126,6 +127,11 @@ const SplitProjectCard = memo(function SplitProjectCard({
   labels = DEFAULT_CARD_LABELS,
 }) {
   const [flipped, setFlipped] = useState(false);
+  const tiltRef = useRef(null);
+  const touchStartRef = useRef(null);
+  const swipeFlipRef = useRef(false);
+  const rafRef = useRef(0);
+  const { ref: revealRef, revealClass, revealStyle } = useReveal((index % 6) * 40);
 
   const isAbdulLight = project.id === 'abdul-hadi' && theme === 'light';
   const bg = isAbdulLight ? '#E2E8F0' : (project.brandColor || '#111318');
@@ -149,24 +155,115 @@ const SplitProjectCard = memo(function SplitProjectCard({
     if (onSound) onSound('flip');
   };
 
+  // Subtle mobile viewport scroll glare
+  useEffect(() => {
+    const reduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return undefined;
+
+    let scrollRaf = 0;
+    const onScroll = () => {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        const el = tiltRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        if (rect.bottom < 0 || rect.top > vh) return;
+        const ratio = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+        el.style.setProperty('--gx', `${Math.round(20 + ratio * 60)}%`);
+        el.style.setProperty('--gy', `${Math.round(18 + ratio * 55)}%`);
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(scrollRaf);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
+  useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
+
+  const handlePointerMove = (e) => {
+    if (e.pointerType !== 'mouse' || !tiltRef.current) return;
+    if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const { clientX, clientY } = e;
+    cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      const el = tiltRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const px = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+      const py = Math.max(0, Math.min(1, (clientY - rect.top) / Math.max(1, rect.height)));
+      el.style.setProperty('--rx', `${((0.5 - py) * 9).toFixed(2)}deg`);
+      el.style.setProperty('--ry', `${((px - 0.5) * 11).toFixed(2)}deg`);
+      el.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+      el.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+    });
+  };
+
+  const resetTilt = () => {
+    cancelAnimationFrame(rafRef.current);
+    if (tiltRef.current) {
+      tiltRef.current.style.setProperty('--rx', '0deg');
+      tiltRef.current.style.setProperty('--ry', '0deg');
+      tiltRef.current.style.setProperty('--gx', '50%');
+      tiltRef.current.style.setProperty('--gy', '25%');
+    }
+  };
+
   return (
-    <div className="visa-scene">
-      <article
-        className={`visa-card${flipped ? ' is-flipped' : ''}${isAbdulLight ? ' is-abdul-light' : ''}`}
-        style={{
-          '--brand-bg': bg,
-          '--brand-secondary': secondary,
-          '--brand-accent': brandAccent,
-          '--card-accent-safe': safeAccent,
+    <div ref={revealRef} className={`visa-scene ${revealClass}`} style={revealStyle}>
+      <div
+        ref={tiltRef}
+        className="visa-tilt-wrap"
+        onPointerMove={handlePointerMove}
+        onPointerLeave={resetTilt}
+        onTouchStart={(e) => {
+          const pt = e.touches[0];
+          swipeFlipRef.current = false;
+          if (pt) touchStartRef.current = { x: pt.clientX, y: pt.clientY };
+        }}
+        onTouchEnd={(e) => {
+          const start = touchStartRef.current;
+          const pt = e.changedTouches[0];
+          touchStartRef.current = null;
+          if (!start || !pt) return;
+          const dx = pt.clientX - start.x;
+          const dy = pt.clientY - start.y;
+          if (Math.abs(dx) > 55 && Math.abs(dy) < 35) {
+            swipeFlipRef.current = true;
+            flipCard();
+          }
         }}
       >
-        <div
-          className="visa-face visa-front"
-          aria-hidden={flipped}
-          inert={flipped ? '' : undefined}
-          onClick={() => flipCard(true)}
+        <article
+          className={`visa-card${flipped ? ' is-flipped' : ''}${isAbdulLight ? ' is-abdul-light' : ''}`}
+          style={{
+            '--brand-bg': bg,
+            '--brand-secondary': secondary,
+            '--brand-accent': brandAccent,
+            '--card-accent-safe': safeAccent,
+          }}
         >
-          <CardEmbossPattern project={project} />
+          <div
+            className="visa-face visa-front"
+            aria-hidden={flipped}
+            inert={flipped ? '' : undefined}
+            onClick={() => {
+              if (swipeFlipRef.current) {
+                swipeFlipRef.current = false;
+                return;
+              }
+              flipCard(true);
+            }}
+          >
+            <div className="visa-glare" aria-hidden="true" />
+            <CardEmbossPattern project={project} />
 
           <div className="visa-top-row">
             <BrandMark project={project} size="card" theme={theme} />
@@ -292,6 +389,7 @@ const SplitProjectCard = memo(function SplitProjectCard({
           </div>
         </div>
       </article>
+      </div>
     </div>
   );
 });

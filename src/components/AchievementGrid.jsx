@@ -112,7 +112,7 @@ export default function AchievementGrid({ labels, onOpenBadge, onSound }) {
         </div>
       </div>
 
-      <div className="trophy-grid">
+      <div key={filter} className="trophy-grid trophy-sheen-in">
         {filtered.map((badge, idx) => {
           const safeAccent = badge.brandAccent || 'var(--dc-emerald)';
           return (

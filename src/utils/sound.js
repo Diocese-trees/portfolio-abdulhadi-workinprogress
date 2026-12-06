@@ -35,6 +35,19 @@ export function playUiTone(type = 'click', enabled = false) {
       return;
     }
 
+    if (type === 'ping') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, now);
+      osc.frequency.exponentialRampToValueAtTime(1240, now + 0.08);
+      gain.gain.setValueAtTime(0.03, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.115);
+      return;
+    }
+
     if (type === 'boot') {
       osc.type = 'sine';
       osc.frequency.setValueAtTime(440, now);

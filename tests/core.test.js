@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { isSafeUrl, isValidEmail, stripControl } from '../src/utils/security.js';
+import { ALL_CATALOG_ITEMS, findCatalogItem, parseAppHash } from '../src/utils/navigation.js';
 import {
   DOSSIER_DOCS,
   IDENTITY,
@@ -57,6 +58,9 @@ describe('Portfolio business logic & data integrity', () => {
     expect(WHEN_DATA.achievements.length).toBe(10);
     expect(WHEN_DATA.achievements.some((a) => a.id === 'tech-baithak-freelancers-baithak')).toBe(true);
     expect(JSON.stringify(WHEN_DATA).toLowerCase()).not.toContain('aws');
+    expect(JSON.stringify(UI_COPY).toLowerCase()).not.toContain('aws');
+    expect(fs.existsSync(path.join(PUBLIC_DIR, 'favicon.svg'))).toBe(true);
+    expect(fs.existsSync(path.join(PUBLIC_DIR, 'assets/og-card.png'))).toBe(true);
   });
 
   it('verifies every configured relative asset and document path exists in public/', () => {
@@ -88,7 +92,46 @@ describe('English & Urdu translation completeness', () => {
     expect(Object.keys(UI_COPY.ur.comms).sort()).toEqual(Object.keys(UI_COPY.en.comms).sort());
     expect(Object.keys(UI_COPY.ur.achievements).sort()).toEqual(Object.keys(UI_COPY.en.achievements).sort());
     expect(Object.keys(UI_COPY.ur.settings).sort()).toEqual(Object.keys(UI_COPY.en.settings).sort());
+    expect(Object.keys(UI_COPY.ur.doors).sort()).toEqual(Object.keys(UI_COPY.en.doors).sort());
+    expect(Object.keys(UI_COPY.ur.loader).sort()).toEqual(Object.keys(UI_COPY.en.loader).sort());
+    expect(Object.keys(UI_COPY.ur.common).sort()).toEqual(Object.keys(UI_COPY.en.common).sort());
+    expect(Object.keys(UI_COPY.ur.jump).sort()).toEqual(Object.keys(UI_COPY.en.jump).sort());
     expect(UI_COPY.ur.menu.sections.map((s) => s.id)).toEqual(UI_COPY.en.menu.sections.map((s) => s.id));
     expect(UI_COPY.ur.checkup.questions.length).toBe(UI_COPY.en.checkup.questions.length);
+  });
+});
+
+describe('Navigation & deep-link catalog helpers', () => {
+  it('parses routes with and without ?item= parameters safely', () => {
+    expect(parseAppHash('')).toEqual({ matched: false, stage: 'doors', page: 'CAMPAIGN', itemId: '' });
+    expect(parseAppHash('#menu')).toEqual({ matched: true, stage: 'menu', page: 'CAMPAIGN', itemId: '' });
+    expect(parseAppHash('#campaign?item=mamas-nuggets')).toEqual({
+      matched: true,
+      stage: 'page',
+      page: 'CAMPAIGN',
+      itemId: 'mamas-nuggets',
+    });
+    expect(parseAppHash('#missions?item=nya-fuuast')).toEqual({
+      matched: true,
+      stage: 'page',
+      page: 'MISSIONS',
+      itemId: 'nya-fuuast',
+    });
+    expect(parseAppHash('#unknown-route?item=anything')).toEqual({
+      matched: false,
+      stage: 'doors',
+      page: 'CAMPAIGN',
+      itemId: 'anything',
+    });
+  });
+
+  it('indexes all venture cards, completed cards, and trophy badges in ALL_CATALOG_ITEMS', () => {
+    expect(ALL_CATALOG_ITEMS.length).toBe(26);
+    expect(findCatalogItem('mamas-nuggets')?.progress).toBe(100);
+    expect(findCatalogItem('naqsh-media')?.id).toBe('naqsh-media');
+    expect(findCatalogItem('nya-fuuast')?.isAchievement).toBe(true);
+    const firstTargetBrandId = WHEN_DATA.targetBrands[0].id;
+    expect(findCatalogItem(firstTargetBrandId)?.id).toBe(firstTargetBrandId);
+    expect(findCatalogItem('non-existent')).toBeNull();
   });
 });

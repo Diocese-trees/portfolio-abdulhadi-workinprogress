@@ -2,11 +2,19 @@ import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } fro
 import MatrixRain from './components/MatrixRain.jsx';
 import DualLanding from './components/DualLanding.jsx';
 import GameMenuShell from './components/GameMenuShell.jsx';
+import DecipherLogo from './components/DecipherLogo.jsx';
+import CommandJump from './components/CommandJump.jsx';
 import { BrandMark } from './components/SplitProjectCard.jsx';
 import ImageSlot from './components/ImageSlot.jsx';
 import { buildProjectPreviewSlot } from './data/media-slots.js';
 import { isSafeUrl, readStorage, writeStorage } from './utils/security.js';
 import { playUiTone } from './utils/sound.js';
+import {
+  ALL_CATALOG_ITEMS,
+  findCatalogItem,
+  parseAppHash,
+  runViewTransition,
+} from './utils/navigation.js';
 import { UI_COPY } from './data/i18n.js';
 import { IDENTITY, STOIC_QUOTES, rollStoicQuote } from './data/portfolio-registry.js';
 
@@ -18,32 +26,34 @@ const IntelPage = lazy(() => import('./pages/IntelPage.jsx'));
 const CommsPage = lazy(() => import('./pages/CommsPage.jsx'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage.jsx'));
 
-const HASH_TO_ROUTE = {
-  '#CAMPAIGN': { stage: 'page', page: 'CAMPAIGN' },
-  '#WHEN': { stage: 'page', page: 'CAMPAIGN' },
-  '#OPERATOR': { stage: 'page', page: 'OPERATOR' },
-  '#WHO': { stage: 'page', page: 'OPERATOR' },
-  '#MISSIONS': { stage: 'page', page: 'MISSIONS' },
-  '#INTEL': { stage: 'page', page: 'INTEL' },
-  '#COMMS': { stage: 'page', page: 'COMMS' },
-  '#WHERE': { stage: 'page', page: 'COMMS' },
-  '#HOW': { stage: 'page', page: 'COMMS' },
-  '#SETTINGS': { stage: 'page', page: 'SETTINGS' },
-  '#MENU': { stage: 'menu', page: 'CAMPAIGN' },
-  '#HUB': { stage: 'menu', page: 'CAMPAIGN' },
-};
-
 function resolveInitialRoute() {
-  const hash = window.location.hash.toUpperCase();
-  if (HASH_TO_ROUTE[hash]) return HASH_TO_ROUTE[hash];
+  const parsed = parseAppHash(window.location.hash);
+  if (parsed.matched) {
+    return {
+      stage: parsed.stage,
+      page: parsed.page,
+      item: findCatalogItem(parsed.itemId),
+    };
+  }
   try {
     if (window.sessionStorage.getItem('ah_intro_seen') === '1') {
-      return { stage: 'menu', page: 'CAMPAIGN' };
+      return { stage: 'menu', page: 'CAMPAIGN', item: null };
     }
   } catch {
     /* sessionStorage unavailable */
   }
-  return { stage: 'doors', page: 'CAMPAIGN' };
+  return { stage: 'doors', page: 'CAMPAIGN', item: null };
+}
+
+function RouteSkeleton({ label }) {
+  return (
+    <div className="container route-skeleton" role="status" aria-live="polite">
+      <div className="route-skeleton-box">
+        <DecipherLogo size="hero" />
+        <span className="mono label">{label}</span>
+      </div>
+    </div>
+  );
 }
 
 export default function App() {
@@ -54,10 +64,15 @@ export default function App() {
   const [lang, setLang] = useState(() => readStorage('ah_lang', 'en'));
   const [soundOn, setSoundOn] = useState(() => Boolean(readStorage('ah_sound', false)));
   const [quote, setQuote] = useState(() => STOIC_QUOTES[1]);
-  const [activeProject, setActiveProject] = useState(null);
+  const [activeProject, setActiveProject] = useState(initial.item);
   const [preselectedSubject, setPreselectedSubject] = useState('');
   const [prefilledMessage, setPrefilledMessage] = useState('');
+  const [jumpOpen, setJumpOpen] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
+
   const lastTriggerRef = useRef(null);
+  const drawerTouchRef = useRef(null);
+  const copyLinkTimerRef = useRef(0);
 
   const t = UI_COPY[lang] || UI_COPY.en;
 
@@ -76,42 +91,127 @@ export default function App() {
     writeStorage('ah_sound', soundOn);
   }, [soundOn]);
 
+  useEffect(() => () => clearTimeout(copyLinkTimerRef.current), []);
+
+  // Browser Back / Forward + deep link synchronization
   useEffect(() => {
-    const onHash = () => {
-      const next = HASH_TO_ROUTE[window.location.hash.toUpperCase()];
-      if (next) {
-        setStage(next.stage);
-        setPage(next.page);
+    const syncFromUrl = () => {
+      const parsed = parseAppHash(window.location.hash);
+      if (parsed.matched) {
+        setStage(parsed.stage);
+        setPage(parsed.page);
+        setActiveProject(findCatalogItem(parsed.itemId));
+      } else {
+        setActiveProject(null);
       }
     };
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    window.addEventListener('popstate', syncFromUrl);
+    window.addEventListener('hashchange', syncFromUrl);
+    return () => {
+      window.removeEventListener('popstate', syncFromUrl);
+      window.removeEventListener('hashchange', syncFromUrl);
+    };
   }, []);
+
+  // Global Quick Jump shortcut (Ctrl+K / Cmd+K) when stage is menu or page
+  useEffect(() => {
+    if (stage !== 'menu' && stage !== 'page') return undefined;
+    const onGlobalKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setJumpOpen((open) => !open);
+      }
+    };
+    window.addEventListener('keydown', onGlobalKey);
+    return () => window.removeEventListener('keydown', onGlobalKey);
+  }, [stage]);
+
+  // Body scroll lock while drawer modal is open
+  useEffect(() => {
+    if (!activeProject) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [activeProject]);
+
+  const soundTrigger = useCallback((type) => playUiTone(type, soundOn), [soundOn]);
+
+  const activeIndex = useMemo(
+    () => (activeProject ? ALL_CATALOG_ITEMS.findIndex((i) => i.id === activeProject.id) : -1),
+    [activeProject]
+  );
+
+  const syncDrawerHash = useCallback(
+    (item, targetPage = page) => {
+      const baseHash = `#${targetPage.toLowerCase()}`;
+      const nextHash = item ? `${baseHash}?item=${encodeURIComponent(item.id)}` : baseHash;
+      window.history.replaceState(null, '', nextHash);
+    },
+    [page]
+  );
 
   const closeModal = useCallback(() => {
     setActiveProject(null);
+    setLinkCopied(false);
+    syncDrawerHash(null);
     const prev = lastTriggerRef.current;
     lastTriggerRef.current = null;
     if (prev && typeof prev.focus === 'function') {
       requestAnimationFrame(() => prev.focus());
     }
-  }, []);
+  }, [syncDrawerHash]);
 
-  const handleOpenProject = useCallback((item) => {
-    lastTriggerRef.current = document.activeElement;
-    setActiveProject(item);
+  const handleOpenProject = useCallback(
+    (item) => {
+      lastTriggerRef.current = document.activeElement;
+      setLinkCopied(false);
+      setActiveProject(item);
+      syncDrawerHash(item);
+    },
+    [syncDrawerHash]
+  );
+
+  const stepDrawer = useCallback(
+    (delta) => {
+      if (activeIndex < 0 || !ALL_CATALOG_ITEMS.length) return;
+      const nextIdx = (activeIndex + delta + ALL_CATALOG_ITEMS.length) % ALL_CATALOG_ITEMS.length;
+      const nextItem = ALL_CATALOG_ITEMS[nextIdx];
+      setLinkCopied(false);
+      setActiveProject(nextItem);
+      syncDrawerHash(nextItem);
+      soundTrigger('click');
+    },
+    [activeIndex, soundTrigger, syncDrawerHash]
+  );
+
+  const copyShareLink = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setLinkCopied(true);
+      clearTimeout(copyLinkTimerRef.current);
+      copyLinkTimerRef.current = window.setTimeout(() => setLinkCopied(false), 2000);
+    } catch {
+      /* clipboard unavailable */
+    }
   }, []);
 
   useEffect(() => {
     if (!activeProject) return undefined;
     const onKey = (e) => {
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape') {
+        closeModal();
+      } else if (e.key === 'ArrowRight') {
+        stepDrawer(1);
+      } else if (e.key === 'ArrowLeft') {
+        stepDrawer(-1);
+      }
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [activeProject, closeModal]);
+  }, [activeProject, closeModal, stepDrawer]);
 
-  const soundTrigger = useCallback((type) => playUiTone(type, soundOn), [soundOn]);
   const handleRollQuote = useCallback(() => {
     setQuote((prev) => rollStoicQuote(prev?.id));
     soundTrigger('click');
@@ -128,7 +228,9 @@ export default function App() {
     } catch {
       /* ignore */
     }
-    setStage('menu');
+    runViewTransition(() => {
+      setStage('menu');
+    });
     window.history.replaceState(null, '', '#menu');
   }, []);
 
@@ -141,16 +243,42 @@ export default function App() {
   const openPage = useCallback((targetPage, subject, msg) => {
     if (subject) setPreselectedSubject(subject);
     if (typeof msg === 'string') setPrefilledMessage(msg);
-    setPage(targetPage);
-    setStage('page');
-    window.history.replaceState(null, '', `#${targetPage.toLowerCase()}`);
+    setActiveProject(null);
+    runViewTransition(() => {
+      setPage(targetPage);
+      setStage('page');
+    });
+    const nextHash = `#${targetPage.toLowerCase()}`;
+    if (window.location.hash.toLowerCase() !== nextHash) {
+      window.history.pushState(null, '', nextHash);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  const openItemFromJump = useCallback(
+    (item) => {
+      runViewTransition(() => {
+        setPage('CAMPAIGN');
+        setStage('page');
+      });
+      setActiveProject(item);
+      setLinkCopied(false);
+      window.history.pushState(null, '', `#campaign?item=${encodeURIComponent(item.id)}`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      soundTrigger('click');
+    },
+    [soundTrigger]
+  );
+
   const backToMenu = useCallback(() => {
     soundTrigger('click');
-    setStage('menu');
-    window.history.replaceState(null, '', '#menu');
+    setActiveProject(null);
+    runViewTransition(() => {
+      setStage('menu');
+    });
+    if (window.location.hash.toLowerCase() !== '#menu') {
+      window.history.pushState(null, '', '#menu');
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [soundTrigger]);
 
@@ -161,19 +289,20 @@ export default function App() {
         lang={lang}
         onSelectLang={setLang}
         onPickDoor={handlePickDoor}
-        onSkipToMenu={finishLoaderToMenu}
       />
     );
   }
 
   if (stage === 'loading') {
     return (
-      <Suspense fallback={null}>
+      <Suspense fallback={<RouteSkeleton label={t.common.loadingView} />}>
         <CodSplashLoader
           t={t}
           quote={quote}
+          soundOn={soundOn}
           onComplete={finishLoaderToMenu}
           onSkip={finishLoaderToMenu}
+          onPlaySound={soundTrigger}
         />
       </Suspense>
     );
@@ -183,7 +312,7 @@ export default function App() {
 
   return (
     <>
-      <div className="bg-stage" aria-hidden="true">
+      <div className="bg-stage no-print" aria-hidden="true">
         {theme === 'dark' && <MatrixRain enabled theme="dark" speed={1} color="#00FF41" />}
         <div className="grid-overlay" />
       </div>
@@ -201,6 +330,7 @@ export default function App() {
               onSelectPage={(id) => openPage(id)}
               onToggleLang={() => setLang((c) => (c === 'en' ? 'ur' : 'en'))}
               onToggleSound={() => setSoundOn((s) => !s)}
+              onOpenJump={() => setJumpOpen(true)}
               onRollQuote={handleRollQuote}
               onPlaySound={soundTrigger}
             />
@@ -208,13 +338,16 @@ export default function App() {
 
           {stage === 'page' && (
             <>
-              <div className="page-dock-bar">
+              <div className="page-dock-bar no-print">
                 <div className="container page-dock-inner">
                   <button type="button" className="btn btn-ghost" onClick={backToMenu}>
                     {t.common.backToMenu}
                   </button>
                   <span className="mono label" dir="ltr">{currentSectionMeta.code}</span>
                   <div className="gm-controls">
+                    <button type="button" className="ctrl-btn" onClick={() => setJumpOpen(true)}>
+                      {t.jump.btnLabel}
+                    </button>
                     <button type="button" className="ctrl-btn" onClick={() => setLang((c) => (c === 'en' ? 'ur' : 'en'))}>
                       {lang === 'en' ? 'اردو (UR)' : 'English (EN)'}
                     </button>
@@ -222,7 +355,7 @@ export default function App() {
                 </div>
               </div>
 
-              <Suspense fallback={null}>
+              <Suspense fallback={<RouteSkeleton label={t.common.loadingView} />}>
                 {page === 'CAMPAIGN' && (
                   <CampaignPage
                     t={t}
@@ -281,20 +414,56 @@ export default function App() {
         </footer>
       </div>
 
+      <CommandJump
+        isOpen={jumpOpen}
+        t={t}
+        onClose={() => setJumpOpen(false)}
+        onSelectSection={(id) => openPage(id)}
+        onSelectItem={openItemFromJump}
+      />
+
       {activeProject && (
         <div
-          className="drawer-backdrop"
+          className="drawer-backdrop no-print"
           role="dialog"
           aria-modal="true"
           aria-label={`${activeProject.name} Details`}
           onClick={(e) => e.target === e.currentTarget && closeModal()}
         >
-          <aside className="dossier-drawer">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+          <aside
+            className="dossier-drawer"
+            onTouchStart={(e) => {
+              const pt = e.touches[0];
+              if (pt) drawerTouchRef.current = { x: pt.clientX, y: pt.clientY };
+            }}
+            onTouchEnd={(e) => {
+              const start = drawerTouchRef.current;
+              const pt = e.changedTouches[0];
+              drawerTouchRef.current = null;
+              if (!start || !pt) return;
+              const dx = pt.clientX - start.x;
+              const dy = pt.clientY - start.y;
+              if (Math.abs(dx) > 85 && Math.abs(dy) < 48) {
+                closeModal();
+              }
+            }}
+          >
+            <div className="drawer-topbar">
               <span className="tag" dir="ltr">{activeProject.period}</span>
-              <button type="button" autoFocus className="ctrl-btn" onClick={closeModal}>
-                {t.common.close}
-              </button>
+              <div className="drawer-nav-btns">
+                <button type="button" className="ctrl-btn" onClick={() => stepDrawer(-1)}>
+                  {t.common.prevItem}
+                </button>
+                <button type="button" className="ctrl-btn" onClick={() => stepDrawer(1)}>
+                  {t.common.nextItem}
+                </button>
+                <button type="button" className={`ctrl-btn${linkCopied ? ' on' : ''}`} onClick={copyShareLink}>
+                  {linkCopied ? t.common.copiedLink : t.common.copyLink}
+                </button>
+                <button type="button" autoFocus className="ctrl-btn" onClick={closeModal}>
+                  {t.common.close}
+                </button>
+              </div>
             </div>
 
             <BrandMark project={activeProject} size="modal" theme={theme} />
