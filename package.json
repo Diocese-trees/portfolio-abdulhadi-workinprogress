@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "backup:snapshot": "node scripts/snapshot-before-refine.mjs"
+    "backup:snapshot": "node scripts/snapshot-before-refine.mjs",
+    "readme:sync": "node scripts/refresh-readme.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
