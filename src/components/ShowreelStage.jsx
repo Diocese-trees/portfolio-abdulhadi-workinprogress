@@ -44,12 +44,14 @@ const REEL_CHAPTERS = [
   },
 ];
 
-export default function ShowreelStage({ onOpenCampaign }) {
+export default function ShowreelStage({ onOpenCampaign, theme = 'crimson' }) {
   const [chapterIdx, setChapterIdx] = useState(0);
   const [playing, setPlaying] = useState(true);
   const canvasRef = useRef(null);
 
   const chapter = REEL_CHAPTERS[chapterIdx] || REEL_CHAPTERS[0];
+  const waveStroke = theme === 'crimson' ? '#FFFFFF' : chapter.accent;
+  const subStroke = theme === 'crimson' ? 'rgba(255, 255, 255, 0.32)' : 'rgba(0, 255, 65, 0.25)';
   const hasRealVideo = Boolean(MEDIA_SLOTS.codSplashVideo?.src) && isSafeUrl(MEDIA_SLOTS.codSplashVideo.src);
   const hasChapterImage = Boolean(chapter.slot?.src) && isSafeUrl(chapter.slot.src);
 
@@ -98,7 +100,7 @@ export default function ShowreelStage({ onOpenCampaign }) {
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = layer === 0 ? chapter.accent : 'rgba(0, 255, 65, 0.25)';
+        ctx.strokeStyle = layer === 0 ? waveStroke : subStroke;
         ctx.lineWidth = layer === 0 ? 2.2 : 1.1;
         ctx.stroke();
       }
@@ -107,7 +109,7 @@ export default function ShowreelStage({ onOpenCampaign }) {
       for (let i = 0; i < 6; i += 1) {
         const px = ((phase * 38 + i * (w / 6)) % (w + 40)) - 20;
         const py = h * 0.32 + Math.cos(phase * 1.4 + i) * 28;
-        ctx.fillStyle = i % 2 === 0 ? chapter.accent : '#FFFFFF';
+        ctx.fillStyle = i % 2 === 0 ? waveStroke : '#FFFFFF';
         ctx.globalAlpha = 0.7;
         ctx.beginPath();
         ctx.arc(px, py, 2.4, 0, Math.PI * 2);
@@ -127,7 +129,7 @@ export default function ShowreelStage({ onOpenCampaign }) {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
     };
-  }, [chapter.accent, playing]);
+  }, [waveStroke, subStroke, playing]);
 
   const visualAssets = [
     ...IDENTITY.portraits.map((p) => ({ name: 'Abdul Hadi Portrait', src: p.src, tag: 'OPERATOR' })),
@@ -213,16 +215,16 @@ export default function ShowreelStage({ onOpenCampaign }) {
         <div className="showreel-aside">
           <span className="label showreel-kicker">
             <Sparkles size={13} aria-hidden="true" />
-            SHOWREEL &amp; VISUAL PIPELINE
+            PRESS PLAY · ENTER PORTFOLIO
           </span>
           <h3>Story, Short-Form Video, Copy &amp; Live Turnout</h3>
           <p className="muted">
-            Interactive portfolio built around kinetic motion, embedded PDF credentials, a live brand
-            audit tool, and visual campaign proof.
+            Built like a Matrix game loading screen in crisp White on Red. Meet me, test the
+            audit tool, read my hosted PDFs, or visit my live websites.
           </p>
           <div className="showreel-actions">
             <button type="button" className="btn btn-primary" onClick={onOpenCampaign}>
-              Explore Visual Campaigns
+              Press Play · Open Work &amp; Websites
             </button>
           </div>
         </div>

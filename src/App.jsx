@@ -62,8 +62,8 @@ export default function App() {
   const [stage, setStage] = useState(initial.stage);
   const [page, setPage] = useState(initial.page);
   const [theme, setTheme] = useState(() => {
-    const stored = readStorage('ah_theme', 'dark');
-    return stored === 'light' || stored === 'dark' || stored === 'amoled' ? stored : 'dark';
+    const stored = readStorage('ah_theme', 'crimson');
+    return stored === 'crimson' || stored === 'dark' || stored === 'light' ? stored : 'crimson';
   });
   const [soundOn, setSoundOn] = useState(() => Boolean(readStorage('ah_sound', false)));
   const [quote, setQuote] = useState(() => STOIC_QUOTES[1]);
@@ -87,11 +87,15 @@ export default function App() {
   }, [theme]);
 
   const cycleTheme = useCallback(() => {
-    setTheme((cur) => (cur === 'dark' ? 'amoled' : cur === 'amoled' ? 'light' : 'dark'));
+    setTheme((cur) => (cur === 'crimson' ? 'dark' : cur === 'dark' ? 'light' : 'crimson'));
   }, []);
 
   const themeButtonLabel =
-    theme === 'amoled' ? (t.menu.themeAmoled || 'Theme: AMOLED') : theme === 'dark' ? (t.menu.themeDark || 'Theme: Dark') : (t.menu.themeLight || 'Theme: Light');
+    theme === 'crimson'
+      ? (t.menu.themeCrimson || 'White on Red')
+      : theme === 'dark'
+        ? (t.menu.themeDark || 'Matrix Dark')
+        : (t.menu.themeLight || 'Clean Light');
 
   useEffect(() => {
     writeStorage('ah_sound', soundOn);
@@ -323,7 +327,14 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <ScrollProgressBar />
       <div className="bg-stage no-print" aria-hidden="true">
-        {(theme === 'dark' || theme === 'amoled') && <MatrixRain enabled theme="dark" speed={1} color="#00FF41" />}
+        {(theme === 'crimson' || theme === 'dark') && (
+          <MatrixRain
+            enabled
+            theme="dark"
+            speed={1}
+            color={theme === 'crimson' ? '#FFFFFF' : '#00FF41'}
+          />
+        )}
         <div className="grid-overlay" />
       </div>
 

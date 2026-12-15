@@ -7,11 +7,11 @@ import { safeRun } from './utils/safeInit.js';
 import './styles/tokens.css';
 import './styles/global.css';
 
-const VALID_THEMES = new Set(['light', 'dark', 'amoled']);
+const VALID_THEMES = new Set(['crimson', 'dark', 'light']);
 
 safeRun('bootstrap-theme', () => {
-  const savedTheme = readStorage('ah_theme', 'dark');
-  const initialTheme = VALID_THEMES.has(savedTheme) ? savedTheme : 'dark';
+  const savedTheme = readStorage('ah_theme', 'crimson');
+  const initialTheme = VALID_THEMES.has(savedTheme) ? savedTheme : 'crimson';
   document.documentElement.setAttribute('data-theme', initialTheme);
   document.documentElement.lang = 'en';
   document.documentElement.dir = 'ltr';

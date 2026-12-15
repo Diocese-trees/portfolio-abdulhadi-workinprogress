@@ -78,9 +78,9 @@ describe('Portfolio business logic & data integrity', () => {
     expect(cspHeader).not.toContain("'unsafe-inline'");
 
     const tokensCss = fs.readFileSync(path.join(ROOT_DIR, 'src/styles/tokens.css'), 'utf8');
+    expect(tokensCss).toContain("[data-theme='crimson']");
     expect(tokensCss).toContain("[data-theme='light']");
     expect(tokensCss).toContain("[data-theme='dark']");
-    expect(tokensCss).toContain("[data-theme='amoled']");
     expect(JSON.stringify(UI_COPY)).not.toContain('\u2014');
     expect(JSON.stringify(WHEN_DATA)).not.toContain('\u2014');
   });
@@ -119,6 +119,7 @@ describe('English-only UI, hosted tool & PDF viewer completeness', () => {
       'SETTINGS',
     ]);
     expect(fs.existsSync(path.join(ROOT_DIR, 'src/components/ShowreelStage.jsx'))).toBe(true);
+    expect(fs.existsSync(path.join(ROOT_DIR, 'src/components/WebsiteShowcase.jsx'))).toBe(true);
     expect(fs.existsSync(path.join(ROOT_DIR, 'src/components/PdfDeckViewer.jsx'))).toBe(true);
 
     const vercel = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'vercel.json'), 'utf8'));

@@ -7,9 +7,9 @@ export default function SettingsPage({
   onReplayLoader,
 }) {
   const themeChoices = [
-    { id: 'light', label: t.menu.themeLight || 'Light' },
-    { id: 'dark', label: t.menu.themeDark || 'Dark' },
-    { id: 'amoled', label: t.menu.themeAmoled || 'True AMOLED' },
+    { id: 'crimson', label: t.menu.themeCrimson || 'White on Red' },
+    { id: 'dark', label: t.menu.themeDark || 'Matrix Dark' },
+    { id: 'light', label: t.menu.themeLight || 'Clean Light' },
   ];
 
   return (

@@ -4,6 +4,7 @@ import { FileText, Search, Volume2, VolumeX, Wrench } from 'lucide-react';
 import { IDENTITY } from '../data/portfolio-registry.js';
 import CountUpMetric from './CountUpMetric.jsx';
 import ShowreelStage from './ShowreelStage.jsx';
+import WebsiteShowcase from './WebsiteShowcase.jsx';
 
 export default function GameMenuShell({
   t,
@@ -73,7 +74,7 @@ export default function GameMenuShell({
       </div>
 
       {/* Kinetic Video Showreel & Animated Brand/Portrait Marquee */}
-      <ShowreelStage onOpenCampaign={() => onSelectPage('CAMPAIGN')} />
+      <ShowreelStage theme={theme} onOpenCampaign={() => onSelectPage('CAMPAIGN')} />
 
       {/* Main 2-column Game Menu grid */}
       <div className="gm-grid">
@@ -184,6 +185,9 @@ export default function GameMenuShell({
           )}
         </section>
       </div>
+
+      {/* Dedicated Websites Showcase with Thumbnails & Direct Links */}
+      <WebsiteShowcase />
     </div>
   );
 }

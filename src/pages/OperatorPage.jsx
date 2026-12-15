@@ -1,6 +1,6 @@
 import ImageSlot from '../components/ImageSlot.jsx';
 import DelayedQuote from '../components/DelayedQuote.jsx';
-import { IDENTITY, WHO_DATA } from '../data/portfolio-registry.js';
+import { CONTENT_PILLARS, IDENTITY, WHO_DATA } from '../data/portfolio-registry.js';
 import { MEDIA_SLOTS } from '../data/media-slots.js';
 
 export default function OperatorPage({ t, quote, onRollQuote }) {
@@ -12,20 +12,20 @@ export default function OperatorPage({ t, quote, onRollQuote }) {
         <p>{t.operator.subtitle}</p>
       </div>
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section-flush">
         <div className="container">
           <div className="who-grid">
-            <div id="operator-bio" className="surface-panel card" style={{ gap: 18 }}>
-              <span className="tag">{t.operator.bioTag}</span>
+            <div id="operator-bio" className="surface-panel card">
+              <span className="tag">{t.operator.bioHeading || 'MY STORY'}</span>
               <div className="bio-lines">
                 {WHO_DATA.bioLines.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
               </div>
 
-              <div id="operator-creds" style={{ borderTop: '1px solid var(--dc-border)', paddingTop: 16 }}>
-                <span className="label">{t.operator.credsLabel}</span>
-                <ul style={{ listStyle: 'none', display: 'grid', gap: 8, marginTop: 10, fontSize: 15, color: 'var(--dc-muted)' }}>
+              <div id="operator-creds" className="dossier-block">
+                <span className="label">{t.operator.credentialsHeading || 'TRACK RECORD & CREDENTIALS'}</span>
+                <ul className="muted card-sub row-gap-sm" style={{ listStyle: 'none', display: 'grid', gap: 8 }}>
                   {WHO_DATA.credentials.map((c) => <li key={c}>• {c}</li>)}
                 </ul>
               </div>
@@ -33,11 +33,11 @@ export default function OperatorPage({ t, quote, onRollQuote }) {
 
             <div id="operator-portraits" style={{ display: 'grid', gap: 16 }}>
               {IDENTITY.portraits.map((p) => (
-                <div className="surface-panel card" style={{ padding: 16 }} key={p.src}>
+                <div className="surface-panel card" key={p.src}>
                   <div className="portrait-frame">
                     <img src={p.src} alt={p.alt} decoding="async" />
                   </div>
-                  <span className="mono muted" style={{ fontSize: 12 }}>{p.caption}</span>
+                  <span className="mono muted card-sub">{p.caption}</span>
                 </div>
               ))}
               <ImageSlot slot={MEDIA_SLOTS.whoEvent} compact labels={t.common} />
@@ -45,19 +45,31 @@ export default function OperatorPage({ t, quote, onRollQuote }) {
             </div>
           </div>
 
-          <div style={{ marginTop: 36 }}>
-            <div className="sec-subhead" style={{ marginTop: 0 }}>
-              <span>{t.operator.problemsHead}</span>
-              <span className="label">{t.operator.problemsSub}</span>
-            </div>
-            <div className="g2">
-              {t.operator.problems.map((item) => (
-                <div className="surface-panel card" key={item.title}>
-                  <h3 style={{ fontFamily: 'var(--dc-font-mono)', fontSize: 17 }}>{item.title}</h3>
-                  <p className="muted" style={{ fontSize: 14.5 }}>{item.detail}</p>
-                </div>
-              ))}
-            </div>
+          <div className="sec-subhead row-gap-xl">
+            <span>Content Strategy &amp; Playbook Pillars</span>
+            <span className="label">3 CORE PILLARS</span>
+          </div>
+          <div className="g3">
+            {CONTENT_PILLARS.map((pillar) => (
+              <div className="surface-panel card" key={pillar.id}>
+                <span className="tag">{pillar.metric}</span>
+                <h3 className="card-h2">{pillar.title}</h3>
+                <p className="muted card-sub">{pillar.summary}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="sec-subhead row-gap-xl">
+            <span>{t.operator.problemsHeading}</span>
+            <span className="label">{t.operator.problemsSub}</span>
+          </div>
+          <div className="g2">
+            {t.operator.problems.map((item) => (
+              <div className="surface-panel card" key={item.title}>
+                <h3 className="card-h2">{item.title}</h3>
+                <p className="muted card-sub">{item.detail}</p>
+              </div>
+            ))}
           </div>
 
           <DelayedQuote

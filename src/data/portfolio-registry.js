@@ -740,3 +740,75 @@ export const TEARDOWNS = [
     result: '20,000+ real organic views built across founder content.',
   },
 ];
+
+export const CONTENT_PILLARS = [
+  {
+    id: 'pillar-writing',
+    title: 'Clear Writing & Honest Copy',
+    metric: '17-Page Ad Guide · 100-Point Check',
+    summary: 'Plain-English landing pages, founder posts, and ads with zero fake urgency or inflated numbers.',
+  },
+  {
+    id: 'pillar-video',
+    title: 'Short-Form Video & Storytelling',
+    metric: '31,000+ Views · 1st Place Reel',
+    summary: 'Three-second video hooks and visual storytelling built to hold viewer attention without ad spend.',
+  },
+  {
+    id: 'pillar-events',
+    title: 'Live Events & Community Growth',
+    metric: '700+ Signups · 30+ Teams Led',
+    summary: 'Turning online creator momentum into full campus auditoriums, workshops, and B2B meetings.',
+  },
+];
+
+export const LIVE_WEBSITES = [
+  {
+    id: 'site-emplowise',
+    name: 'Emplowise',
+    role: 'Co-Founder · Remote HR',
+    domainLabel: 'diocese-trees.github.io/Emplowise-Website-Phase-I',
+    url: 'https://diocese-trees.github.io/Emplowise-Website-Phase-I/',
+    slotId: 'SITE_EMPLOWISE_THUMB',
+    expectedThumbPath: 'public/assets/sites/emplowise-site.jpg',
+    thumbnail: '',
+    logo: './assets/emplowise-full-white.png',
+    story: 'First public site explaining remote HR workflows and onboarding steps for Pakistani teams.',
+  },
+  {
+    id: 'site-tcn',
+    name: 'The Creative Nexus (TCN)',
+    role: 'Founding Member · Growth Lead',
+    domainLabel: 'diocese-trees.github.io/the-creative-nexus',
+    url: 'https://diocese-trees.github.io/the-creative-nexus/index.html',
+    slotId: 'SITE_TCN_THUMB',
+    expectedThumbPath: 'public/assets/sites/tcn-site.jpg',
+    thumbnail: '',
+    logo: './assets/tcn-full-transparent.png',
+    story: 'Hub for Karachi creators across six active wings covering speaking, writing, films, and events.',
+  },
+  {
+    id: 'site-elite',
+    name: 'ELITE (TCN Wing)',
+    role: 'Leadership & Speaking',
+    domainLabel: 'diocese-trees.github.io/the-creative-nexus/elite.html',
+    url: 'https://diocese-trees.github.io/the-creative-nexus/elite.html',
+    slotId: 'SITE_ELITE_THUMB',
+    expectedThumbPath: 'public/assets/sites/elite-site.jpg',
+    thumbnail: '',
+    logo: './assets/elite-full-transparent.png',
+    story: 'Editorial wing site built around clear communication, peer mentorship, and leadership talks.',
+  },
+  {
+    id: 'site-discreet',
+    name: 'DISCREET',
+    role: 'Flagship Open Library',
+    domainLabel: 'diocese-trees.github.io/discreet',
+    url: 'https://diocese-trees.github.io/discreet/',
+    slotId: 'SITE_DISCREET_THUMB',
+    expectedThumbPath: 'public/assets/sites/discreet-site.jpg',
+    thumbnail: '',
+    logo: './assets/discreet-seal-clean.png',
+    story: 'Minimal black-and-white career library sharing practical study notes and real lessons by learners.',
+  },
+];

@@ -94,10 +94,15 @@ async function run() {
       }
     });
 
-    // 1. Non-blocking immediate first load at '/' with Kinetic Showreel & Zero Urdu button
+    // 1. Non-blocking immediate first load at '/' with White-on-Red Showreel & Websites showcase
     await page.goto(BASE_URL, { waitUntil: 'networkidle' });
     await page.waitForSelector('.gm-wrap');
     await page.waitForSelector('.showreel-stage');
+    await page.waitForSelector('.site-showcase-wrap');
+    const siteCards = await page.locator('.site-thumb-card').count();
+    if (siteCards !== 4) {
+      throw new Error(`Expected 4 website thumbnail cards, got ${siteCards}`);
+    }
     const blockingSplashCount = await page.locator('.cod-loader-screen').count();
     if (blockingSplashCount !== 0) {
       throw new Error('Expected non-blocking first load at /, but splash overlay rendered');
@@ -108,25 +113,25 @@ async function run() {
     }
     await page.locator('.chapter-chip', { hasText: 'REEL 02' }).click();
 
-    // 2. Theme switching across Dark -> True AMOLED -> Light + reload persistence
+    // 2. Theme switching across White-on-Red (crimson) -> Matrix Dark -> Clean Light + persistence
     const themeBtn = page.locator('.gm-controls button').nth(1);
     const initialTheme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
-    if (initialTheme !== 'dark') throw new Error(`Expected default dark theme, got ${initialTheme}`);
+    if (initialTheme !== 'crimson') throw new Error(`Expected default crimson White-on-Red theme, got ${initialTheme}`);
 
     await themeBtn.click();
-    const amoledTheme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
-    if (amoledTheme !== 'amoled') throw new Error(`Expected amoled theme after click, got ${amoledTheme}`);
+    const darkTheme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
+    if (darkTheme !== 'dark') throw new Error(`Expected dark theme after click, got ${darkTheme}`);
 
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForSelector('.gm-wrap');
-    const persistedAmoled = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
-    if (persistedAmoled !== 'amoled') throw new Error(`AMOLED theme did not persist across reload`);
+    const persistedDark = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
+    if (persistedDark !== 'dark') throw new Error(`Dark theme did not persist across reload`);
 
     await page.locator('.gm-controls button').nth(1).click();
     const lightTheme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
     if (lightTheme !== 'light') throw new Error(`Expected light theme after click, got ${lightTheme}`);
 
-    // Restore dark theme cleanly for core QA checks
+    // Restore White-on-Red signature theme cleanly
     await page.locator('.gm-controls button').nth(1).click();
 
     // 3. Ctrl+K Quick Jump -> Campaign Dossier Drawer -> Close
@@ -173,9 +178,9 @@ async function run() {
     if (SAVE_SHOTS) {
       fs.mkdirSync(SHOTS_DIR, { recursive: true });
       const shotTargets = [
-        { file: 'desktop-dark.png', width: 1440, height: 900, theme: 'dark' },
+        { file: 'desktop-dark.png', width: 1440, height: 900, theme: 'crimson' },
         { file: 'desktop-light.png', width: 1440, height: 900, theme: 'light' },
-        { file: 'mobile-dark.png', width: 375, height: 812, theme: 'dark' },
+        { file: 'mobile-dark.png', width: 375, height: 812, theme: 'crimson' },
         { file: 'mobile-light.png', width: 375, height: 812, theme: 'light' },
       ];
       for (const s of shotTargets) {

@@ -1,5 +1,30 @@
-/* DECIPHER DESIGN TOKENS: LIGHT MINIMAL + DARK SLATE + TRUE AMOLED (#000000) */
+/* DECIPHER DESIGN TOKENS: WHITE-ON-RED SIGNATURE + MATRIX DARK + LIGHT MINIMAL */
 :root,
+[data-theme='crimson'] {
+  --dc-bg: #6B0B14;
+  --dc-surface: #82101B;
+  --dc-surface-2: #9B1623;
+  --dc-text: #FFFFFF;
+  --dc-muted: #FDE2E4;
+  --dc-accent: #FFFFFF;
+  --dc-emerald: #FFFFFF;
+  --dc-accent-ink: #6B0B14;
+  --dc-red: #FFFFFF;
+  --dc-strike-red: #FFE4E6;
+  --dc-border: rgba(255, 255, 255, 0.34);
+  --dc-border-strong: #FFFFFF;
+  --dc-header-bg: #58070F;
+  --dc-drawer-bg: #6B0B14;
+  --dc-grid-line: rgba(255, 255, 255, 0.08);
+  --dc-radius: 4px;
+  --dc-radius-sm: 2px;
+  --dc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --dc-font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --dc-font-serif: 'Spectral', Georgia, 'Times New Roman', serif;
+  --dc-container-max: 1200px;
+  --dc-ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 [data-theme='light'] {
   --dc-bg: #FFFFFF;
   --dc-surface: #F6F7F6;
@@ -18,17 +43,12 @@
   --dc-grid-line: rgba(0, 0, 0, 0.04);
   --dc-radius: 6px;
   --dc-radius-sm: 4px;
-  --dc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --dc-font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --dc-font-serif: 'Spectral', Georgia, 'Times New Roman', serif;
-  --dc-container-max: 1200px;
-  --dc-ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 [data-theme='dark'] {
-  --dc-bg: #08100C;
-  --dc-surface: #0D1812;
-  --dc-surface-2: #13231A;
+  --dc-bg: #050806;
+  --dc-surface: #0A120D;
+  --dc-surface-2: #111F16;
   --dc-text: #F8FAFC;
   --dc-muted: #A7B8AE;
   --dc-accent: #00FF41;
@@ -38,29 +58,9 @@
   --dc-strike-red: #FF1E38;
   --dc-border: rgba(0, 255, 65, 0.28);
   --dc-border-strong: #00FF41;
-  --dc-header-bg: #08100C;
-  --dc-drawer-bg: #08100C;
+  --dc-header-bg: #050806;
+  --dc-drawer-bg: #050806;
   --dc-grid-line: rgba(0, 255, 65, 0.055);
-  --dc-radius: 4px;
-  --dc-radius-sm: 3px;
-}
-
-[data-theme='amoled'] {
-  --dc-bg: #000000;
-  --dc-surface: #040705;
-  --dc-surface-2: #09100B;
-  --dc-text: #FFFFFF;
-  --dc-muted: #A3B3A8;
-  --dc-accent: #00FF41;
-  --dc-emerald: #00FF41;
-  --dc-accent-ink: #000000;
-  --dc-red: #FF3B3B;
-  --dc-strike-red: #FF1E38;
-  --dc-border: rgba(0, 255, 65, 0.28);
-  --dc-border-strong: #00FF41;
-  --dc-header-bg: #000000;
-  --dc-drawer-bg: #000000;
-  --dc-grid-line: rgba(0, 255, 65, 0.05);
   --dc-radius: 0px;
   --dc-radius-sm: 0px;
 }
