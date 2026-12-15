@@ -56,6 +56,32 @@ export default function ProtocolContact({ preselectedOffer = '', prefilledMessag
       return;
     }
 
+    setStatus({ state: 'sending', msg: '' });
+    try {
+      const apiRes = await fetch('./api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: cleanName,
+          email: cleanEmail,
+          subject: cleanSubject,
+          message: cleanMessage,
+          company: form.company,
+        }),
+      });
+      if (apiRes.ok) {
+        const data = await apiRes.json().catch(() => ({}));
+        if (data?.ok) {
+          lastSentAt.current = Date.now();
+          setForm({ name: '', email: '', subject: preselectedOffer || '', message: '', company: '' });
+          setStatus({ state: 'ok', msg: copy.okSent || 'Message sent. Abdul Hadi will reply soon.' });
+          return;
+        }
+      }
+    } catch {
+      /* Serverless endpoint unavailable on static host; continue to fallback */
+    }
+
     const hasWeb3 = CONTACT_CONFIG.provider === 'web3forms' && Boolean(CONTACT_CONFIG.web3formsAccessKey);
     const hasFormspree =
       CONTACT_CONFIG.provider === 'formspree' &&
@@ -74,7 +100,6 @@ export default function ProtocolContact({ preselectedOffer = '', prefilledMessag
       return;
     }
 
-    setStatus({ state: 'sending', msg: '' });
     try {
       const url = hasWeb3 ? 'https://api.web3forms.com/submit' : CONTACT_CONFIG.formspreeEndpoint;
       const payload = hasWeb3

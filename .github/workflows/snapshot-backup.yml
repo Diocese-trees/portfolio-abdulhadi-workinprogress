@@ -1,0 +1,33 @@
+name: Pre-Refine GitHub Copy Snapshot
+
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        description: 'Snapshot label prefix (for example: pre-refine, phase-2, media-sync)'
+        required: false
+        default: 'pre-refine'
+
+permissions:
+  contents: write
+
+jobs:
+  create-github-copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Create Immutable Copy Branch and Backup Tag
+        run: |
+          LABEL=$(echo "${{ github.event.inputs.label }}" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9-]/-/g' | cut -c1-32)
+          [ -z "$LABEL" ] && LABEL="pre-refine"
+          STAMP=$(date -u +"%Y%m%d-%H%M%S")
+          TAG="backup/${LABEL}-${STAMP}"
+          BRANCH="snapshots/${LABEL}-${STAMP}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git branch "$BRANCH" HEAD
+          git tag "$TAG" HEAD
+          git push origin "$BRANCH" "$TAG"
+          echo "Created copy branch $BRANCH and tag $TAG at $(git rev-parse --short HEAD)"

@@ -1,0 +1,50 @@
+name: Portfolio Reiteration Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Pipeline mode'
+        required: true
+        type: choice
+        default: 'snapshot-and-validate'
+        options:
+          - snapshot-and-validate
+          - full-e2e-gate
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot-before-refine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push Pre-Iteration Snapshot Copy
+        run: |
+          STAMP=$(date -u +"%Y%m%d-%H%M%S")
+          BRANCH="snapshots/iterate-${STAMP}"
+          TAG="backup/iterate-${STAMP}"
+          git branch "$BRANCH" HEAD
+          git tag "$TAG" HEAD
+          git push origin "$BRANCH" "$TAG"
+
+  validate-iteration:
+    needs: snapshot-before-refine
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Run Multi-Viewport Smoke Gate
+        if: ${{ github.event.inputs.mode == 'full-e2e-gate' }}
+        run: |
+          npx playwright-core install chromium --with-deps
+          node tests/e2e-smoke.mjs
