@@ -1,11 +1,7 @@
-import { LANGUAGES } from '../data/i18n.js';
-
 export default function SettingsPage({
   t,
-  lang,
   theme,
   soundOn,
-  onSelectLang,
   onSelectTheme,
   onToggleSound,
   onReplayLoader,
@@ -29,17 +25,17 @@ export default function SettingsPage({
           <div className="g2">
             <div className="surface-panel card">
               <span className="tag">01</span>
-              <h2 className="card-h2">{t.settings.langHead}</h2>
-              <p className="muted card-sub">{t.settings.langDesc}</p>
+              <h2 className="card-h2">{t.settings.themeHead}</h2>
+              <p className="muted card-sub">{t.settings.themeDesc}</p>
               <div className="filter-row row-gap-sm">
-                {LANGUAGES.map((l) => (
+                {themeChoices.map((tc) => (
                   <button
-                    key={l.code}
+                    key={tc.id}
                     type="button"
-                    className={`filter-btn${lang === l.code ? ' on' : ''}`}
-                    onClick={() => onSelectLang(l.code)}
+                    className={`filter-btn${theme === tc.id ? ' on' : ''}`}
+                    onClick={() => onSelectTheme(tc.id)}
                   >
-                    {l.name}
+                    {tc.label}
                   </button>
                 ))}
               </div>
@@ -72,20 +68,8 @@ export default function SettingsPage({
 
             <div className="surface-panel card">
               <span className="tag">04</span>
-              <h2 className="card-h2">{t.settings.themeHead}</h2>
-              <p className="muted card-sub">{t.settings.themeDesc}</p>
-              <div className="filter-row row-gap-sm">
-                {themeChoices.map((tc) => (
-                  <button
-                    key={tc.id}
-                    type="button"
-                    className={`filter-btn${theme === tc.id ? ' on' : ''}`}
-                    onClick={() => onSelectTheme(tc.id)}
-                  >
-                    {tc.label}
-                  </button>
-                ))}
-              </div>
+              <h2 className="card-h2">{t.settings.statusHead}</h2>
+              <p className="muted card-sub">{t.settings.statusNote}</p>
             </div>
           </div>
         </div>

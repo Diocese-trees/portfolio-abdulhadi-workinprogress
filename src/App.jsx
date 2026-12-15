@@ -1,4 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import MatrixRain from './components/MatrixRain.jsx';
 import DualLanding from './components/DualLanding.jsx';
 import GameMenuShell from './components/GameMenuShell.jsx';
@@ -50,6 +51,12 @@ function RouteSkeleton({ label }) {
   );
 }
 
+function ScrollProgressBar() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 280, damping: 30, restDelta: 0.001 });
+  return <motion.div className="scroll-progress-bar no-print" style={{ scaleX }} aria-hidden="true" />;
+}
+
 export default function App() {
   const initial = useMemo(resolveInitialRoute, []);
   const [stage, setStage] = useState(initial.stage);
@@ -58,7 +65,6 @@ export default function App() {
     const stored = readStorage('ah_theme', 'dark');
     return stored === 'light' || stored === 'dark' || stored === 'amoled' ? stored : 'dark';
   });
-  const [lang, setLang] = useState(() => readStorage('ah_lang', 'en'));
   const [soundOn, setSoundOn] = useState(() => Boolean(readStorage('ah_sound', false)));
   const [quote, setQuote] = useState(() => STOIC_QUOTES[1]);
   const [activeProject, setActiveProject] = useState(initial.item);
@@ -71,13 +77,7 @@ export default function App() {
   const drawerTouchRef = useRef(null);
   const copyLinkTimerRef = useRef(0);
 
-  const t = UI_COPY[lang] || UI_COPY.en;
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
-    writeStorage('ah_lang', lang);
-  }, [lang]);
+  const t = UI_COPY.en;
 
   useEffect(() => {
     safeRun('sync-theme', () => {
@@ -290,34 +290,38 @@ export default function App() {
 
   if (stage === 'doors') {
     return (
-      <DualLanding
-        t={t}
-        lang={lang}
-        onSelectLang={setLang}
-        onPickDoor={handlePickDoor}
-      />
+      <MotionConfig reducedMotion="user">
+        <DualLanding
+          t={t}
+          onPickDoor={handlePickDoor}
+          onSkipToMenu={finishLoaderToMenu}
+        />
+      </MotionConfig>
     );
   }
 
   if (stage === 'loading') {
     return (
-      <Suspense fallback={<RouteSkeleton label={t.common.loadingView} />}>
-        <CodSplashLoader
-          t={t}
-          quote={quote}
-          soundOn={soundOn}
-          onComplete={finishLoaderToMenu}
-          onSkip={finishLoaderToMenu}
-          onPlaySound={soundTrigger}
-        />
-      </Suspense>
+      <MotionConfig reducedMotion="user">
+        <Suspense fallback={<RouteSkeleton label={t.common.loadingView} />}>
+          <CodSplashLoader
+            t={t}
+            quote={quote}
+            soundOn={soundOn}
+            onComplete={finishLoaderToMenu}
+            onSkip={finishLoaderToMenu}
+            onPlaySound={soundTrigger}
+          />
+        </Suspense>
+      </MotionConfig>
     );
   }
 
   const currentSectionMeta = t.menu.sections.find((s) => s.id === page) || t.menu.sections[0];
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+      <ScrollProgressBar />
       <div className="bg-stage no-print" aria-hidden="true">
         {(theme === 'dark' || theme === 'amoled') && <MatrixRain enabled theme="dark" speed={1} color="#00FF41" />}
         <div className="grid-overlay" />
@@ -330,14 +334,12 @@ export default function App() {
           {stage === 'menu' && (
             <GameMenuShell
               t={t}
-              lang={lang}
               theme={theme}
               themeLabel={themeButtonLabel}
               soundOn={soundOn}
               quote={quote}
               onSelectPage={(id) => openPage(id)}
               onCycleTheme={cycleTheme}
-              onToggleLang={() => setLang((c) => (c === 'en' ? 'ur' : 'en'))}
               onToggleSound={() => setSoundOn((s) => !s)}
               onOpenJump={() => setJumpOpen(true)}
               onRollQuote={handleRollQuote}
@@ -357,63 +359,68 @@ export default function App() {
                     <button type="button" className="ctrl-btn" onClick={() => setJumpOpen(true)}>
                       {t.jump.btnLabel}
                     </button>
-                    <button type="button" className="ctrl-btn" onClick={cycleTheme}>
+                    <button type="button" className="ctrl-btn on" onClick={cycleTheme}>
                       {themeButtonLabel}
-                    </button>
-                    <button type="button" className="ctrl-btn" onClick={() => setLang((c) => (c === 'en' ? 'ur' : 'en'))}>
-                      {lang === 'en' ? 'اردو (UR)' : 'English (EN)'}
                     </button>
                   </div>
                 </div>
               </div>
 
               <Suspense fallback={<RouteSkeleton label={t.common.loadingView} />}>
-                {page === 'CAMPAIGN' && (
-                  <CampaignPage
-                    t={t}
-                    theme={theme}
-                    quote={quote}
-                    onRollQuote={handleRollQuote}
-                    onOpenProject={handleOpenProject}
-                    onSound={soundTrigger}
-                  />
-                )}
-                {page === 'OPERATOR' && (
-                  <OperatorPage t={t} quote={quote} onRollQuote={handleRollQuote} />
-                )}
-                {page === 'MISSIONS' && (
-                  <MissionsPage
-                    t={t}
-                    quote={quote}
-                    onRollQuote={handleRollQuote}
-                    onSendGapsToComms={(msg) => openPage('COMMS', t.comms.subjects[2], msg)}
-                    onOpenResourceComms={(sub) => openPage('COMMS', sub)}
-                  />
-                )}
-                {page === 'INTEL' && (
-                  <IntelPage t={t} quote={quote} onRollQuote={handleRollQuote} />
-                )}
-                {page === 'COMMS' && (
-                  <CommsPage
-                    t={t}
-                    quote={quote}
-                    onRollQuote={handleRollQuote}
-                    preselectedSubject={preselectedSubject || t.comms.subjects[0]}
-                    prefilledMessage={prefilledMessage}
-                  />
-                )}
-                {page === 'SETTINGS' && (
-                  <SettingsPage
-                    t={t}
-                    lang={lang}
-                    theme={theme}
-                    soundOn={soundOn}
-                    onSelectLang={setLang}
-                    onSelectTheme={setTheme}
-                    onToggleSound={() => setSoundOn((s) => !s)}
-                    onReplayLoader={() => setStage('loading')}
-                  />
-                )}
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={page}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.22 }}
+                  >
+                    {page === 'CAMPAIGN' && (
+                      <CampaignPage
+                        t={t}
+                        theme={theme}
+                        quote={quote}
+                        onRollQuote={handleRollQuote}
+                        onOpenProject={handleOpenProject}
+                        onSound={soundTrigger}
+                      />
+                    )}
+                    {page === 'OPERATOR' && (
+                      <OperatorPage t={t} quote={quote} onRollQuote={handleRollQuote} />
+                    )}
+                    {page === 'MISSIONS' && (
+                      <MissionsPage
+                        t={t}
+                        quote={quote}
+                        onRollQuote={handleRollQuote}
+                        onSendGapsToComms={(msg) => openPage('COMMS', t.comms.subjects[2], msg)}
+                        onOpenResourceComms={(sub) => openPage('COMMS', sub)}
+                      />
+                    )}
+                    {page === 'INTEL' && (
+                      <IntelPage t={t} quote={quote} onRollQuote={handleRollQuote} />
+                    )}
+                    {page === 'COMMS' && (
+                      <CommsPage
+                        t={t}
+                        quote={quote}
+                        onRollQuote={handleRollQuote}
+                        preselectedSubject={preselectedSubject || t.comms.subjects[0]}
+                        prefilledMessage={prefilledMessage}
+                      />
+                    )}
+                    {page === 'SETTINGS' && (
+                      <SettingsPage
+                        t={t}
+                        theme={theme}
+                        soundOn={soundOn}
+                        onSelectTheme={setTheme}
+                        onToggleSound={() => setSoundOn((s) => !s)}
+                        onReplayLoader={() => setStage('loading')}
+                      />
+                    )}
+                  </motion.div>
+                </AnimatePresence>
               </Suspense>
             </>
           )}
@@ -435,17 +442,25 @@ export default function App() {
         onSelectItem={openItemFromJump}
       />
 
-      {activeProject && (
-        <div
-          className="drawer-backdrop no-print"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${activeProject.name} Details`}
-          onClick={(e) => e.target === e.currentTarget && closeModal()}
-        >
-          <aside
-            className="dossier-drawer"
-            onTouchStart={(e) => {
+      <AnimatePresence>
+        {activeProject && (
+          <motion.div
+            className="drawer-backdrop no-print"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${activeProject.name} Details`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={(e) => e.target === e.currentTarget && closeModal()}
+          >
+            <motion.aside
+              className="dossier-drawer"
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+              onTouchStart={(e) => {
               const pt = e.touches[0];
               if (pt) drawerTouchRef.current = { x: pt.clientX, y: pt.clientY };
             }}
@@ -523,13 +538,14 @@ export default function App() {
             {isSafeUrl(activeProject.url) && (
               <div className="dossier-block">
                 <a className="btn btn-signal" href={activeProject.url} target="_blank" rel="noopener noreferrer">
-                  {t.common.openProject}
+                  {t.common.openLink || t.common.openProject}
                 </a>
               </div>
             )}
-          </aside>
-        </div>
-      )}
-    </>
+            </motion.aside>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </MotionConfig>
   );
 }

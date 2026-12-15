@@ -915,8 +915,103 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
 .section-flush { padding-top: 0; }
 .card-h2 { font-family: var(--dc-font-mono); font-size: 20px; }
-.card-sub { font-size: 14.5px; }
+.card-sub { font-size: 14px; }
 .row-gap-sm { margin-top: 8px; }
+.row-gap-md { margin-top: 20px; }
+.row-gap-lg { margin-top: 28px; }
+.row-gap-xl { margin-top: 40px; }
+.doc-row-plain { border: 0; padding: 0; }
+
+/* Scroll Progress Laser Line */
+.scroll-progress-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 300;
+  background: linear-gradient(90deg, var(--dc-emerald), #A7F3D0);
+  transform-origin: 0% 50%;
+}
+
+/* Kinetic Showreel & Image Marquee */
+.showreel-stage { display: grid; gap: 16px; }
+.showreel-grid { display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 18px; align-items: stretch; }
+.showreel-viewport {
+  position: relative; min-height: 280px; border-radius: var(--dc-radius);
+  border: 1.5px solid var(--dc-emerald); background: #030704; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: 0 0 36px rgba(0, 255, 65, 0.12);
+}
+.showreel-video-el {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; pointer-events: none;
+}
+.showreel-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}
+.showreel-overlay {
+  position: relative; z-index: 2; padding: 20px; height: 100%;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  background: linear-gradient(180deg, rgba(3, 7, 4, 0.35) 0%, rgba(3, 7, 4, 0.82) 100%);
+  color: #F8FAFC;
+}
+.showreel-top-hud { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.showreel-live-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+  border: 1px solid var(--dc-emerald); color: var(--dc-emerald); font-size: 11px;
+  background: rgba(0, 0, 0, 0.72); border-radius: var(--dc-radius-sm);
+}
+.showreel-caption-box { display: grid; gap: 6px; max-width: 52ch; }
+.showreel-caption-box h2 { font-family: var(--dc-font-mono); font-size: clamp(19px, 2.3vw, 26px); color: #FFFFFF; }
+.showreel-caption-box p { font-size: 14px; color: #D1D5DB; line-height: 1.5; }
+.showreel-chapters { display: flex; gap: 8px; flex-wrap: wrap; }
+.chapter-chip {
+  padding: 5px 10px; font-size: 11px; border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--dc-radius-sm); background: rgba(0, 0, 0, 0.65); color: #E5E7EB; transition: 0.16s;
+}
+.chapter-chip:hover, .chapter-chip.active {
+  border-color: var(--dc-emerald); color: var(--dc-accent-ink); background: var(--dc-emerald); font-weight: 700;
+}
+.showreel-aside {
+  padding: 24px; border: 1px solid var(--dc-border); border-radius: var(--dc-radius);
+  background: var(--dc-surface); display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+}
+.showreel-kicker { display: inline-flex; align-items: center; gap: 6px; }
+.showreel-aside h3 { font-family: var(--dc-font-mono); font-size: clamp(18px, 2vw, 24px); line-height: 1.25; }
+.showreel-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.marquee-shell {
+  overflow: hidden; border: 1px solid var(--dc-border); border-radius: var(--dc-radius);
+  background: var(--dc-surface); padding: 10px 0;
+}
+.marquee-track { display: flex; gap: 14px; width: max-content; padding-inline: 12px; }
+.marquee-card {
+  display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px;
+  border: 1px solid var(--dc-border); border-radius: var(--dc-radius-sm);
+  background: var(--dc-surface-2); flex-shrink: 0; transition: border-color 0.16s, transform 0.16s;
+}
+.marquee-card:hover { border-color: var(--dc-emerald); transform: translateY(-2px); }
+.marquee-card img { width: 34px; height: 34px; object-fit: contain; border-radius: 4px; background: #0B110E; padding: 2px; }
+.marquee-meta { font-size: 11.5px; color: var(--dc-text); white-space: nowrap; }
+
+/* Animated Game Menu pill & Preview */
+.gm-item { position: relative; overflow: hidden; }
+.gm-active-indicator {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--dc-emerald);
+}
+.gm-preview-inner { display: grid; gap: 14px; }
+
+/* Hosted Audit Gauge & PDF Deck Viewer */
+.checkup-gauge-wrap { position: relative; width: 76px; height: 76px; display: grid; place-items: center; }
+.checkup-gauge-val { position: absolute; font-size: 15px; font-weight: 700; color: var(--dc-text); }
+.pdf-deck-box { display: grid; gap: 16px; }
+.pdf-deck-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+.pdf-frame-wrap {
+  border: 1.5px solid var(--dc-border-strong); border-radius: var(--dc-radius-sm);
+  overflow: hidden; background: #111827; height: min(74vh, 680px);
+}
+.pdf-embed-frame { width: 100%; height: 100%; border: 0; display: block; }
+
+@media (max-width: 960px) {
+  .showreel-grid { grid-template-columns: 1fr; }
+  .pdf-frame-wrap { height: 480px; }
+}
 
 @media (pointer: coarse) {
   .ctrl-btn, .filter-btn, .btn { min-height: 44px; min-width: 44px; }

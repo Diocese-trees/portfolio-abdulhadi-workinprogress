@@ -106,20 +106,24 @@ describe('Portfolio business logic & data integrity', () => {
   });
 });
 
-describe('English & Urdu translation completeness', () => {
-  it('has identical top-level and nested section keys across EN and UR', () => {
-    const enKeys = Object.keys(UI_COPY.en).sort();
-    const urKeys = Object.keys(UI_COPY.ur).sort();
-    expect(urKeys).toEqual(enKeys);
-    expect(Object.keys(UI_COPY.ur.comms).sort()).toEqual(Object.keys(UI_COPY.en.comms).sort());
-    expect(Object.keys(UI_COPY.ur.achievements).sort()).toEqual(Object.keys(UI_COPY.en.achievements).sort());
-    expect(Object.keys(UI_COPY.ur.settings).sort()).toEqual(Object.keys(UI_COPY.en.settings).sort());
-    expect(Object.keys(UI_COPY.ur.doors).sort()).toEqual(Object.keys(UI_COPY.en.doors).sort());
-    expect(Object.keys(UI_COPY.ur.loader).sort()).toEqual(Object.keys(UI_COPY.en.loader).sort());
-    expect(Object.keys(UI_COPY.ur.common).sort()).toEqual(Object.keys(UI_COPY.en.common).sort());
-    expect(Object.keys(UI_COPY.ur.jump).sort()).toEqual(Object.keys(UI_COPY.en.jump).sort());
-    expect(UI_COPY.ur.menu.sections.map((s) => s.id)).toEqual(UI_COPY.en.menu.sections.map((s) => s.id));
-    expect(UI_COPY.ur.checkup.questions.length).toBe(UI_COPY.en.checkup.questions.length);
+describe('English-only UI, hosted tool & PDF viewer completeness', () => {
+  it('removes Urdu language dictionary and includes Showreel, Audit Tool, and PDF Viewer', () => {
+    expect(UI_COPY.ur).toBeUndefined();
+    expect(UI_COPY.en.checkup.questions.length).toBe(5);
+    expect(UI_COPY.en.menu.sections.map((s) => s.id)).toEqual([
+      'CAMPAIGN',
+      'OPERATOR',
+      'MISSIONS',
+      'INTEL',
+      'COMMS',
+      'SETTINGS',
+    ]);
+    expect(fs.existsSync(path.join(ROOT_DIR, 'src/components/ShowreelStage.jsx'))).toBe(true);
+    expect(fs.existsSync(path.join(ROOT_DIR, 'src/components/PdfDeckViewer.jsx'))).toBe(true);
+
+    const vercel = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'vercel.json'), 'utf8'));
+    const cspHeader = vercel.headers[0].headers.find((h) => h.key === 'Content-Security-Policy')?.value || '';
+    expect(cspHeader).toContain("frame-src 'self'");
   });
 });
 

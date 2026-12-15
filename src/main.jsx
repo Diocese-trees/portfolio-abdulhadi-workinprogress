@@ -9,16 +9,12 @@ import './styles/global.css';
 
 const VALID_THEMES = new Set(['light', 'dark', 'amoled']);
 
-// Synchronous pre-mount theme & direction application to prevent polarity flicker
 safeRun('bootstrap-theme', () => {
   const savedTheme = readStorage('ah_theme', 'dark');
   const initialTheme = VALID_THEMES.has(savedTheme) ? savedTheme : 'dark';
   document.documentElement.setAttribute('data-theme', initialTheme);
-
-  const savedLang = readStorage('ah_lang', 'en');
-  const initialLang = savedLang === 'ur' ? 'ur' : 'en';
-  document.documentElement.lang = initialLang;
-  document.documentElement.dir = initialLang === 'ur' ? 'rtl' : 'ltr';
+  document.documentElement.lang = 'en';
+  document.documentElement.dir = 'ltr';
 });
 
 ReactDOM.createRoot(document.getElementById('root')).render(

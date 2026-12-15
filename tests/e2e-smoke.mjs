@@ -94,13 +94,19 @@ async function run() {
       }
     });
 
-    // 1. Non-blocking immediate first load at '/'
+    // 1. Non-blocking immediate first load at '/' with Kinetic Showreel & Zero Urdu button
     await page.goto(BASE_URL, { waitUntil: 'networkidle' });
     await page.waitForSelector('.gm-wrap');
+    await page.waitForSelector('.showreel-stage');
     const blockingSplashCount = await page.locator('.cod-loader-screen').count();
     if (blockingSplashCount !== 0) {
       throw new Error('Expected non-blocking first load at /, but splash overlay rendered');
     }
+    const urduCount = await page.locator('button:has-text("اردو")').count();
+    if (urduCount !== 0) {
+      throw new Error('Expected Urdu switcher to be removed, but found Urdu button');
+    }
+    await page.locator('.chapter-chip', { hasText: 'REEL 02' }).click();
 
     // 2. Theme switching across Dark -> True AMOLED -> Light + reload persistence
     const themeBtn = page.locator('.gm-controls button').nth(1);
@@ -133,16 +139,22 @@ async function run() {
     await page.waitForSelector('#campaign-target');
     await assertNoBrokenImages(page, '#campaign');
 
-    // 4. Achievement filter test & checkup score test
+    // 4. Achievement filter test, Hosted Audit Tool & Hosted PDF Viewer check
     await page.locator('.filter-btn', { hasText: 'Events & Ops' }).click();
     const filteredCards = await page.locator('.trophy-card').count();
     if (filteredCards !== 3) throw new Error(`Expected 3 Events & Ops badges, got ${filteredCards}`);
 
     await page.goto(`${BASE_URL}#missions`, { waitUntil: 'networkidle' });
-    await page.waitForSelector('.checkup-box');
+    await page.locator('.checkup-box').scrollIntoViewIfNeeded();
+    await page.waitForSelector('.checkup-item input[type="checkbox"]');
     await page.locator('.checkup-item input[type="checkbox"]').first().check();
     const scoreText = await page.locator('.checkup-score-num').innerText();
-    if (!scoreText.includes('1 / 5')) throw new Error(`Expected score 1 / 5, got ${scoreText}`);
+    if (!scoreText.includes('1/5')) throw new Error(`Expected score 1/5, got ${scoreText}`);
+
+    await page.goto(`${BASE_URL}#intel`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('.pdf-embed-frame');
+    const pdfSrc = await page.locator('.pdf-embed-frame').getAttribute('src');
+    if (!pdfSrc || !pdfSrc.includes('.pdf')) throw new Error(`Expected live PDF iframe src, got ${pdfSrc}`);
 
     // 5. Multi-viewport overflow audit (5 required screen sizes)
     for (const vp of VIEWPORTS) {

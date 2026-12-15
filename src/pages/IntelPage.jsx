@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import ImageSlot from '../components/ImageSlot.jsx';
+import PdfDeckViewer from '../components/PdfDeckViewer.jsx';
 import DelayedQuote from '../components/DelayedQuote.jsx';
 import { DOSSIER_DOCS } from '../data/portfolio-registry.js';
 import { MEDIA_SLOTS } from '../data/media-slots.js';
@@ -16,18 +17,20 @@ export default function IntelPage({ t, quote, onRollQuote }) {
         <p>{t.intel.subtitle}</p>
       </div>
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section-flush">
         <div className="container">
-          <div className="g2">
+          <PdfDeckViewer />
+
+          <div className="g2 row-gap-lg">
             <div className="surface-panel card">
               <span className="tag">PDF</span>
-              <h2 style={{ fontFamily: 'var(--dc-font-mono)', fontSize: 20 }}>{t.intel.cvsHeading}</h2>
+              <h2 className="card-h2">{t.intel.cvsHeading}</h2>
               <div className="doc-list">
                 {DOSSIER_DOCS.cvs.map((cv) => (
                   <div className="doc-row" key={cv.id}>
                     <div>
                       <strong>{cv.title}</strong>
-                      <p className="muted" style={{ fontSize: 13 }}>{cv.subtitle}</p>
+                      <p className="muted card-sub">{cv.subtitle}</p>
                     </div>
                     {isSafeUrl(cv.pdfUrl) && (
                       <a
@@ -47,14 +50,14 @@ export default function IntelPage({ t, quote, onRollQuote }) {
 
             <div className="surface-panel card">
               <span className="tag">PDF + MARKDOWN</span>
-              <h2 style={{ fontFamily: 'var(--dc-font-mono)', fontSize: 20 }}>{t.intel.resumesHeading}</h2>
+              <h2 className="card-h2">{t.intel.resumesHeading}</h2>
               <div className="doc-list">
                 {DOSSIER_DOCS.resumes.map((res) => (
                   <div className="doc-card" key={res.id}>
-                    <div className="doc-row" style={{ border: 0, padding: 0 }}>
+                    <div className="doc-row doc-row-plain">
                       <div>
                         <strong>{res.title}</strong>
-                        <p className="muted" style={{ fontSize: 13 }}>{res.focus}</p>
+                        <p className="muted card-sub">{res.focus}</p>
                       </div>
                       <div className="dock-btns">
                         {isSafeUrl(res.pdfUrl) && (
@@ -96,24 +99,24 @@ export default function IntelPage({ t, quote, onRollQuote }) {
             </div>
           </div>
 
-          <div className="sec-subhead" style={{ marginTop: 40 }}>
+          <div className="sec-subhead row-gap-xl">
             <span>{t.intel.videosHead}</span>
-            <span className="label">{t.common.imageSlots}</span>
+            <span className="label">{t.intel.mediaSlotsBadge}</span>
           </div>
           <div className="g2">
             <ImageSlot slot={MEDIA_SLOTS.whenVideoReel} labels={t.common} />
             <ImageSlot slot={MEDIA_SLOTS.whenVideoAiFilm} labels={t.common} />
           </div>
 
-          <div className="sec-subhead" style={{ marginTop: 40 }}>
+          <div className="sec-subhead row-gap-xl">
             <span>{t.intel.samplesHead}</span>
-            <span className="label">{t.common.imageSlots}</span>
+            <span className="label">{t.intel.mediaSlotsBadge}</span>
           </div>
           <div className="g2">
             <ImageSlot slot={MEDIA_SLOTS.whenSample1} labels={t.common} />
             <ImageSlot slot={MEDIA_SLOTS.whenSample2} labels={t.common} />
           </div>
-          <div className="g2" style={{ marginTop: 20 }}>
+          <div className="g2 row-gap-md">
             <ImageSlot slot={MEDIA_SLOTS.hubBanner} labels={t.common} />
             <ImageSlot slot={MEDIA_SLOTS.howBanner} labels={t.common} />
           </div>

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import MatrixRain from './MatrixRain.jsx';
 import DecipherLogo from './DecipherLogo.jsx';
 
-export default function DualLanding({ t, lang, onSelectLang, onPickDoor }) {
+export default function DualLanding({ t, onPickDoor, onSkipToMenu }) {
   const [hoveredDoor, setHoveredDoor] = useState(null);
   const gridRef = useRef(null);
 
@@ -30,13 +30,11 @@ export default function DualLanding({ t, lang, onSelectLang, onPickDoor }) {
     <div className="doors-screen" role="region" aria-label={t.doors.heading}>
       <div className="doors-topbar container">
         <span className="mono doors-eyebrow">{t.doors.eyebrow}</span>
-        <button
-          type="button"
-          className="ctrl-btn"
-          onClick={() => onSelectLang(lang === 'en' ? 'ur' : 'en')}
-        >
-          {lang === 'en' ? 'اردو (Urdu)' : 'English'}
-        </button>
+        {onSkipToMenu && (
+          <button type="button" className="ctrl-btn" onClick={onSkipToMenu}>
+            {t.doors.skipToMenu}
+          </button>
+        )}
       </div>
 
       <div className="doors-body container">
