@@ -5,9 +5,12 @@ import CountUpMetric from './CountUpMetric.jsx';
 export default function GameMenuShell({
   t,
   lang,
+  theme,
+  themeLabel,
   soundOn,
   quote,
   onSelectPage,
+  onCycleTheme,
   onToggleLang,
   onToggleSound,
   onOpenJump,
@@ -51,6 +54,9 @@ export default function GameMenuShell({
         <div className="gm-controls">
           <button type="button" className="ctrl-btn" onClick={onOpenJump}>
             {t.jump.btnLabel}
+          </button>
+          <button type="button" className="ctrl-btn on" onClick={onCycleTheme} aria-label={`Switch visual theme (${theme})`}>
+            {themeLabel}
           </button>
           <button type="button" className="ctrl-btn" onClick={onToggleLang}>
             {lang === 'en' ? 'اردو (UR)' : 'English (EN)'}

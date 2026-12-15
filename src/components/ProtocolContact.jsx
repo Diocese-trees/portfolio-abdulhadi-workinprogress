@@ -94,7 +94,7 @@ export default function ProtocolContact({ preselectedOffer = '', prefilledMessag
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       lastSentAt.current = Date.now();
       setForm({ name: '', email: '', subject: preselectedOffer || '', message: '', company: '' });
-      setStatus({ state: 'ok', msg: copy.okSent || 'Message sent! Abdul Hadi will reply soon.' });
+      setStatus({ state: 'ok', msg: copy.okSent || 'Message sent. Abdul Hadi will reply soon.' });
     } catch (err) {
       setStatus({ state: 'err', msg: `${copy.errFailed || 'Could not send.'} (${err.message})` });
     }

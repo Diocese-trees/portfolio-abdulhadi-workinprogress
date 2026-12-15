@@ -61,6 +61,25 @@ describe('Portfolio business logic & data integrity', () => {
     expect(JSON.stringify(UI_COPY).toLowerCase()).not.toContain('aws');
     expect(fs.existsSync(path.join(PUBLIC_DIR, 'favicon.svg'))).toBe(true);
     expect(fs.existsSync(path.join(PUBLIC_DIR, 'assets/og-card.png'))).toBe(true);
+    expect(fs.existsSync(path.join(PUBLIC_DIR, 'img/og-card-1200x630.png'))).toBe(true);
+    expect(fs.existsSync(path.join(PUBLIC_DIR, 'manifest.webmanifest'))).toBe(true);
+    expect(fs.existsSync(path.join(PUBLIC_DIR, 'fonts.css'))).toBe(true);
+    expect(fs.existsSync(path.join(PUBLIC_DIR, 'fonts/jetbrains-mono-latin-400-normal.woff2'))).toBe(true);
+  });
+
+  it('enforces strict vercel.json CSP, 3 theme tokens, and zero em-dashes in copy', () => {
+    const vercel = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'vercel.json'), 'utf8'));
+    const cspHeader = vercel.headers[0].headers.find((h) => h.key === 'Content-Security-Policy')?.value || '';
+    expect(cspHeader).toContain("script-src 'self'");
+    expect(cspHeader).toContain("style-src 'self'");
+    expect(cspHeader).not.toContain("'unsafe-inline'");
+
+    const tokensCss = fs.readFileSync(path.join(ROOT_DIR, 'src/styles/tokens.css'), 'utf8');
+    expect(tokensCss).toContain("[data-theme='light']");
+    expect(tokensCss).toContain("[data-theme='dark']");
+    expect(tokensCss).toContain("[data-theme='amoled']");
+    expect(JSON.stringify(UI_COPY)).not.toContain('\u2014');
+    expect(JSON.stringify(WHEN_DATA)).not.toContain('\u2014');
   });
 
   it('verifies every configured relative asset and document path exists in public/', () => {

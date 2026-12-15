@@ -42,10 +42,10 @@ export const IDENTITY = {
 export const STOIC_QUOTES = [
   { id: 'q1', theme: 'COMMITMENT', text: 'Do what must be done within capacity, based on what is possible.', cite: 'Personal Rule' },
   { id: 'q2', theme: 'STRATEGY', text: 'The impediment to action advances action. What stands in the way becomes the way.', cite: 'Marcus Aurelius · Meditations 5.20' },
-  { id: 'q3', theme: 'CONFIDENCE', text: 'You have power over your mind—not outside events. Realize this, and you will find strength.', cite: 'Marcus Aurelius · Meditations' },
+  { id: 'q3', theme: 'CONFIDENCE', text: 'You have power over your mind - not outside events. Realize this, and you will find strength.', cite: 'Marcus Aurelius · Meditations' },
   { id: 'q4', theme: 'BRAND PRESENCE', text: 'Waste no more time arguing about what a good man should be. Be one.', cite: 'Marcus Aurelius · Meditations 10.16' },
   { id: 'q5', theme: 'STAYING TRUE TO WORD', text: 'If it is not right, do not do it; if it is not true, do not say it.', cite: 'Marcus Aurelius · Meditations 12.17' },
-  { id: 'q6', theme: 'COMMITMENT', text: 'Concentrate every minute like a Roman—on doing what is in front of you with precise and genuine seriousness.', cite: 'Marcus Aurelius · Meditations 2.5' },
+  { id: 'q6', theme: 'COMMITMENT', text: 'Concentrate every minute like a Roman - on doing what is in front of you with precise and genuine seriousness.', cite: 'Marcus Aurelius · Meditations 2.5' },
   { id: 'q7', theme: 'KINSHIP', text: 'We were made to work together, like feet, hands, and eyes, like the two rows of teeth, upper and lower.', cite: 'Marcus Aurelius · Meditations 2.1' },
   { id: 'q8', theme: 'STRATEGY', text: 'Look well into thyself; there is a source of strength which will always spring up if thou wilt always look.', cite: 'Marcus Aurelius · Meditations 7.59' },
   { id: 'q9', theme: 'CONFIDENCE', text: 'Nothing happens to any man that he is not formed by nature to bear.', cite: 'Marcus Aurelius · Meditations 5.18' },
@@ -64,10 +64,10 @@ export const WHO_DATA = {
     'I have worked with agencies, startups, and teams of 30+ people in Karachi and online.',
   ],
   credentials: [
-    'BBA in Marketing — FUUAST Karachi (2023–2027)',
+    'BBA in Marketing · FUUAST Karachi (2023–2027)',
     '31,000+ organic views across personal brands and short videos',
-    '1st Place — 2025 HVP Inter-University Viral Reel Contest (HWIT)',
-    'Award-nominated 60-second AI short film — Absolutely AI (Brisbane)',
+    '1st Place · 2025 HVP Inter-University Viral Reel Contest (HWIT)',
+    'Award-nominated 60-second AI short film · Absolutely AI (Brisbane)',
     'Google AI & Prompting Essentials · DigiSkills BI & Marketing',
   ],
 };
@@ -98,11 +98,11 @@ export const WHEN_DATA = {
         { name: 'Mist', hex: '#F3F0F6' },
       ],
       brandRules: 'Flat white mark on Deep Purple (#2D133D) or Advegen Purple (#43225E) only. No gradients, glow, or drop shadows on the logo.',
-      summary: 'Part of Advegen — branding built on strategy. Writing clear brand plans, social posts, and a 17-page guide for honest ads.',
+      summary: 'Part of Advegen · branding built on strategy. Writing clear brand plans, social posts, and a 17-page guide for honest ads.',
       details: [
         'Planned social content, company profiles, and LinkedIn carousels.',
         'Built a 100-point checklist to check ads before they go live.',
-        'Every claim must be real — never make up fake numbers or discounts.',
+        'Every claim must be real · never make up fake numbers or discounts.',
       ],
     },
     {
@@ -214,7 +214,7 @@ export const WHEN_DATA = {
       ],
       brandRules: 'Use the standalone E monogram below 110px width and the full wordmark on Teal Tether (#1E4E5F) when wider. Keep Sovereign Gold under 5% and never use it for small text on light backgrounds. No shadows, glows, or gradients.',
       url: 'https://diocese-trees.github.io/the-creative-nexus/elite.html',
-      summary: 'Transmorphing Minds into Self — the leadership and speaking wing inside The Creative Nexus. Networking comes first.',
+      summary: 'Transmorphing Minds into Self · the leadership and speaking wing inside The Creative Nexus. Networking comes first.',
       details: [
         'Hosts focused talks, helps members sharpen how they speak and write, and connects peers.',
         'Built on Teal Tether (#1E4E5F) with restrained Sovereign Gold (#C89B3C) accents.',
@@ -633,16 +633,16 @@ export const DOSSIER_DOCS = {
       focus: '31,000+ organic views, content plans & short videos',
       pdfUrl: './docs/Social_Media_Strategist_Resume_Abdul_Hadi.pdf',
       mdUrl: './docs/Social_Media_Strategist_Resume_Abdul_Hadi.md',
-      mdPreview: `# Abdul Hadi — Social Media Strategist
+      mdPreview: `# Abdul Hadi · Social Media Strategist
 Karachi, PK | abdulhadi.45879@gmail.com | linkedin.com/in/abdulhadi-lakhpatwala
 
 ## Summary
 3+ years turning brand stories into social posts and short videos across LinkedIn, Instagram, TikTok, and YouTube (31,000+ views, 700+ event signups).
 
 ## Experience
-- Advegen / Brandvegen — Content Strategist (Oct 2026 – Now)
-- Naqsh Media — Content Strategist (Jul 2026 – Now) · 20K+ founder brand views
-- Content Kitchen — Social Media Strategist · 11K+ short-video views`,
+- Advegen / Brandvegen · Content Strategist (Oct 2026 – Now)
+- Naqsh Media · Content Strategist (Jul 2026 – Now) · 20K+ founder brand views
+- Content Kitchen · Social Media Strategist · 11K+ short-video views`,
     },
     {
       id: 'marketer',
@@ -650,7 +650,7 @@ Karachi, PK | abdulhadi.45879@gmail.com | linkedin.com/in/abdulhadi-lakhpatwala
       focus: 'Clear writing, ad guides, organic growth & live events',
       pdfUrl: './docs/Marketer_Resume_Abdul_Hadi.pdf',
       mdUrl: './docs/Marketer_Resume_Abdul_Hadi.md',
-      mdPreview: `# Abdul Hadi — Marketer
+      mdPreview: `# Abdul Hadi · Marketer
 Karachi, PK | abdulhadi.45879@gmail.com
 
 ## Summary
@@ -667,7 +667,7 @@ A marketer who leads with clear words, honest ads, and strong teamwork online an
       focus: 'Everyday copy, content calendars & AI short films',
       pdfUrl: './docs/Content_Strategist_Resume_Abdul_Hadi.pdf',
       mdUrl: './docs/Content_Strategist_Resume_Abdul_Hadi.md',
-      mdPreview: `# Abdul Hadi — Content Strategist
+      mdPreview: `# Abdul Hadi · Content Strategist
 Karachi, PK | abdulhadi.45879@gmail.com
 
 ## Highlights
@@ -681,7 +681,7 @@ Karachi, PK | abdulhadi.45879@gmail.com
       focus: 'One-page summary of all projects and work',
       pdfUrl: './docs/Master_Resume_Abdul_Hadi.pdf',
       mdUrl: './docs/Master_Resume_Abdul_Hadi.md',
-      mdPreview: `# Abdul Hadi Lakhpatwala (Dani) — Master Resume
+      mdPreview: `# Abdul Hadi Lakhpatwala (Dani) · Master Resume
 Role: Marketer | Karachi, Sindh, Pakistan
 
 ## Ongoing Projects

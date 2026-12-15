@@ -114,7 +114,7 @@ const DEFAULT_CARD_LABELS = {
   flipFront: 'Flip Front',
   valid: 'VALID',
   issuedBy: 'DECIPHER NETWORK',
-  sigName: 'Abdul Hadi — Marketer',
+  sigName: 'Abdul Hadi · Marketer',
 };
 
 const SplitProjectCard = memo(function SplitProjectCard({

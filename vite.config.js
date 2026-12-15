@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const PROD_CSP =
-  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com https://formspree.io mailto:;";
+  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com https://formspree.io mailto:;";
 
 export default defineConfig(({ command }) => ({
   plugins: [

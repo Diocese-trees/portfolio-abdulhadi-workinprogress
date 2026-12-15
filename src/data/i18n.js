@@ -26,7 +26,7 @@ export const UI_COPY = {
       prevItem: '← Prev',
       nextItem: 'Next →',
       copyLink: 'Copy Link',
-      copiedLink: 'Copied!',
+      copiedLink: 'Copied',
       loadingView: 'DECODING MODULE...',
     },
     jump: {
@@ -86,7 +86,8 @@ export const UI_COPY = {
       openCta: 'Open Section',
       quickControls: 'QUICK SETTINGS',
       themeLight: 'Light Mode',
-      themeDark: 'Matrix Mode',
+      themeDark: 'Dark Mode',
+      themeAmoled: 'True AMOLED',
       soundOn: 'Sound: On',
       soundOff: 'Sound: Off',
       metricsTitle: 'VERIFIED TRACK RECORD',
@@ -245,7 +246,7 @@ export const UI_COPY = {
       errRequired: 'Please add your name and message first.',
       errEmail: 'Please enter a valid email address.',
       okMailto: 'Opening your email app with your message filled in.',
-      okSent: 'Message sent! Abdul Hadi will reply soon.',
+      okSent: 'Message sent Abdul Hadi will reply soon.',
       errFailed: 'Could not send directly. Please use Copy Email instead.',
     },
     settings: {
@@ -290,7 +291,7 @@ export const UI_COPY = {
       flipFront: 'Flip Front',
       valid: 'VALID',
       issuedBy: 'DECIPHER NETWORK',
-      sigName: 'Abdul Hadi — Marketer',
+      sigName: 'Abdul Hadi · Marketer',
     },
   },
   ur: {
@@ -313,7 +314,7 @@ export const UI_COPY = {
       prevItem: '→ پچھلا',
       nextItem: 'اگلا ←',
       copyLink: 'لنک کاپی کریں',
-      copiedLink: 'کاپی ہو گیا!',
+      copiedLink: 'کاپی ہو گیا',
       loadingView: 'صفحہ لوڈ ہو رہا ہے...',
     },
     jump: {
@@ -373,7 +374,8 @@ export const UI_COPY = {
       openCta: 'سیکشن کھولیں',
       quickControls: 'فوری ترتیبات',
       themeLight: 'لائٹ موڈ',
-      themeDark: 'میٹرکس موڈ',
+      themeDark: 'ڈارک موڈ',
+      themeAmoled: 'خالص ایمولیڈ',
       soundOn: 'آواز: چالو',
       soundOff: 'آواز: بند',
       metricsTitle: 'تصدیق شدہ ریکارڈ',
@@ -532,7 +534,7 @@ export const UI_COPY = {
       errRequired: 'براہ کرم پہلے اپنا نام اور پیغام درج کریں۔',
       errEmail: 'براہ کرم درست ای میل پتہ درج کریں۔',
       okMailto: 'آپ کا پیغام ای میل ایپ میں کھولا جا رہا ہے۔',
-      okSent: 'پیغام بھیج دیا گیا! عبدالہادی جلد جواب دیں گے۔',
+      okSent: 'پیغام بھیج دیا گیا عبدالہادی جلد جواب دیں گے۔',
       errFailed: 'پیغام براہ راست نہیں جا سکا۔ براہ کرم ای میل کاپی کر کے بھیجیں۔',
     },
     settings: {
@@ -577,7 +579,7 @@ export const UI_COPY = {
       flipFront: 'سامنے پلٹیں',
       valid: 'مدت',
       issuedBy: 'ڈیسائفر نیٹ ورک',
-      sigName: 'عبدالہادی — مارکیٹر',
+      sigName: 'عبدالہادی · مارکیٹر',
     },
   },
 };

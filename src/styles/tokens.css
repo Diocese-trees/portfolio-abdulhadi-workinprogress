@@ -1,4 +1,4 @@
-/* INDUSTRIAL PURE MATRIX (DARK) + CLEAN MINIMAL (LIGHT) DESIGN TOKENS */
+/* DECIPHER DESIGN TOKENS: LIGHT MINIMAL + DARK SLATE + TRUE AMOLED (#000000) */
 :root,
 [data-theme='light'] {
   --dc-bg: #FFFFFF;
@@ -26,21 +26,41 @@
 }
 
 [data-theme='dark'] {
-  --dc-bg: #000000;
-  --dc-surface: #050806;
-  --dc-surface-2: #0A110C;
+  --dc-bg: #08100C;
+  --dc-surface: #0D1812;
+  --dc-surface-2: #13231A;
   --dc-text: #F8FAFC;
+  --dc-muted: #A7B8AE;
+  --dc-accent: #00FF41;
+  --dc-emerald: #00FF41;
+  --dc-accent-ink: #050806;
+  --dc-red: #FF4D4D;
+  --dc-strike-red: #FF1E38;
+  --dc-border: rgba(0, 255, 65, 0.28);
+  --dc-border-strong: #00FF41;
+  --dc-header-bg: #08100C;
+  --dc-drawer-bg: #08100C;
+  --dc-grid-line: rgba(0, 255, 65, 0.055);
+  --dc-radius: 4px;
+  --dc-radius-sm: 3px;
+}
+
+[data-theme='amoled'] {
+  --dc-bg: #000000;
+  --dc-surface: #040705;
+  --dc-surface-2: #09100B;
+  --dc-text: #FFFFFF;
   --dc-muted: #A3B3A8;
   --dc-accent: #00FF41;
   --dc-emerald: #00FF41;
   --dc-accent-ink: #000000;
   --dc-red: #FF3B3B;
   --dc-strike-red: #FF1E38;
-  --dc-border: rgba(0, 255, 65, 0.26);
+  --dc-border: rgba(0, 255, 65, 0.28);
   --dc-border-strong: #00FF41;
   --dc-header-bg: #000000;
   --dc-drawer-bg: #000000;
-  --dc-grid-line: rgba(0, 255, 65, 0.055);
+  --dc-grid-line: rgba(0, 255, 65, 0.05);
   --dc-radius: 0px;
   --dc-radius-sm: 0px;
 }

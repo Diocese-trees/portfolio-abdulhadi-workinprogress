@@ -22,7 +22,7 @@ export default function CommandJump({ isOpen, t, onClose, onSelectSection, onSel
       key: `sec-${sec.id}`,
       kind: 'section',
       badge: t.jump.typeSection,
-      title: `${sec.code} — ${sec.plainTitle}`,
+      title: `${sec.code} · ${sec.plainTitle}`,
       sub: sec.shortDesc,
       payload: sec.id,
     }));

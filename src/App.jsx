@@ -8,6 +8,7 @@ import { BrandMark } from './components/SplitProjectCard.jsx';
 import ImageSlot from './components/ImageSlot.jsx';
 import { buildProjectPreviewSlot } from './data/media-slots.js';
 import { isSafeUrl, readStorage, writeStorage } from './utils/security.js';
+import { safeRun } from './utils/safeInit.js';
 import { playUiTone } from './utils/sound.js';
 import {
   ALL_CATALOG_ITEMS,
@@ -35,14 +36,7 @@ function resolveInitialRoute() {
       item: findCatalogItem(parsed.itemId),
     };
   }
-  try {
-    if (window.sessionStorage.getItem('ah_intro_seen') === '1') {
-      return { stage: 'menu', page: 'CAMPAIGN', item: null };
-    }
-  } catch {
-    /* sessionStorage unavailable */
-  }
-  return { stage: 'doors', page: 'CAMPAIGN', item: null };
+  return { stage: 'menu', page: 'CAMPAIGN', item: null };
 }
 
 function RouteSkeleton({ label }) {
@@ -60,7 +54,10 @@ export default function App() {
   const initial = useMemo(resolveInitialRoute, []);
   const [stage, setStage] = useState(initial.stage);
   const [page, setPage] = useState(initial.page);
-  const [theme, setTheme] = useState(() => readStorage('ah_theme', 'light'));
+  const [theme, setTheme] = useState(() => {
+    const stored = readStorage('ah_theme', 'dark');
+    return stored === 'light' || stored === 'dark' || stored === 'amoled' ? stored : 'dark';
+  });
   const [lang, setLang] = useState(() => readStorage('ah_lang', 'en'));
   const [soundOn, setSoundOn] = useState(() => Boolean(readStorage('ah_sound', false)));
   const [quote, setQuote] = useState(() => STOIC_QUOTES[1]);
@@ -83,9 +80,18 @@ export default function App() {
   }, [lang]);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    writeStorage('ah_theme', theme);
+    safeRun('sync-theme', () => {
+      document.documentElement.setAttribute('data-theme', theme);
+      writeStorage('ah_theme', theme);
+    });
   }, [theme]);
+
+  const cycleTheme = useCallback(() => {
+    setTheme((cur) => (cur === 'dark' ? 'amoled' : cur === 'amoled' ? 'light' : 'dark'));
+  }, []);
+
+  const themeButtonLabel =
+    theme === 'amoled' ? (t.menu.themeAmoled || 'Theme: AMOLED') : theme === 'dark' ? (t.menu.themeDark || 'Theme: Dark') : (t.menu.themeLight || 'Theme: Light');
 
   useEffect(() => {
     writeStorage('ah_sound', soundOn);
@@ -313,7 +319,7 @@ export default function App() {
   return (
     <>
       <div className="bg-stage no-print" aria-hidden="true">
-        {theme === 'dark' && <MatrixRain enabled theme="dark" speed={1} color="#00FF41" />}
+        {(theme === 'dark' || theme === 'amoled') && <MatrixRain enabled theme="dark" speed={1} color="#00FF41" />}
         <div className="grid-overlay" />
       </div>
 
@@ -325,9 +331,12 @@ export default function App() {
             <GameMenuShell
               t={t}
               lang={lang}
+              theme={theme}
+              themeLabel={themeButtonLabel}
               soundOn={soundOn}
               quote={quote}
               onSelectPage={(id) => openPage(id)}
+              onCycleTheme={cycleTheme}
               onToggleLang={() => setLang((c) => (c === 'en' ? 'ur' : 'en'))}
               onToggleSound={() => setSoundOn((s) => !s)}
               onOpenJump={() => setJumpOpen(true)}
@@ -347,6 +356,9 @@ export default function App() {
                   <div className="gm-controls">
                     <button type="button" className="ctrl-btn" onClick={() => setJumpOpen(true)}>
                       {t.jump.btnLabel}
+                    </button>
+                    <button type="button" className="ctrl-btn" onClick={cycleTheme}>
+                      {themeButtonLabel}
                     </button>
                     <button type="button" className="ctrl-btn" onClick={() => setLang((c) => (c === 'en' ? 'ur' : 'en'))}>
                       {lang === 'en' ? 'اردو (UR)' : 'English (EN)'}
@@ -397,6 +409,7 @@ export default function App() {
                     theme={theme}
                     soundOn={soundOn}
                     onSelectLang={setLang}
+                    onSelectTheme={setTheme}
                     onToggleSound={() => setSoundOn((s) => !s)}
                     onReplayLoader={() => setStage('loading')}
                   />
@@ -408,7 +421,7 @@ export default function App() {
 
         <footer className="footer no-print">
           <div className="container footer-inner">
-            <span>{t.fullName} — {t.designation}</span>
+            <span>{t.fullName} · {t.designation}</span>
             <span>{IDENTITY.location}</span>
           </div>
         </footer>

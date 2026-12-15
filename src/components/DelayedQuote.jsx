@@ -32,7 +32,7 @@ export default function DelayedQuote({
           </button>
         </div>
         <p className="serif dq-text">“{quote.text}”</p>
-        <span className="mono muted dq-cite">— {quote.cite}</span>
+        <span className="mono muted dq-cite">· {quote.cite}</span>
       </div>
     </aside>
   );

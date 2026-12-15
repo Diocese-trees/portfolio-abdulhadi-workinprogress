@@ -21,7 +21,7 @@ export default function BrandCheckup({ onSendGaps, copy }) {
     const gapText =
       gaps.length > 0
         ? `Focus: ${focusArea}\n60-Second Brand Checkup Score: ${score}/${total}\nAreas I want to fix:\n${gaps.map((g) => `- ${g.gapLabel}`).join('\n')}\n\nLink / Handle: `
-        : `Focus: ${focusArea}\n60-Second Brand Checkup Score: ${score}/${total} — Looking for a fresh growth review.\n\nLink / Handle: `;
+        : `Focus: ${focusArea}\n60-Second Brand Checkup Score: ${score}/${total} · Looking for a fresh growth review.\n\nLink / Handle: `;
     onSendGaps(gapText, focusArea);
   };
 

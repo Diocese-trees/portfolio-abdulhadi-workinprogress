@@ -6,9 +6,16 @@ export default function SettingsPage({
   theme,
   soundOn,
   onSelectLang,
+  onSelectTheme,
   onToggleSound,
   onReplayLoader,
 }) {
+  const themeChoices = [
+    { id: 'light', label: t.menu.themeLight || 'Light' },
+    { id: 'dark', label: t.menu.themeDark || 'Dark' },
+    { id: 'amoled', label: t.menu.themeAmoled || 'True AMOLED' },
+  ];
+
   return (
     <div className="page-view">
       <div className="container page-header">
@@ -17,14 +24,14 @@ export default function SettingsPage({
         <p>{t.settings.subtitle}</p>
       </div>
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section section-flush">
         <div className="container">
           <div className="g2">
             <div className="surface-panel card">
               <span className="tag">01</span>
-              <h2 style={{ fontFamily: 'var(--dc-font-mono)', fontSize: 20 }}>{t.settings.langHead}</h2>
-              <p className="muted" style={{ fontSize: 14.5 }}>{t.settings.langDesc}</p>
-              <div className="filter-row" style={{ marginTop: 8 }}>
+              <h2 className="card-h2">{t.settings.langHead}</h2>
+              <p className="muted card-sub">{t.settings.langDesc}</p>
+              <div className="filter-row row-gap-sm">
                 {LANGUAGES.map((l) => (
                   <button
                     key={l.code}
@@ -40,9 +47,9 @@ export default function SettingsPage({
 
             <div className="surface-panel card">
               <span className="tag">02</span>
-              <h2 style={{ fontFamily: 'var(--dc-font-mono)', fontSize: 20 }}>{t.settings.audioHead}</h2>
-              <p className="muted" style={{ fontSize: 14.5 }}>{t.settings.audioDesc}</p>
-              <div className="filter-row" style={{ marginTop: 8 }}>
+              <h2 className="card-h2">{t.settings.audioHead}</h2>
+              <p className="muted card-sub">{t.settings.audioDesc}</p>
+              <div className="filter-row row-gap-sm">
                 <button
                   type="button"
                   className={`filter-btn${soundOn ? ' on' : ''}`}
@@ -55,8 +62,8 @@ export default function SettingsPage({
 
             <div className="surface-panel card">
               <span className="tag">03</span>
-              <h2 style={{ fontFamily: 'var(--dc-font-mono)', fontSize: 20 }}>{t.settings.replayHead}</h2>
-              <div className="btn-row" style={{ marginTop: 8 }}>
+              <h2 className="card-h2">{t.settings.replayHead}</h2>
+              <div className="btn-row row-gap-sm">
                 <button type="button" className="ctrl-btn on" onClick={onReplayLoader}>
                   {t.settings.replayLoaderBtn}
                 </button>
@@ -65,12 +72,19 @@ export default function SettingsPage({
 
             <div className="surface-panel card">
               <span className="tag">04</span>
-              <h2 style={{ fontFamily: 'var(--dc-font-mono)', fontSize: 20 }}>{t.settings.themeHead}</h2>
-              <p className="muted" style={{ fontSize: 14.5 }}>{t.settings.themeDesc}</p>
-              <div className="btn-row" style={{ marginTop: 8 }}>
-                <span className="tag" style={{ borderColor: 'var(--dc-emerald)', color: 'var(--dc-emerald)' }}>
-                  {theme === 'light' ? t.menu.themeLight : t.menu.themeDark}
-                </span>
+              <h2 className="card-h2">{t.settings.themeHead}</h2>
+              <p className="muted card-sub">{t.settings.themeDesc}</p>
+              <div className="filter-row row-gap-sm">
+                {themeChoices.map((tc) => (
+                  <button
+                    key={tc.id}
+                    type="button"
+                    className={`filter-btn${theme === tc.id ? ' on' : ''}`}
+                    onClick={() => onSelectTheme(tc.id)}
+                  >
+                    {tc.label}
+                  </button>
+                ))}
               </div>
             </div>
           </div>
