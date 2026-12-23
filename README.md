@@ -1,22 +1,37 @@
-# DECIPHER - Abdul Hadi Lakhpatwala (Work in Progress)
+<h1 align="center">DECIPHER: Abdul Hadi Lakhpatwala (Work in Progress)</h1>
 
-I am Abdul Hadi Lakhpatwala (Dani), a marketer based in Karachi. I start every project with clear writing, honest copy, short-form video, and real-world events.
+<h3 align="center">A personal portfolio that needs fixing, active feedback, and room to grow as my skills do.</h3>
 
-- **Live Vercel Production:** https://abdul-hadi-lakhpatwala.vercel.app
-- **Live GitHub Pages Mirror:** https://diocese-trees.github.io/portfolio-abdulhadi-workinprogress/
-- **Pre-Refine Snapshot & Pipeline Docs:** [REITERATION_PIPELINE.md](./REITERATION_PIPELINE.md)
+<p align="center">
+  I am Abdul Hadi Lakhpatwala (Dani), a marketer based in Karachi. This portfolio is a stark difference from my actual CV. My ambition is to mimic the old DVD visuals of <em>The Matrix</em> franchise alongside my uncooked idea of <strong>Decipher</strong>, the answer to my problem statement <strong>D I S C R E E T</strong>. Right now it is a mess, and it will be updated as my skills increase.
+</p>
+
+<p align="center">
+  <a href="https://abdul-hadi-lakhpatwala.vercel.app"><img src="https://img.shields.io/badge/Vercel%20Production-Live-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel Live"></a>
+  <a href="https://diocese-trees.github.io/portfolio-abdulhadi-workinprogress/"><img src="https://img.shields.io/badge/GitHub%20Pages-Mirror-1f2937?style=flat-square&logo=githubpages&logoColor=white" alt="GH Pages Mirror"></a>
+  <a href="https://github.com/Diocese-trees/portfolio-abdulhadi-workinprogress"><img src="https://img.shields.io/badge/Status-Active%20WIP-d97706?style=flat-square&logo=github&logoColor=white" alt="Active WIP"></a>
+</p>
+
+---
+
+## Live Deployments & Docs
+
+| Surface | URL / Path | Note |
+| :--- | :--- | :--- |
+| **Vercel Production** | [abdul-hadi-lakhpatwala.vercel.app](https://abdul-hadi-lakhpatwala.vercel.app) | Primary live build |
+| **GitHub Pages Mirror** | [diocese-trees.github.io/portfolio-abdulhadi-workinprogress](https://diocese-trees.github.io/portfolio-abdulhadi-workinprogress/) | Static fallback mirror |
+| **Pre-Refine Snapshot & Pipeline Docs** | [REITERATION_PIPELINE.md](./REITERATION_PIPELINE.md) | Backup & iteration rules |
+| **WIP Media Slots** | [MEDIA_GUIDE.md](./MEDIA_GUIDE.md) | Missing photos, thumbnails, and badges |
 
 > **Build Notice:** This repository is an active work in progress. The interactive portfolio, theme polarity modes, strict CSP, and Vercel serverless endpoints are live, while final campaign photos, reel thumbnails, achievement badge emblems, and detailed case-study writeups are still being added to their placeholder slots in [MEDIA_GUIDE.md](./MEDIA_GUIDE.md).
 
 ---
 
-## Why I Built It This Way
-
-I wanted a portfolio that behaves like my marketing work: straightforward, fast, and verifiable.
+## The 60-second tour
 
 - **No fake urgency or inflated metrics:** Real numbers from my work so far: 3+ years in marketing, 31,000+ organic views across founder accounts and short videos, 700+ event signups, and teams of 30+ people led across Karachi.
 - **Immediate interaction:** Opening the site lands straight inside the section menu (`#menu`) with zero blocking popups, quick keyboard search (`Ctrl+K`), and instant switching across **Light**, **Dark**, and **True AMOLED (`#000000`)** themes.
-- **Bilingual by default:** Full English and Urdu (`RTL`) support across every view, card, and diagnostic tool.
+- **Matrix DVD ambition:** Built toward an old-school *Matrix* DVD menu visual feel, with active feedback welcome while the design and copy catch up to my actual CV.
 
 ---
 
