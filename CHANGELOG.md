@@ -4,6 +4,13 @@ All notable changes to `decipher-portfolio` are documented here.
 
 ## [3.0.0] — 2026-12-30
 
+### What Changed for End Users
+- **Easier to navigate & share:** Dedicated links for Home, About, Work, Audit Tool, PDFs, and Contact.
+- **Sharper readability & contrast:** Every theme (White on Red, Matrix Dark, Clean Light) meets WCAG 2.1 AA contrast, with calmer borders, sentence-case headings, and consistent icons.
+- **Reliable contact experience:** No false "Message sent" alerts — if a delivery provider isn't connected, the form clearly opens your email app instead.
+- **Interactive polish:** Subtle animated number counters, text reveal on scroll, and low-opacity ambient code texture, all respecting reduced-motion preferences.
+- **Everything clickable again:** Fixed a security-header mismatch so buttons, theme switching, and the `DECIPHER` logo display and respond properly.
+
 ### Added
 - **Next.js App Router migration** (`src/app/`): dedicated static routes for `/`, `/about`, `/work`, `/tool`, `/pdf`, `/contact` and dynamic API routes (`/api/health`, `/api/contact`, `/api/portfolio`).
 - **Nonce-based CSP middleware** (`src/middleware.js`): generates a per-request base64 nonce via `crypto.randomUUID()` and sets strict `Content-Security-Policy` headers without `'unsafe-inline'`.

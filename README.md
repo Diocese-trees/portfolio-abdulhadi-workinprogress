@@ -21,6 +21,17 @@ I wanted a portfolio that behaves like my marketing work: straightforward, fast,
 
 ---
 
+## What Changed for Visitors (End-User Highlights)
+
+- **Cleaner, calmer reading experience:** Removed harsh glowing borders, unnecessary uppercase labels, and oversized hover jumps so your work and contact options stand out.
+- **Readable across all 3 themes:** Verified WCAG 2.1 AA text contrast on **White on Red**, **Matrix Dark**, and **Clean Light** (including darkening green accents in Light mode for sharper legibility).
+- **Direct, shareable pages:** Every section now has its own clean link (`/`, `/about`, `/work`, `/tool`, `/pdf`, `/contact`) instead of hash links, with aligned social-share previews.
+- **Honest contact form:** If direct email delivery is unavailable, the site opens your email app with your message pre-filled instead of pretending the message was sent.
+- **Subtle, respectful motion:** Added lightweight Matrix-inspired reveals (`DecryptedText`, `CountUp`, `LetterGlitch`) that respect `prefers-reduced-motion` settings.
+- **Working buttons & themes:** Fixed security headers that temporarily blocked interactive buttons and theme switching.
+
+---
+
 ## Live Repo Snapshot (Auto-Updated)
 
 <!-- AUTO_README_METRICS:START -->
