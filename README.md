@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="public/favicon.svg" alt="DECIPHER" width="64" height="64">
+  <img src="docs/media/decipher-wordmark.svg" alt="DECIPHER" width="420" height="84">
 </p>
-
-<h1 align="center">DECIPHER</h1>
 
 <h3 align="center">Marketer by Design, Storyteller by Passion - Digital Marketing, Content Strategy &amp; AI-Assisted Systems.</h3>
 

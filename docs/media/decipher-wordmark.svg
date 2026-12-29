@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" width="420" height="84" role="img" aria-label="DECIPHER">
+  <defs>
+    <mask id="decipher-signal-mask-readme">
+      <rect x="0" y="0" width="360" height="72" fill="#FFFFFF" />
+      <path d="M 24 36.5 L 54 36.5 L 60 31.5 L 66 36.5 L 71 41.5 L 78 22.5 L 85 49.5 L 91 32.5 L 96 36.5 L 132 36.5 L 151 42 L 166 29 L 182 42 L 204 36.5 C 216 24.5, 228 24.5, 239 36.5 C 250 48.5, 262 48.5, 273 36.5 C 284 24.5, 296 24.5, 307 36.5 C 317 47, 326 43, 336 36.5" fill="none" stroke="#000000" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+      <polygon points="184,25 148,41 153,44" fill="#000000" />
+    </mask>
+  </defs>
+  <rect width="360" height="72" rx="6" fill="#6B0B14" />
+  <text x="180" y="53" text-anchor="middle" fill="#FFFFFF" mask="url(#decipher-signal-mask-readme)" style="font-family: 'Cinzel', 'Playfair Display', 'Times New Roman', serif; font-size: 46px; font-weight: 900; letter-spacing: 0.11em; text-transform: uppercase;">DECIPHER</text>
+  <path d="M 24 36.5 L 54 36.5 L 60 31.5 L 66 36.5 L 71 41.5 L 78 22.5 L 85 49.5 L 91 32.5 L 96 36.5 L 132 36.5 L 151 42 L 166 29 L 182 42 L 204 36.5 C 216 24.5, 228 24.5, 239 36.5 C 250 48.5, 262 48.5, 273 36.5 C 284 24.5, 296 24.5, 307 36.5 C 317 47, 326 43, 336 36.5" fill="none" stroke="#00FF41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <polygon points="182,26 151,40 154,42" fill="#00FF41" />
+</svg>
