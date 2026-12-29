@@ -1,52 +1,50 @@
-# DECIPHER - Abdul Hadi Lakhpatwala (Work in Progress)
+<p align="center">
+  <img src="public/favicon.svg" alt="DECIPHER" width="64" height="64">
+</p>
 
-I am Abdul Hadi Lakhpatwala (Dani), a marketer based in Karachi. I start every project with clear writing, honest copy, short-form video, and real-world events.
+<h1 align="center">DECIPHER</h1>
 
-- **Live Cloudflare Workers:** https://abdulhadi-portfolio.emplowise.workers.dev *(deployments paused until final content updates)*
-- **Live Vercel Production:** https://abdul-hadi-lakhpatwala.vercel.app *(paused)*
-- **Live GitHub Pages Mirror:** https://diocese-trees.github.io/portfolio-abdulhadi-workinprogress/
-- **Pre-Refine Snapshot & Pipeline Docs:** [REITERATION_PIPELINE.md](./REITERATION_PIPELINE.md)
+<h3 align="center">Marketer by Design, Storyteller by Passion - Digital Marketing, Content Strategy &amp; AI-Assisted Systems.</h3>
 
-> **Build Notice:** This repository is an active work in progress (v3.0.0, **Next.js 16 App Router**). Vercel deployment is intentionally paused until final handwritten content updates and media assets are added. See [CHANGELOG.md](./CHANGELOG.md), [report.md](./report.md), [PROFESSIONAL_DATASET.md](./PROFESSIONAL_DATASET.md), and [MEDIA_GUIDE.md](./MEDIA_GUIDE.md).
+<p align="center">
+  I am <strong>Abdul Hadi Lakhpatwala (Dani)</strong>, a marketer based in Karachi. I start every project with clear writing, honest copy, short-form video, and real-world events. DECIPHER is my living digital business card, portfolio, hosted tool, and PDF dossier hub built around a single philosophy: <strong>Rebuild, Rethink &amp; Rewire</strong>.
+</p>
+
+<p align="center">
+  <a href="https://abdulhadi-portfolio.emplowise.workers.dev">
+    <img src="https://img.shields.io/badge/Cloudflare%20Workers-Live-f38020?style=flat-square" alt="Cloudflare Workers Live">
+  </a>
+  <a href="https://abdul-hadi-lakhpatwala.vercel.app">
+    <img src="https://img.shields.io/badge/Vercel%20Production-Paused-6b7280?style=flat-square" alt="Vercel Production Paused">
+  </a>
+  <a href="https://diocese-trees.github.io/portfolio-abdulhadi-workinprogress/">
+    <img src="https://img.shields.io/badge/GitHub%20Pages-Mirror-047857?style=flat-square" alt="GitHub Pages Mirror">
+  </a>
+  <a href="./CHANGELOG.md">
+    <img src="https://img.shields.io/badge/Release-v3.0.0-6B0B14?style=flat-square" alt="Release v3.0.0">
+  </a>
+</p>
 
 ---
 
-## Why I Built It This Way
+## Live Deployments &amp; Targets
+
+| Target | Role | URL | Status |
+| :--- | :--- | :--- | :--- |
+| **Cloudflare Workers (`vinext`)** | Full Next.js 16 App Router + `/api/*` endpoints | [abdulhadi-portfolio.emplowise.workers.dev](https://abdulhadi-portfolio.emplowise.workers.dev) | Deployed (further deploys paused) |
+| **Vercel Production** | Canonical SEO host (`robots.txt`, `sitemap.xml`, `metadataBase`) | [abdul-hadi-lakhpatwala.vercel.app](https://abdul-hadi-lakhpatwala.vercel.app) | Paused until final content updates |
+| **GitHub Pages Mirror** | Static backup mirror | [diocese-trees.github.io/portfolio-abdulhadi-workinprogress](https://diocese-trees.github.io/portfolio-abdulhadi-workinprogress/) | Mirror (needs static-export update) |
+| **Localhost Preview** | Local production build (`next start -p 4175`) | `http://localhost:4175` | Local dev/QA |
+
+---
+
+## Thoughts Behind DECIPHER
 
 I wanted a portfolio that behaves like my marketing work: straightforward, fast, and verifiable.
 
 - **No fake urgency or inflated metrics:** Real numbers from my work so far: 3+ years in marketing, 31,000+ organic views across founder accounts and short videos, 700+ event signups, and teams of 30+ people led across Karachi.
-- **Immediate interaction:** Clean Next.js App Router pages (`/`, `/about`, `/work`, `/tool`, `/pdf`, `/contact`), English-only copy, **Crimson**, **Light**, and **Dark** themes passing WCAG 2.1 AA contrast, and subtle **React Bits** components (`DecryptedText`, `CountUp`, `LetterGlitch`).
-- **Honest contact delivery:** `/api/contact` returns HTTP `503`/`502` when no provider is configured or upstream fails, so the UI triggers an explicit `mailto:` fallback instead of reporting false success.
-
----
-
-## What Changed for Visitors (End-User Highlights)
-
-- **Cleaner, calmer reading experience:** Removed harsh glowing borders, unnecessary uppercase labels, and oversized hover jumps so your work and contact options stand out.
-- **Readable across all 3 themes:** Verified WCAG 2.1 AA text contrast on **White on Red**, **Matrix Dark**, and **Clean Light** (including darkening green accents in Light mode for sharper legibility).
-- **Direct, shareable pages:** Every section now has its own clean link (`/`, `/about`, `/work`, `/tool`, `/pdf`, `/contact`) instead of hash links, with aligned social-share previews.
-- **Honest contact form:** If direct email delivery is unavailable, the site opens your email app with your message pre-filled instead of pretending the message was sent.
-- **Subtle, respectful motion:** Added lightweight Matrix-inspired reveals (`DecryptedText`, `CountUp`, `LetterGlitch`) that respect `prefers-reduced-motion` settings.
-- **Working buttons & themes:** Fixed security headers that temporarily blocked interactive buttons and theme switching.
-
----
-
-## Live Repo Snapshot (Auto-Updated)
-
-<!-- AUTO_README_METRICS:START -->
-| Metric | Value | Source |
-| :--- | :--- | :--- |
-| Ongoing Brand Cards | 9 | `src/data/portfolio-registry.js` |
-| Completed Brand Cards | 4 | `src/data/portfolio-registry.js` |
-| Achievement Badges | 10 | `src/data/portfolio-registry.js` |
-| Target Collaboration Tracks | 3 | `src/data/portfolio-registry.js` |
-| Serverless Backend Endpoints | 3 (`api/contact.js`, `api/health.js`, `api/portfolio.js`) | `api/` |
-| Pending WIP Media Slots | 10 | `src/data/media-slots.js` |
-| Latest Lock Tag | `backup/locked-portfolio` | `git tag` |
-<!-- AUTO_README_METRICS:END -->
-
-*(Updated automatically by `.github/workflows/auto-readme-refresh.yml` via `node scripts/refresh-readme.mjs` whenever data, API endpoints, or packages change.)*
+- **Matrix identity without sacrificing clarity:** White-on-Crimson (`#6B0B14`), Matrix Dark (`#050806` / `#00FF41`), and Clean Light (`#FFFFFF`) themes all pass **WCAG 2.1 AA** contrast so visitors can read effortlessly without fighting the interface.
+- **Honest by design:** If a direct email provider is not configured, the contact form never fakes "Message sent" - it transparently returns `503` and opens your email app with your message pre-filled.
 
 ---
 
@@ -62,27 +60,131 @@ I wanted a portfolio that behaves like my marketing work: straightforward, fast,
 
 ---
 
-## What Is Still Missing (Active WIP)
+## 3D Sitemap (Layered Architecture)
 
-- **Photos:** Event and speaking photo (`who-event-photo.jpg`), team photo (`who-team-photo.jpg`), Karachi workspace visual (`where-karachi-scene.jpg`), and campaign highlights.
-- **Work Samples:** Reel cover (`hvp-viral-reel-cover.jpg`), 60-second AI short film cover (`absolutely-ai-film-cover.jpg`), audit preview (`how-audit-sample.jpg`), and project dossier previews.
-- **Badge Art & Copy:** Custom trophy emblems for all 10 Achievement Badges (`public/assets/badges/<id>.png`) and expanded case-study copy.
+```mermaid
+flowchart TD
+    subgraph L1["Layer 1: Public Experience"]
+        Home["/ (Home & Showreel)"]
+        Work["/work (Work & Live Websites)"]
+        About["/about (Story, Pillars & Credentials)"]
+        Tool["/tool (60-Second Audit Tool)"]
+        PDF["/pdf (Hosted CVs & Resumes)"]
+        Contact["/contact (Honest Contact & Availability)"]
+    end
+
+    subgraph L2["Layer 2: Interactive UI & Components"]
+        Shell["SiteShell (Theme Switcher + Sound + Nav)"]
+        RB["React Bits (DecryptedText, CountUp, LetterGlitch)"]
+        Logo["DecipherLogo (Protected SVG Wordmark)"]
+        Cards["SplitProjectCard / CardArtwork (Protected)"]
+        Media["media-manifest.js (Additive Gallery Slots)"]
+    end
+
+    subgraph L3["Layer 3: Serverless APIs & Security"]
+        MW["src/middleware.js (CSP Headers)"]
+        ApiHealth["/api/health"]
+        ApiPortfolio["/api/portfolio"]
+        ApiContact["/api/contact (503/502 Honest Fallback)"]
+    end
+
+    Home --> Work
+    Home --> About
+    Home --> Tool
+    Home --> PDF
+    Home --> Contact
+
+    L1 --> Shell
+    Home --> RB
+    Work --> Cards
+    Work --> Media
+    Shell --> Logo
+
+    Contact --> ApiContact
+    Home --> ApiPortfolio
+    L1 --> MW
+```
 
 ---
 
-## Architecture, Backend & Automation
+## Page-by-Page Breakdown
 
-- **Frontend:** Next.js `16` App Router, React `18.3.1`, Framer Motion, Lucide React, React Bits (`DecryptedText`, `CountUp`, `LetterGlitch`), self-hosted `.woff2` fonts (`public/fonts/`), and strict nonce-based CSP middleware (`src/middleware.js` + [vercel.json](./vercel.json)).
-- **Backend (`src/app/api/`):** Route handlers (`/api/health`, `/api/contact`, `/api/portfolio`) integrated with [ProtocolContact.jsx](./src/components/ProtocolContact.jsx) and falling back cleanly to `mailto:` when unconfigured.
-- **Docs & Living Audit:** [CHANGELOG.md](./CHANGELOG.md), [report.md](./report.md), [PROFESSIONAL_DATASET.md](./PROFESSIONAL_DATASET.md), and [src/data/media-manifest.js](./src/data/media-manifest.js).
-- **Copy & Reiteration System:** Run `npm run backup:snapshot` before refining to push an immutable `snapshots/*` branch and `backup/*` tag to GitHub. GitHub Actions also enforces `npm run build`, `npm test`, 5-viewport Playwright E2E (`tests/e2e-smoke.mjs`), and Gitleaks (`ci.yml`).
+| Route | Component | Purpose |
+| :--- | :--- | :--- |
+| `/` | `src/app/page.jsx` | Hero showreel (`ShowreelStage`), proof metrics (`CountUp`), live website showcase, and quick destination cards with `DecryptedText` & `LetterGlitch` |
+| `/work` | `src/app/work/page.jsx` | Ongoing brand cards, completed brand cards, achievement badges, and live external website showcase |
+| `/about` | `src/app/about/page.jsx` → `src/views/OperatorPage.jsx` | Personal story, 3 content pillars, tool stack, education, certifications, and portrait slots |
+| `/tool` | `src/app/tool/page.jsx` → `src/views/MissionsPage.jsx` | Interactive 60-second brand/social/copy clarity checkup with instant recommendations |
+| `/pdf` | `src/app/pdf/page.jsx` → `src/views/IntelPage.jsx` | Inline PDF dossier viewer and Markdown resume/CV downloads |
+| `/contact` | `src/app/contact/page.jsx` → `src/views/CommsPage.jsx` | Availability rules, copy-to-clipboard email, and honest contact form with `mailto:` fallback |
 
-```bash
-npm install
-npm run dev                  # Local dev server (http://localhost:5174)
-npm test                     # Vitest unit, route & CSP checks (10/10 passing)
-npm run build                # Production Next.js build (11/11 routes)
-npm run start                # Production server (http://localhost:4175)
-npm run backup:snapshot      # Create & push GitHub copy branch + backup tag
-npm run readme:sync          # Refresh automated README metrics block
-```
+---
+
+## Tech Stack
+
+| Layer | Technology | Role |
+| :--- | :--- | :--- |
+| **Framework** | Next.js `16` App Router + React `19` (upgraded via `vinext`) | File-based routing, static pages, and dynamic API routes |
+| **Edge / Deployment** | Cloudflare Workers (`vinext` + `@cloudflare/vite-plugin`), Vercel config | Full-stack serverless Workers deployment (`abdulhadi-portfolio`) |
+| **Motion & UI** | Framer Motion `12`, Lucide React, React Bits (`JS-CSS`) | `DecryptedText`, `CountUp`, `LetterGlitch`, scroll progress, reduced-motion support |
+| **Styling** | Custom CSS Design Tokens (`tokens.css`, `global.css`) | Tri-theme system (`crimson`, `dark`, `light`) passing WCAG 2.1 AA contrast |
+| **Typography** | Self-hosted `.woff2` (`Cinzel`, `JetBrains Mono`, `Source Sans 3`, `Spectral`) | Zero external font requests |
+| **Testing & QA** | Vitest (`10/10` passing), Playwright smoke test, Gitleaks CI | Data integrity, CSP validation, route checks, and AWS-free enforcement |
+
+---
+
+## Live Repo Snapshot (Auto-Updated)
+
+<!-- AUTO_README_METRICS:START -->
+| Metric | Value | Source |
+| :--- | :--- | :--- |
+| Ongoing Brand Cards | 9 | `src/data/portfolio-registry.js` |
+| Completed Brand Cards | 4 | `src/data/portfolio-registry.js` |
+| Achievement Badges | 10 | `src/data/portfolio-registry.js` |
+| Target Collaboration Tracks | 3 | `src/data/portfolio-registry.js` |
+| Serverless Backend Endpoints | 3 (`api/contact.js`, `api/health.js`, `api/portfolio.js`) | `src/app/api/` |
+| Pending WIP Media Slots | 10 | `src/data/media-slots.js` |
+| Latest Lock Tag | `backup/locked-portfolio` | `git tag` |
+<!-- AUTO_README_METRICS:END -->
+
+---
+
+## Current Changes (v3.0.0) &amp; What Changed for End Users
+
+- **Easier to navigate & share:** Dedicated links for `/`, `/about`, `/work`, `/tool`, `/pdf`, and `/contact`, with aligned canonical SEO metadata (`https://abdul-hadi-lakhpatwala.vercel.app`).
+- **Cleaner, calmer reading experience:** Applied `unslop` polish pass (quiet neutral hairlines in dark mode, sentence-case UI labels, `16px` Lucide icons, removed colored glows and heavy hover jumps).
+- **Accessible contrast:** Darkened `--dc-emerald` in Light mode (`#059669` -> `#047857`, `5.48:1` WCAG AA) so all 18 checked token pairs pass.
+- **Honest contact experience:** Removed false-success fallback in `/api/contact`; returns `503`/`502` when unconfigured or failed so the UI launches `mailto:` transparently.
+- **Interactive polish:** Wired React Bits `DecryptedText`, `CountUp`, and `LetterGlitch` into the homepage.
+- **Working buttons & themes:** Fixed `src/middleware.js` CSP (`'self' 'unsafe-inline'`) so Next.js client hydration, buttons, theme switching, and the `DECIPHER` logo work properly.
+
+Full technical breakdown: [CHANGELOG.md](./CHANGELOG.md) and [report.md](./report.md).
+
+---
+
+## Known Limitations &amp; Open Issues
+
+- **Pending handwritten content &amp; media:** Final campaign photos, reel thumbnails, achievement badge emblems, and copy refinements will be added once the handwritten content document is supplied (tracked in [PROFESSIONAL_DATASET.md](./PROFESSIONAL_DATASET.md) and `src/data/media-manifest.js`).
+- **Cloudflare `workers.dev` subdomain:** The current Worker URL includes `.emplowise.workers.dev` because `emplowise` is the account-wide subdomain on Cloudflare. Change it in Cloudflare Dashboard -> Workers &amp; Pages -> Overview -> Change, or attach a custom domain.
+- **GitHub Pages mirror workflow:** `.github/workflows/deploy.yml` still expects Vite's `dist/` output and needs a Next.js static export (`output: 'export'`) before re-enabling Pages auto-deploy.
+- **CSP `'unsafe-inline'` trade-off:** Allowed in `src/middleware.js` so Next.js static chunks hydrate properly; nonce injection can be added later if dynamic rendering per request is adopted.
+- **Paused deployments:** Further deploys to Cloudflare Workers and Vercel are intentionally paused until final content updates are complete.
+
+---
+
+## Documentation
+
+| Document | Description |
+| :--- | :--- |
+| [`CHANGELOG.md`](CHANGELOG.md) | Version & fix history (including end-user highlights) |
+| [`report.md`](report.md) | Living audit & issue log (Issues 1-9) |
+| [`PROFESSIONAL_DATASET.md`](PROFESSIONAL_DATASET.md) | Consolidated dataset from 5 CVs, resumes & LinkedIn export |
+| [`MEDIA_GUIDE.md`](MEDIA_GUIDE.md) | Image/video slot authoring guide |
+| [`REITERATION_PIPELINE.md`](REITERATION_PIPELINE.md) | Pre-refine backup & pipeline documentation |
+| [`src/data/media-manifest.js`](src/data/media-manifest.js) | Additive case-study & media manifest keyed to project IDs |
+
+---
+
+## A Message from Abdul Hadi
+
+> *(Reserved for Abdul Hadi's handwritten personal message.)*
