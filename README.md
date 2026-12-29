@@ -2,7 +2,8 @@
 
 I am Abdul Hadi Lakhpatwala (Dani), a marketer based in Karachi. I start every project with clear writing, honest copy, short-form video, and real-world events.
 
-- **Live Vercel Production:** https://abdul-hadi-lakhpatwala.vercel.app
+- **Live Cloudflare Workers:** https://abdulhadi-portfolio.emplowise.workers.dev *(deployments paused until final content updates)*
+- **Live Vercel Production:** https://abdul-hadi-lakhpatwala.vercel.app *(paused)*
 - **Live GitHub Pages Mirror:** https://diocese-trees.github.io/portfolio-abdulhadi-workinprogress/
 - **Pre-Refine Snapshot & Pipeline Docs:** [REITERATION_PIPELINE.md](./REITERATION_PIPELINE.md)
 

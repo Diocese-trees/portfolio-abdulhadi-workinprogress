@@ -30,4 +30,9 @@ All notable changes to `decipher-portfolio` are documented here.
 - DECIPHER logo/lockup and favicon branding untouched.
 - Project business cards (`SplitProjectCard` / `CardArtwork`) untouched.
 - Existing content-strategy, content-pillar, and registry copy untouched.
-- Vercel deployment intentionally paused until final content updates are complete.
+- Deployments paused until final handwritten content updates are complete.
+
+### Added (Cloudflare Integration)
+- Configured `vinext` + Cloudflare Workers integration (`cloudflare.config.ts` with Worker name `abdulhadi-portfolio`, `vite.config.ts`, `dev:vinext`, `build:vinext`, `deploy:vinext` scripts).
+- Upgraded `vitest` and `vite` to resolve peer dependencies with `0 vulnerabilities` before `vinext` setup.
+- Updated `src/middleware.js` CSP (`'self' 'unsafe-inline'` for `script-src` and `style-src`) so Next.js client hydration, buttons, theme switcher, and `DecipherLogo` inline styles work reliably on localhost and deployed Workers.

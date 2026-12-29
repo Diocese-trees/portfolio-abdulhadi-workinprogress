@@ -9,21 +9,33 @@
     "start": "next start -p 4175",
     "test": "vitest run",
     "backup:snapshot": "node scripts/snapshot-before-refine.mjs",
-    "readme:sync": "node scripts/refresh-readme.mjs"
+    "readme:sync": "node scripts/refresh-readme.mjs",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy"
   },
   "dependencies": {
+    "@vinext/cloudflare": "^1.5.1",
     "framer-motion": "^12.38.0",
     "lucide-react": "^1.47.0",
     "next": "^16.2.3",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-server-dom-webpack": "^19.3.1",
+    "vinext": "^1.4.9"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
     "@fontsource/cinzel": "^5.2.8",
     "@fontsource/jetbrains-mono": "^5.2.8",
     "@fontsource/source-sans-3": "^5.2.9",
     "@fontsource/spectral": "^5.2.8",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitejs/plugin-rsc": "^0.5.41",
+    "cf": "^1.4.0",
     "playwright-core": "^1.59.1",
-    "vitest": "^2.1.9"
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }
