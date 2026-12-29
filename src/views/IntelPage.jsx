@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import ImageSlot from '../components/ImageSlot.jsx';
 import PdfDeckViewer from '../components/PdfDeckViewer.jsx';

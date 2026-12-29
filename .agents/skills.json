@@ -1,0 +1,12 @@
+{
+  "entries": [
+    {
+      "path": "~/.gemini/config/skills",
+      "include_only": [
+        "unslop",
+        "ui-ux-pro-max",
+        "react-bits"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to `decipher-portfolio` are documented here.
+
+## [3.0.0] — 2026-12-30
+
+### Added
+- **Next.js App Router migration** (`src/app/`): dedicated static routes for `/`, `/about`, `/work`, `/tool`, `/pdf`, `/contact` and dynamic API routes (`/api/health`, `/api/contact`, `/api/portfolio`).
+- **Nonce-based CSP middleware** (`src/middleware.js`): generates a per-request base64 nonce via `crypto.randomUUID()` and sets strict `Content-Security-Policy` headers without `'unsafe-inline'`.
+- **Canonical Professional Dataset** (`PROFESSIONAL_DATASET.md`): consolidated from 5 uploaded CVs, resumes, and LinkedIn profile export (pending handwritten content updates).
+- **Additive Case-Study & Media Manifest** (`src/data/media-manifest.js`): keyed to existing project IDs without altering protected card artwork or content sources.
+- **Living Audit Report** (`report.md`): structured issue log (Issues 1–9) tracking technical details, non-technical descriptions, fixes, and affected files.
+- **React Bits (`JS-CSS`) components** (`src/components/react-bits/`): `DecryptedText`, `CountUp`, and `LetterGlitch` wired cleanly into `CountUpMetric.jsx` and `src/app/page.jsx`.
+- **Antigravity project skill scope** (`.agents/rules/design-skills.md`, `.agents/skills.json`).
+
+### Fixed
+- **Issue 1:** Moved legacy view components from `src/pages/` to `src/views/` to eliminate Next.js Pages Router prerendering collisions.
+- **Issue 2:** Repaired `tests/core.test.js` by replacing deleted Vite imports (`navigation.js`, `api/*.js`) with Next.js App Router route checks (`10/10` tests passing).
+- **Issue 4 & 5:** Added `metadataBase` in `src/app/layout.jsx` and `turbopack.root` in `next.config.mjs`.
+- **Issue 6:** Fixed unquoted `"value"` property keys in `vercel.json`.
+- **Issue 7 (P0):** Removed false-success fallback from `src/app/api/contact/route.js`, verified Web3Forms `success === true` on both server and client, and returned honest `503`/`502` responses so the UI triggers its explicit `mailto:` fallback.
+- **Issue 8 (P1):** Aligned `public/robots.txt`, `public/sitemap.xml`, `alternates.canonical`, `openGraph.url`, and OG/Twitter image URLs to `https://abdul-hadi-lakhpatwala.vercel.app`.
+- **Issue 9:** Removed `'unsafe-inline'` from `vercel.json` CSP and enforced per-request nonces in `src/middleware.js`.
+- **Accessibility contrast:** Darkened `--dc-emerald` in light mode from `#059669` (`3.77:1`) to `#047857` (`5.48:1`) so all 18 checked token pairs pass WCAG 2.1 AA.
+
+### Changed
+- **Unslop polish pass:** Calm neutral hairlines in dark mode, sentence-case UI labels/tags, standardized `16px` Lucide icons (`strokeWidth={1.5}`), removed colored glows and multi-hue gradients on portals/badges, snapped spacing to clean 4px steps.
+
+### Preserved
+- DECIPHER logo/lockup and favicon branding untouched.
+- Project business cards (`SplitProjectCard` / `CardArtwork`) untouched.
+- Existing content-strategy, content-pillar, and registry copy untouched.
+- Vercel deployment intentionally paused until final content updates are complete.

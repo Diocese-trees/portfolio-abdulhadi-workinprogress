@@ -1,3 +1,5 @@
+'use client';
+
 import BrandCheckup from '../components/BrandCheckup.jsx';
 import DelayedQuote from '../components/DelayedQuote.jsx';
 import { FREE_RESOURCES } from '../data/portfolio-registry.js';

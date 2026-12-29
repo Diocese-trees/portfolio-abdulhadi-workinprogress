@@ -6,7 +6,7 @@ I am Abdul Hadi Lakhpatwala (Dani), a marketer based in Karachi. I start every p
 - **Live GitHub Pages Mirror:** https://diocese-trees.github.io/portfolio-abdulhadi-workinprogress/
 - **Pre-Refine Snapshot & Pipeline Docs:** [REITERATION_PIPELINE.md](./REITERATION_PIPELINE.md)
 
-> **Build Notice:** This repository is an active work in progress. The interactive portfolio, theme polarity modes, strict CSP, and Vercel serverless endpoints are live, while final campaign photos, reel thumbnails, achievement badge emblems, and detailed case-study writeups are still being added to their placeholder slots in [MEDIA_GUIDE.md](./MEDIA_GUIDE.md).
+> **Build Notice:** This repository is an active work in progress (v3.0.0, **Next.js 16 App Router**). Vercel deployment is intentionally paused until final handwritten content updates and media assets are added. See [CHANGELOG.md](./CHANGELOG.md), [report.md](./report.md), [PROFESSIONAL_DATASET.md](./PROFESSIONAL_DATASET.md), and [MEDIA_GUIDE.md](./MEDIA_GUIDE.md).
 
 ---
 
@@ -15,8 +15,8 @@ I am Abdul Hadi Lakhpatwala (Dani), a marketer based in Karachi. I start every p
 I wanted a portfolio that behaves like my marketing work: straightforward, fast, and verifiable.
 
 - **No fake urgency or inflated metrics:** Real numbers from my work so far: 3+ years in marketing, 31,000+ organic views across founder accounts and short videos, 700+ event signups, and teams of 30+ people led across Karachi.
-- **Immediate interaction:** Opening the site lands straight inside the section menu (`#menu`) with zero blocking popups, quick keyboard search (`Ctrl+K`), and instant switching across **Light**, **Dark**, and **True AMOLED (`#000000`)** themes.
-- **Bilingual by default:** Full English and Urdu (`RTL`) support across every view, card, and diagnostic tool.
+- **Immediate interaction:** Clean Next.js App Router pages (`/`, `/about`, `/work`, `/tool`, `/pdf`, `/contact`), English-only copy, **Crimson**, **Light**, and **Dark** themes passing WCAG 2.1 AA contrast, and subtle **React Bits** components (`DecryptedText`, `CountUp`, `LetterGlitch`).
+- **Honest contact delivery:** `/api/contact` returns HTTP `503`/`502` when no provider is configured or upstream fails, so the UI triggers an explicit `mailto:` fallback instead of reporting false success.
 
 ---
 
@@ -60,16 +60,17 @@ I wanted a portfolio that behaves like my marketing work: straightforward, fast,
 
 ## Architecture, Backend & Automation
 
-- **Frontend:** React `18.3.1`, Vite `5.4.10`, self-hosted `.woff2` fonts (`public/fonts/`), HTML5 Canvas (`MatrixRain.jsx`), Web Audio synth (`sound.js`), and strict `script-src 'self'` + `style-src 'self'` CSP in [vercel.json](./vercel.json) and [vite.config.js](./vite.config.js).
-- **Backend (`api/`):** Vercel serverless endpoints (`/api/health`, `/api/contact`, `/api/portfolio`) integrated with [ProtocolContact.jsx](./src/components/ProtocolContact.jsx) and falling back cleanly to `mailto:` on static-only hosts.
+- **Frontend:** Next.js `16` App Router, React `18.3.1`, Framer Motion, Lucide React, React Bits (`DecryptedText`, `CountUp`, `LetterGlitch`), self-hosted `.woff2` fonts (`public/fonts/`), and strict nonce-based CSP middleware (`src/middleware.js` + [vercel.json](./vercel.json)).
+- **Backend (`src/app/api/`):** Route handlers (`/api/health`, `/api/contact`, `/api/portfolio`) integrated with [ProtocolContact.jsx](./src/components/ProtocolContact.jsx) and falling back cleanly to `mailto:` when unconfigured.
+- **Docs & Living Audit:** [CHANGELOG.md](./CHANGELOG.md), [report.md](./report.md), [PROFESSIONAL_DATASET.md](./PROFESSIONAL_DATASET.md), and [src/data/media-manifest.js](./src/data/media-manifest.js).
 - **Copy & Reiteration System:** Run `npm run backup:snapshot` before refining to push an immutable `snapshots/*` branch and `backup/*` tag to GitHub. GitHub Actions also enforces `npm run build`, `npm test`, 5-viewport Playwright E2E (`tests/e2e-smoke.mjs`), and Gitleaks (`ci.yml`).
 
 ```bash
 npm install
-npm run dev                  # Local dev server (http://127.0.0.1:5174)
-npm test                     # Vitest unit, API & CSP checks
-npm run build                # Production build -> dist/
-node tests/e2e-smoke.mjs     # 5-viewport headless Chromium smoke test
+npm run dev                  # Local dev server (http://localhost:5174)
+npm test                     # Vitest unit, route & CSP checks (10/10 passing)
+npm run build                # Production Next.js build (11/11 routes)
+npm run start                # Production server (http://localhost:4175)
 npm run backup:snapshot      # Create & push GitHub copy branch + backup tag
 npm run readme:sync          # Refresh automated README metrics block
 ```

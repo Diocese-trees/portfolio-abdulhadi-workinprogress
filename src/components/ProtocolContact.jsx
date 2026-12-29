@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef, useState } from 'react';
 import { CONTACT_CONFIG, IDENTITY } from '../data/portfolio-registry.js';
 import { isSafeUrl, isValidEmail, stripControl } from '../utils/security.js';
@@ -58,7 +60,7 @@ export default function ProtocolContact({ preselectedOffer = '', prefilledMessag
 
     setStatus({ state: 'sending', msg: '' });
     try {
-      const apiRes = await fetch('./api/contact', {
+      const apiRes = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
@@ -117,6 +119,12 @@ export default function ProtocolContact({ preselectedOffer = '', prefilledMessag
         body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (hasWeb3) {
+        const resData = await res.json().catch(() => ({}));
+        if (resData?.success !== true) {
+          throw new Error(resData?.message || 'Provider rejected submission');
+        }
+      }
       lastSentAt.current = Date.now();
       setForm({ name: '', email: '', subject: preselectedOffer || '', message: '', company: '' });
       setStatus({ state: 'ok', msg: copy.okSent || 'Message sent. Abdul Hadi will reply soon.' });

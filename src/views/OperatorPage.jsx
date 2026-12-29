@@ -1,3 +1,5 @@
+'use client';
+
 import ImageSlot from '../components/ImageSlot.jsx';
 import DelayedQuote from '../components/DelayedQuote.jsx';
 import { CONTENT_PILLARS, IDENTITY, WHO_DATA } from '../data/portfolio-registry.js';

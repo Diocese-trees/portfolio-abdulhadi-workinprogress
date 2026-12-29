@@ -1,3 +1,5 @@
+'use client';
+
 import { motion } from 'framer-motion';
 import { ExternalLink, Globe, Image as ImageIcon } from 'lucide-react';
 import { LIVE_WEBSITES } from '../data/portfolio-registry.js';

@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { IDENTITY } from '../data/portfolio-registry.js';
 

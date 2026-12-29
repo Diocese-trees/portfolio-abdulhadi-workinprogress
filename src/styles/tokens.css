@@ -32,7 +32,7 @@
   --dc-text: #0B0F0D;
   --dc-muted: #4B5563;
   --dc-accent: #047857;
-  --dc-emerald: #059669;
+  --dc-emerald: #047857;
   --dc-accent-ink: #FFFFFF;
   --dc-red: #DC2626;
   --dc-strike-red: #FF1E38;
@@ -56,11 +56,11 @@
   --dc-accent-ink: #050806;
   --dc-red: #FF4D4D;
   --dc-strike-red: #FF1E38;
-  --dc-border: rgba(0, 255, 65, 0.28);
-  --dc-border-strong: #00FF41;
+  --dc-border: rgba(248, 250, 252, 0.14);
+  --dc-border-strong: rgba(0, 255, 65, 0.55);
   --dc-header-bg: #050806;
   --dc-drawer-bg: #050806;
-  --dc-grid-line: rgba(0, 255, 65, 0.055);
+  --dc-grid-line: rgba(248, 250, 252, 0.04);
   --dc-radius: 0px;
   --dc-radius-sm: 0px;
 }

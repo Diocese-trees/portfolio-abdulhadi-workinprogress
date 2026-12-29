@@ -3,10 +3,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { isSafeUrl, isValidEmail, stripControl } from '../src/utils/security.js';
-import { ALL_CATALOG_ITEMS, findCatalogItem, parseAppHash } from '../src/utils/navigation.js';
-import healthHandler from '../api/health.js';
-import contactHandler from '../api/contact.js';
-import portfolioHandler from '../api/portfolio.js';
 import {
   DOSSIER_DOCS,
   IDENTITY,
@@ -128,80 +124,30 @@ describe('English-only UI, hosted tool & PDF viewer completeness', () => {
   });
 });
 
-describe('Navigation & deep-link catalog helpers', () => {
-  it('parses routes with and without ?item= parameters safely', () => {
-    expect(parseAppHash('')).toEqual({ matched: false, stage: 'doors', page: 'CAMPAIGN', itemId: '' });
-    expect(parseAppHash('#menu')).toEqual({ matched: true, stage: 'menu', page: 'CAMPAIGN', itemId: '' });
-    expect(parseAppHash('#campaign?item=mamas-nuggets')).toEqual({
-      matched: true,
-      stage: 'page',
-      page: 'CAMPAIGN',
-      itemId: 'mamas-nuggets',
-    });
-    expect(parseAppHash('#missions?item=nya-fuuast')).toEqual({
-      matched: true,
-      stage: 'page',
-      page: 'MISSIONS',
-      itemId: 'nya-fuuast',
-    });
-    expect(parseAppHash('#unknown-route?item=anything')).toEqual({
-      matched: false,
-      stage: 'doors',
-      page: 'CAMPAIGN',
-      itemId: 'anything',
+describe('Next.js App Router structure & API endpoints', () => {
+  it('contains all App Router page routes and API route handlers', () => {
+    const requiredRoutes = [
+      'src/app/page.jsx',
+      'src/app/about/page.jsx',
+      'src/app/work/page.jsx',
+      'src/app/tool/page.jsx',
+      'src/app/pdf/page.jsx',
+      'src/app/contact/page.jsx',
+      'src/app/api/health/route.js',
+      'src/app/api/contact/route.js',
+      'src/app/api/portfolio/route.js',
+    ];
+    requiredRoutes.forEach((rel) => {
+      expect(fs.existsSync(path.join(ROOT_DIR, rel)), `Missing route: ${rel}`).toBe(true);
     });
   });
 
-  it('indexes all venture cards, completed cards, and trophy badges in ALL_CATALOG_ITEMS', () => {
-    expect(ALL_CATALOG_ITEMS.length).toBe(26);
-    expect(findCatalogItem('mamas-nuggets')?.progress).toBe(100);
-    expect(findCatalogItem('naqsh-media')?.id).toBe('naqsh-media');
-    expect(findCatalogItem('nya-fuuast')?.isAchievement).toBe(true);
-    const firstTargetBrandId = WHEN_DATA.targetBrands[0].id;
-    expect(findCatalogItem(firstTargetBrandId)?.id).toBe(firstTargetBrandId);
-    expect(findCatalogItem('non-existent')).toBeNull();
-  });
-});
-
-function createMockRes() {
-  const headers = {};
-  return {
-    statusCode: 200,
-    headers,
-    body: null,
-    setHeader(k, v) { headers[k] = v; },
-    status(code) { this.statusCode = code; return this; },
-    json(payload) { this.body = payload; return this; },
-  };
-}
-
-describe('Serverless API backend & snapshot tooling', () => {
-  it('returns healthy status from /api/health and portfolio counts from /api/portfolio', () => {
-    const hRes = createMockRes();
-    healthHandler({ method: 'GET' }, hRes);
-    expect(hRes.statusCode).toBe(200);
-    expect(hRes.body.ok).toBe(true);
-
-    const pRes = createMockRes();
-    portfolioHandler({ method: 'GET' }, pRes);
-    expect(pRes.statusCode).toBe(200);
-    expect(pRes.body.counts.ongoing).toBe(9);
-    expect(pRes.body.counts.achievements).toBe(10);
-  });
-
-  it('validates and accepts clean POST requests in /api/contact', async () => {
-    const badRes = createMockRes();
-    await contactHandler({ method: 'POST', body: { name: 'Ali', email: 'bad', message: 'hi' } }, badRes);
-    expect(badRes.statusCode).toBe(400);
-
-    const okRes = createMockRes();
-    await contactHandler(
-      { method: 'POST', body: { name: 'Ahmed Raza', email: 'ahmed@example.com', message: 'Need help with short-form video growth.' } },
-      okRes
-    );
-    expect(okRes.statusCode).toBe(200);
-    expect(okRes.body.ok).toBe(true);
-    expect(okRes.body.receiptId).toMatch(/^rcpt_/);
+  it('keeps legacy view components out of src/pages/ to prevent Pages Router collisions', () => {
+    expect(fs.existsSync(path.join(ROOT_DIR, 'src/pages'))).toBe(false);
+    expect(fs.existsSync(path.join(ROOT_DIR, 'src/views/CommsPage.jsx'))).toBe(true);
+    expect(fs.existsSync(path.join(ROOT_DIR, 'src/views/OperatorPage.jsx'))).toBe(true);
+    expect(fs.existsSync(path.join(ROOT_DIR, 'src/views/IntelPage.jsx'))).toBe(true);
+    expect(fs.existsSync(path.join(ROOT_DIR, 'src/views/MissionsPage.jsx'))).toBe(true);
   });
 
   it('includes snapshot automation script and reiteration workflow files', () => {

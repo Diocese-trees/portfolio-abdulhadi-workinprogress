@@ -1,3 +1,5 @@
+'use client';
+
 import ProtocolContact from '../components/ProtocolContact.jsx';
 import CrtKarachiMap from '../components/CrtKarachiMap.jsx';
 import ImageSlot from '../components/ImageSlot.jsx';

@@ -1,3 +1,5 @@
+'use client';
+
 import { TEARDOWNS } from '../data/portfolio-registry.js';
 import { useReveal } from '../utils/useReveal.js';
 

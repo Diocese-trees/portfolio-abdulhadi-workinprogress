@@ -1,3 +1,5 @@
+'use client';
+
 import { memo, useEffect, useRef, useState } from 'react';
 import DecipherLogo from './DecipherLogo.jsx';
 import { TrophyPlaceholderIcon } from './AchievementGrid.jsx';
