@@ -18,9 +18,6 @@ export default function MatrixRain({
     const canvas = ref.current;
     if (!canvas || !enabled) return undefined;
 
-    const reduced =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ctx = canvas.getContext('2d');
     if (!ctx) return undefined;
 
@@ -72,10 +69,8 @@ export default function MatrixRain({
 
     init();
 
-    if (reduced) {
-      for (let step = 0; step < 18; step += 1) drawFrame();
-      return undefined;
-    }
+    // Seed initial columns so canvas has immediate visibility on frame 1
+    for (let step = 0; step < 12; step += 1) drawFrame();
 
     const intervalMs = Math.max(16, Math.round(42 / Math.max(0.25, speed)));
     const loop = (now) => {

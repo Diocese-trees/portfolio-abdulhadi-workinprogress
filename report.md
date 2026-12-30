@@ -125,6 +125,7 @@ Explicitly pins Turbopack's workspace root to `decipher-portfolio`, eliminating 
 | 2026-12-30 | Resolved Issues 1, 2, 4, 5 (moved `src/pages/` → `src/views/`, repaired `tests/core.test.js`, added `metadataBase`, set `turbopack.root`). `next build` passes 11/11 routes. |
 | 2026-12-30 | Resolved Issues 6–8 (fixed invalid JSON syntax in `vercel.json`, fixed P0 contact truthfulness in `src/app/api/contact/route.js` + `ProtocolContact.jsx`, aligned canonical/robots/sitemap/OG URLs to Vercel). Issue 9 (`'unsafe-inline'` CSP) logged as open. |
 | 2026-12-30 07:26 PKT | v5.0 overhaul completed & verified (`10/10` tests, `39/39` static routes). Fixed `/pdf` blocking (`X-Frame-Options: SAMEORIGIN`), rebuilt `MatrixRain` on `winterbe` engine, added `/proof`, `/writing`, `/framework`, `/settings`, `/connect`, bottom taskbar nav, and 3D inspect views. |
+| 2026-12-30 07:55 PKT | Live browser QA sweep fixed 7 additional bugs: removed leftover crashing `TeardownGrid` tab from `/work`, added `logoMode: 'full-banner'` to Leap Skills so its logo renders, converted 4 "Your Brand" slots into real colored `SplitProjectCard` credit cards, removed reduced-motion freeze on explicit `MatrixRain` + `Replay Intro` (`forceReplay`), hid `.field-hp` & styled `.field` inputs on `/contact`, merged default keys in `ImageSlot.jsx`, and fixed `.filter-row` overlap + added Inline Text View in `PdfDeckViewer.jsx`. |
 
 ---
 

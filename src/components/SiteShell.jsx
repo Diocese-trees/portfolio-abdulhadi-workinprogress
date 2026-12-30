@@ -38,6 +38,7 @@ export default function SiteShell({ children }) {
   const [jumpOpen, setJumpOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [showSplash, setShowSplash] = useState(false);
+  const [forceReplay, setForceReplay] = useState(false);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 280, damping: 30, restDelta: 0.001 });
@@ -72,7 +73,10 @@ export default function SiteShell({ children }) {
       if (typeof d.rainSpeed === 'number') setRainSpeed(d.rainSpeed);
       if (typeof d.cursorOn === 'boolean') setCursorOn(d.cursorOn);
       if (typeof d.soundOn === 'boolean') setSoundOn(d.soundOn);
-      if (d.replaySplash) setShowSplash(true);
+      if (d.replaySplash) {
+        setForceReplay(true);
+        setShowSplash(true);
+      }
     };
     window.addEventListener('decipher-prefs-change', onPrefs);
     return () => window.removeEventListener('decipher-prefs-change', onPrefs);
@@ -102,12 +106,14 @@ export default function SiteShell({ children }) {
 
   const dismissSplash = useCallback(() => {
     setShowSplash(false);
+    setForceReplay(false);
     safeRun('save-splash', () => {
       window.sessionStorage.setItem('ah_splash_seen', '1');
     });
   }, []);
 
   const replaySplash = useCallback(() => {
+    setForceReplay(true);
     setShowSplash(true);
   }, []);
 
@@ -306,7 +312,7 @@ export default function SiteShell({ children }) {
       />
 
       {showSplash && (
-        <CodSplashLoader soundOn={soundOn} onComplete={dismissSplash} />
+        <CodSplashLoader forceReplay={forceReplay} onComplete={dismissSplash} />
       )}
     </MotionConfig>
   );

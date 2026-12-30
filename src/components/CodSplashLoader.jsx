@@ -5,13 +5,14 @@ import { PHILOSOPHER_QUOTES } from '../data/philosopher-quotes.js';
 
 const STAGES = ['Loading', 'Entering', 'Welcome'];
 
-export default function CodSplashLoader({ onComplete }) {
+export default function CodSplashLoader({ onComplete, forceReplay = false }) {
   const [stageIdx, setStageIdx] = useState(0);
   const [inverted, setInverted] = useState(false); // false = White on Black, true = Black on White
   const [quoteIdx] = useState(() => Math.floor(Math.random() * PHILOSOPHER_QUOTES.length));
 
   useEffect(() => {
     const reduced =
+      !forceReplay &&
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
@@ -28,7 +29,7 @@ export default function CodSplashLoader({ onComplete }) {
       clearTimeout(t2);
       clearTimeout(t3);
     };
-  }, [onComplete]);
+  }, [onComplete, forceReplay]);
 
   useEffect(() => {
     const onKey = (e) => {

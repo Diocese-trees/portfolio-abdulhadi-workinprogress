@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { BookOpen, Eye, FileText, Minus, Plus, X } from 'lucide-react';
+import { BookOpen, Download, ExternalLink, Eye, FileText, Minus, Plus, X } from 'lucide-react';
 import { WRITING_ENTRIES } from '../../data/writing-entries.js';
 
 const FILTERS = [
@@ -126,14 +126,55 @@ export default function WritingPage() {
                   >
                     <Eye size={14} strokeWidth={1.5} aria-hidden="true" /> Reader Mode
                   </button>
+                  <a
+                    href={activeEntry.pdfUrl}
+                    download
+                    className="ctrl-btn"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                  >
+                    <Download size={14} strokeWidth={1.5} aria-hidden="true" /> Download PDF
+                  </a>
+                  <a
+                    href={activeEntry.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ctrl-btn"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                  >
+                    <ExternalLink size={14} strokeWidth={1.5} aria-hidden="true" /> Open PDF
+                  </a>
                 </div>
               </div>
 
               {viewFormat === 'html' ? (
-                <div style={{ display: 'grid', gap: 14, maxWidth: '68ch', lineHeight: 1.75 }}>
-                  {(activeEntry.htmlSections || []).map((para) => (
-                    <p key={para}>{para}</p>
+                <div style={{ display: 'grid', gap: 16, maxWidth: '72ch', lineHeight: 1.75 }}>
+                  {(activeEntry.htmlSections || []).map((para, idx) => (
+                    <p key={idx}>{para}</p>
                   ))}
+
+                  {activeEntry.researchFacts?.length > 0 && (
+                    <div style={{ paddingTop: 16, borderTop: '1px solid var(--dc-border)', display: 'grid', gap: 10 }}>
+                      <h3 style={{ fontFamily: 'var(--dc-font-mono)', fontSize: 13 }}>
+                        Research &amp; Data Addendum
+                      </h3>
+                      {activeEntry.researchFacts.map((fact) => (
+                        <p key={fact} className="muted" style={{ fontSize: 14, borderLeft: '2px solid var(--dc-emerald)', paddingLeft: 12 }}>
+                          {fact}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+
+                  {activeEntry.references?.length > 0 && (
+                    <div style={{ paddingTop: 14, borderTop: '1px solid var(--dc-border)', display: 'grid', gap: 6 }}>
+                      <h3 style={{ fontFamily: 'var(--dc-font-mono)', fontSize: 13 }}>
+                        Supporting Evidence &amp; References
+                      </h3>
+                      {activeEntry.references.map((ref) => (
+                        <span key={ref} className="mono muted" style={{ fontSize: 12 }}>{ref}</span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="pdf-frame-wrap">
@@ -203,9 +244,25 @@ export default function WritingPage() {
             </h1>
 
             <div style={{ display: 'grid', gap: 18, fontSize: readerFontSize, lineHeight: 1.85 }}>
-              {(activeEntry.htmlSections || []).map((para) => (
-                <p key={para}>{para}</p>
+              {(activeEntry.htmlSections || []).map((para, idx) => (
+                <p key={idx}>{para}</p>
               ))}
+              {activeEntry.researchFacts?.length > 0 && (
+                <div style={{ paddingTop: 20, borderTop: '1px solid var(--dc-border)', display: 'grid', gap: 12 }}>
+                  <strong className="mono" style={{ fontSize: 14 }}>Research &amp; Data Addendum</strong>
+                  {activeEntry.researchFacts.map((fact) => (
+                    <p key={fact} className="muted" style={{ fontSize: Math.max(14, readerFontSize - 2) }}>{fact}</p>
+                  ))}
+                </div>
+              )}
+              {activeEntry.references?.length > 0 && (
+                <div style={{ paddingTop: 16, borderTop: '1px solid var(--dc-border)', display: 'grid', gap: 6 }}>
+                  <strong className="mono" style={{ fontSize: 14 }}>References</strong>
+                  {activeEntry.references.map((ref) => (
+                    <span key={ref} className="mono muted" style={{ fontSize: 12 }}>{ref}</span>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>

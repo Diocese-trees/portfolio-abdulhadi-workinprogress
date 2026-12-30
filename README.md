@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/media/decipher-wordmark.svg" alt="DECIPHER" width="420" height="84">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/decipher-wordmark-transparent.svg">
+    <img src="docs/media/decipher-wordmark.svg" alt="DECIPHER" width="420" height="84">
+  </picture>
 </p>
 
 <h3 align="center">Marketer by design BUT storyteller by passion - Content Strategy, Digital Marketing &amp; AI-Assisted Systems.</h3>

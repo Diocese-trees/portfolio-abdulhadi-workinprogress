@@ -12,29 +12,78 @@ import { WHEN_DATA } from '../../data/portfolio-registry.js';
 import { buildProjectPreviewSlot } from '../../data/media-slots.js';
 import { isSafeUrl } from '../../utils/security.js';
 
+const TABS = [
+  { id: 'work', label: 'Work' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'awards', label: 'Achievements & awards' },
+];
+
 const LEAP_SKILLS_PROJECT = {
   id: 'leap-skills',
   name: 'Leap Skills',
   role: 'Strategic Partner · Career & Youth Growth',
   period: '2026 – Present',
+  cardNumber: '4532 · 9012 · 7741 · 2026',
+  cardNetwork: 'DECIPHER',
+  brandColor: '#1E3A8A',
+  brandAccent: '#FACC15',
   logo: '/assets/leap-skills.jpg',
   modalLogo: '/assets/leap-skills.jpg',
+  logoMode: 'full-banner',
+  logoSurface: '#FFFFFF',
   summary: 'Career counselling & youth skills initiatives partnered through The Creative Nexus.',
   details: ['Partnered through The Creative Nexus', 'Youth skill-building & regional campaign alignment'],
 };
 
 const YOUR_BRAND_CARDS = [
-  { id: 'yb-crimson', label: 'Your Brand · Crimson Edition', accent: '#6B0B14', ink: '#FFFFFF', tier: '01 // STRATEGY' },
-  { id: 'yb-emerald', label: 'Your Brand · Matrix Edition', accent: '#063B1D', ink: '#00FF41', tier: '02 // CONTENT' },
-  { id: 'yb-gold', label: 'Your Brand · Executive Gold', accent: '#422E06', ink: '#FDE68A', tier: '03 // FOUNDER' },
-  { id: 'yb-obsidian', label: 'Your Brand · Obsidian Edition', accent: '#111827', ink: '#F8FAFC', tier: '04 // LAUNCH' },
-];
-
-const TABS = [
-  { id: 'work', label: 'Work' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'proof', label: 'Proof of work' },
-  { id: 'awards', label: 'Achievements & awards' },
+  {
+    id: 'your-brand-crimson',
+    name: 'Your Brand · Crimson',
+    role: 'Brand & Content Strategy Slot',
+    period: 'Available 2026',
+    cardNumber: '4532 · 0001 · CRIM · 2026',
+    brandColor: '#6B0B14',
+    brandAccent: '#FFFFFF',
+    summary: 'Positioning, commercial copy, and multi-channel content architecture tailored for your brand.',
+    details: ['B2B or Founder positioning', 'Weekly editorial calendar & scripts', 'Reserve via /contact'],
+    url: '/contact',
+  },
+  {
+    id: 'your-brand-emerald',
+    name: 'Your Brand · Matrix',
+    role: 'Short-Form Video & Growth Slot',
+    period: 'Available 2026',
+    cardNumber: '4532 · 0002 · MTRX · 2026',
+    brandColor: '#063B1D',
+    brandAccent: '#00FF41',
+    summary: 'Daily hooks, POV/BTS reels, and organic retention engines built on real data.',
+    details: ['Short-form scripting & hooks', 'Organic growth workflows', 'Reserve via /contact'],
+    url: '/contact',
+  },
+  {
+    id: 'your-brand-sapphire',
+    name: 'Your Brand · Cobalt',
+    role: 'Founder Branding & AI Systems',
+    period: 'Available 2026',
+    cardNumber: '4532 · 0003 · CBLT · 2026',
+    brandColor: '#1E3A8A',
+    brandAccent: '#93C5FD',
+    summary: 'Executive voice, narrative profiles, and repeatable AI-assisted production workflows.',
+    details: ['Founder LinkedIn & copy voice', 'AI prompt & workflow systems', 'Reserve via /contact'],
+    url: '/contact',
+  },
+  {
+    id: 'your-brand-obsidian',
+    name: 'Your Brand · Obsidian',
+    role: 'Event Activation & Launch Slot',
+    period: 'Available 2026',
+    cardNumber: '4532 · 0004 · OBSN · 2026',
+    brandColor: '#111827',
+    brandAccent: '#F8FAFC',
+    summary: 'On-ground creator activations, launch campaigns, and community operations.',
+    details: ['Event vision & PR activations', 'Creator & partner management', 'Reserve via /contact'],
+    url: '/contact',
+  },
 ];
 
 export default function WorkPage() {
@@ -43,6 +92,8 @@ export default function WorkPage() {
   const [activeItem, setActiveItem] = useState(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const previewSlot = activeItem ? buildProjectPreviewSlot(activeItem) : null;
+
+  const ongoingProjects = [...WHEN_DATA.currentProjects, LEAP_SKILLS_PROJECT];
 
   const onInspectMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -62,19 +113,24 @@ export default function WorkPage() {
 
       <section className="section section-flush">
         <div className="container">
-          <div role="tablist" aria-label="Work sections" className="work-tabs">
-            {TABS.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={activeTab === tab.id}
-                className={`ctrl-btn${activeTab === tab.id ? ' on' : ''}`}
-                onClick={() => setActiveTab(tab.id)}
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 24 }}>
+            <div role="tablist" aria-label="Work sections" className="work-tabs" style={{ marginBottom: 0 }}>
+              {TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === tab.id}
+                  className={`ctrl-btn${activeTab === tab.id ? ' on' : ''}`}
+                  onClick={() => setActiveTab(tab.id)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+            <Link href="/proof" className="hero-text-link">
+              Open Proof of Work →
+            </Link>
           </div>
 
           {activeTab === 'work' && (
@@ -99,33 +155,20 @@ export default function WorkPage() {
               </div>
 
               <div id="campaign-target" className="sec-subhead row-gap-xl">
-                <span>Your Brand (Reserve a Slot)</span>
+                <span>Your Brand · 4 Editions ({YOUR_BRAND_CARDS.length})</span>
               </div>
-              <div className="g2">
-                {YOUR_BRAND_CARDS.map((card) => (
-                  <Link
-                    key={card.id}
-                    href="/contact"
-                    className="your-brand-credit-card"
-                    style={{ background: card.accent, color: card.ink }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 11 }} className="mono">
-                      <span>{card.tier}</span>
-                      <span>DECIPHER PARTNER</span>
-                    </div>
-                    <div style={{ marginBlock: 16 }}>
-                      <strong style={{ fontSize: 22, fontFamily: 'var(--dc-font-serif)', fontWeight: 500 }}>
-                        {card.label}
-                      </strong>
-                      <p style={{ fontSize: 13, opacity: 0.85, marginTop: 4 }}>
-                        Click to claim this slot for your brand or campaign
-                      </p>
-                    </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, opacity: 0.8 }} className="mono">
-                      <span>XXXX · XXXX · XXXX · 2026</span>
-                      <span>AVAILABLE</span>
-                    </div>
-                  </Link>
+              <div className="split-grid">
+                {YOUR_BRAND_CARDS.map((p, idx) => (
+                  <SplitProjectCard
+                    key={p.id}
+                    project={p}
+                    index={idx}
+                    kind="target"
+                    theme="dark"
+                    onOpen={setActiveItem}
+                    onSound={() => {}}
+                    labels={t.card}
+                  />
                 ))}
               </div>
             </div>
@@ -134,11 +177,11 @@ export default function WorkPage() {
           {activeTab === 'projects' && (
             <div>
               <div id="campaign-current" className="sec-subhead">
-                <span>Ongoing builds &amp; ventures ({WHEN_DATA.currentProjects.length + 1})</span>
-                <span className="label">{t.campaign.currentSub}</span>
+                <span>Ongoing builds &amp; ventures ({ongoingProjects.length})</span>
+                <span className="label">{ongoingProjects.length} Active Projects</span>
               </div>
               <div className="split-grid">
-                {[...WHEN_DATA.currentProjects, LEAP_SKILLS_PROJECT].map((p, idx) => (
+                {ongoingProjects.map((p, idx) => (
                   <SplitProjectCard
                     key={p.id}
                     project={p}
@@ -155,60 +198,6 @@ export default function WorkPage() {
               <div className="row-gap-xl">
                 <WebsiteShowcase />
               </div>
-            </div>
-          )}
-
-          {activeTab === 'proof' && (
-            <div style={{ display: 'grid', gap: 28 }}>
-              <div className="sec-subhead">
-                <span>Video proof placeholders (16:9 rectangle)</span>
-                <span className="label">Reels · AI films · Showcases</span>
-              </div>
-              <div className="g2">
-                <div className="media-frame-video">
-                  <div>
-                    <strong style={{ color: 'var(--dc-text)', fontWeight: 500 }}>Video slot · 16:9</strong>
-                    <div style={{ marginTop: 6 }}>Naqsh Media / Freelancers Baithak 2.0 reel</div>
-                  </div>
-                </div>
-                <div className="media-frame-video">
-                  <div>
-                    <strong style={{ color: 'var(--dc-text)', fontWeight: 500 }}>Video slot · 16:9</strong>
-                    <div style={{ marginTop: 6 }}>Absolutely AI · 12-second generative film</div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="sec-subhead">
-                <span>Image proof placeholders (1:1 square)</span>
-                <span className="label">Analytics · Carousels · Events</span>
-              </div>
-              <div className="g3">
-                <div className="media-frame-image">
-                  <div>
-                    <strong style={{ color: 'var(--dc-text)', fontWeight: 500 }}>Image slot · 1:1</strong>
-                    <div style={{ marginTop: 6 }}>Content Kitchen analytics</div>
-                  </div>
-                </div>
-                <div className="media-frame-image">
-                  <div>
-                    <strong style={{ color: 'var(--dc-text)', fontWeight: 500 }}>Image slot · 1:1</strong>
-                    <div style={{ marginTop: 6 }}>Mama&apos;s Nuggets activation</div>
-                  </div>
-                </div>
-                <div className="media-frame-image">
-                  <div>
-                    <strong style={{ color: 'var(--dc-text)', fontWeight: 500 }}>Image slot · 1:1</strong>
-                    <div style={{ marginTop: 6 }}>Campaign copy deck</div>
-                  </div>
-                </div>
-              </div>
-
-              <div id="campaign-teardowns" className="sec-subhead">
-                <span>{t.campaign.teardownHead}</span>
-                <span className="label">{t.campaign.teardownSub}</span>
-              </div>
-              <TeardownGrid labels={t.campaign} />
             </div>
           )}
 
@@ -279,13 +268,21 @@ export default function WorkPage() {
                 </ul>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                <Link className="ctrl-btn on" href={`/work/${activeItem.id}`}>
-                  Open case study
-                </Link>
-                {activeItem.url && isSafeUrl(activeItem.url) && (
-                  <a className="btn btn-primary" href={activeItem.url} target="_blank" rel="noopener noreferrer">
-                    {t.common.openLink}
-                  </a>
+                {!activeItem.id.startsWith('your-brand-') && (
+                  <Link className="ctrl-btn on" href={`/work/${activeItem.id}`}>
+                    Open case study
+                  </Link>
+                )}
+                {activeItem.url && (activeItem.url.startsWith('/') || isSafeUrl(activeItem.url)) && (
+                  activeItem.url.startsWith('/') ? (
+                    <Link className="btn btn-primary" href={activeItem.url}>
+                      Reserve Slot
+                    </Link>
+                  ) : (
+                    <a className="btn btn-primary" href={activeItem.url} target="_blank" rel="noopener noreferrer">
+                      {t.common.openLink}
+                    </a>
+                  )
                 )}
               </div>
             </motion.aside>

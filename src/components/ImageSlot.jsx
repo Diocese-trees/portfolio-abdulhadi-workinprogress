@@ -10,7 +10,8 @@ const DEFAULT_SLOT_LABELS = {
   path: 'Path',
 };
 
-const ImageSlot = memo(function ImageSlot({ slot, compact = false, labels = DEFAULT_SLOT_LABELS }) {
+const ImageSlot = memo(function ImageSlot({ slot, compact = false, labels }) {
+  const mergedLabels = { ...DEFAULT_SLOT_LABELS, ...(labels || {}) };
   if (!slot) return null;
   const hasImage = Boolean(slot.src) && isSafeUrl(slot.src);
 
@@ -29,7 +30,7 @@ const ImageSlot = memo(function ImageSlot({ slot, compact = false, labels = DEFA
       ) : (
         <div className="image-slot-inner">
           <div className="image-slot-head">
-            <span className="image-slot-badge mono">{labels.imagePlaceholder}</span>
+            <span className="image-slot-badge mono">{mergedLabels.imagePlaceholder}</span>
             <span className="image-slot-id mono" dir="ltr">{slot.id}</span>
           </div>
 
@@ -44,9 +45,9 @@ const ImageSlot = memo(function ImageSlot({ slot, compact = false, labels = DEFA
           </div>
 
           <div className="image-slot-meta mono">
-            <span dir="ltr">{labels.ratio}: {slot.aspect}</span>
-            <span dir="ltr">{labels.size}: {slot.recommendedPx}</span>
-            <span className="image-slot-code" dir="ltr">{labels.path}: {slot.expectedPath}</span>
+            <span dir="ltr">{mergedLabels.ratio}: {slot.aspect}</span>
+            <span dir="ltr">{mergedLabels.size}: {slot.recommendedPx}</span>
+            <span className="image-slot-code" dir="ltr">{mergedLabels.path}: {slot.expectedPath}</span>
           </div>
         </div>
       )}

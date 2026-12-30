@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Download, ExternalLink, FileText } from 'lucide-react';
 import { DOSSIER_DOCS } from '../data/portfolio-registry.js';
@@ -21,6 +21,7 @@ export default function PdfDeckViewer() {
       label: d.title,
       subtitle: d.subtitle,
       pdfUrl: normalizeAssetUrl(d.pdfUrl),
+      mdUrl: '',
       filename: d.filename,
     })),
     ...DOSSIER_DOCS.resumes.map((r) => ({
@@ -28,12 +29,35 @@ export default function PdfDeckViewer() {
       label: r.title,
       subtitle: r.focus,
       pdfUrl: normalizeAssetUrl(r.pdfUrl),
+      mdUrl: normalizeAssetUrl(r.mdUrl),
       filename: `${r.id}_Abdul_Hadi.pdf`,
     })),
   ].filter((doc) => isSafeUrl(doc.pdfUrl));
 
   const [selectedId, setSelectedId] = useState(allPdfs[0]?.id || '');
+  const [viewMode, setViewMode] = useState('pdf'); // 'pdf' | 'text'
+  const [mdText, setMdText] = useState('');
+
   const activeDoc = allPdfs.find((d) => d.id === selectedId) || allPdfs[0];
+
+  useEffect(() => {
+    if (!activeDoc?.mdUrl) {
+      setMdText('');
+      return undefined;
+    }
+    let cancelled = false;
+    fetch(activeDoc.mdUrl)
+      .then((res) => (res.ok ? res.text() : ''))
+      .then((txt) => {
+        if (!cancelled) setMdText(txt);
+      })
+      .catch(() => {
+        if (!cancelled) setMdText('');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeDoc?.mdUrl]);
 
   if (!activeDoc) return null;
 
@@ -49,21 +73,30 @@ export default function PdfDeckViewer() {
       <div className="pdf-deck-head">
         <div>
           <span className="tag">Hosted PDF viewer</span>
-          <h2 className="card-h2 row-gap-sm">Interactive CV &amp; resume reader</h2>
+          <h2 className="card-h2 row-gap-sm">{activeDoc.label}</h2>
           <p className="muted card-sub">{activeDoc.subtitle}</p>
         </div>
 
-        <div className="dock-btns">
+        <div className="dock-btns" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          {activeDoc.mdUrl && (
+            <button
+              type="button"
+              className={`ctrl-btn${viewMode === 'text' ? ' on' : ''}`}
+              onClick={() => setViewMode((v) => (v === 'pdf' ? 'text' : 'pdf'))}
+            >
+              {viewMode === 'text' ? 'Show PDF' : 'Inline Text View'}
+            </button>
+          )}
           <a
             className="ctrl-btn on"
             href={activeDoc.pdfUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
-            <ExternalLink size={14} strokeWidth={1.5} aria-hidden="true" /> Open tab
+            <ExternalLink size={14} strokeWidth={1.5} aria-hidden="true" /> Open PDF
           </a>
           <a className="ctrl-btn" href={activeDoc.pdfUrl} download={activeDoc.filename}>
-            <Download size={14} strokeWidth={1.5} aria-hidden="true" /> Download PDF
+            <Download size={14} strokeWidth={1.5} aria-hidden="true" /> Download
           </a>
         </div>
       </div>
@@ -78,7 +111,10 @@ export default function PdfDeckViewer() {
               role="tab"
               aria-selected={isOn}
               className={`filter-btn${isOn ? ' on' : ''}`}
-              onClick={() => setSelectedId(doc.id)}
+              onClick={() => {
+                setSelectedId(doc.id);
+                if (!doc.mdUrl) setViewMode('pdf');
+              }}
             >
               <FileText size={14} strokeWidth={1.5} aria-hidden="true" /> {doc.label}
             </button>
@@ -86,27 +122,31 @@ export default function PdfDeckViewer() {
         })}
       </div>
 
-      <div className="pdf-frame-wrap">
-        <object
-          key={activeDoc.id}
-          className="pdf-embed-frame"
-          data={`${activeDoc.pdfUrl}#view=FitH`}
-          type="application/pdf"
-          aria-label={`${activeDoc.label} PDF Viewer`}
+      {viewMode === 'text' && mdText ? (
+        <pre
+          className="surface-panel"
+          style={{
+            padding: 24,
+            whiteSpace: 'pre-wrap',
+            fontFamily: 'var(--dc-font-sans)',
+            fontSize: 15,
+            lineHeight: 1.7,
+            maxHeight: 600,
+            overflowY: 'auto',
+          }}
         >
+          {mdText}
+        </pre>
+      ) : (
+        <div className="pdf-frame-wrap" style={{ position: 'relative' }}>
           <iframe
+            key={activeDoc.id}
             className="pdf-embed-frame"
             title={`${activeDoc.label} PDF Viewer`}
-            src={`${activeDoc.pdfUrl}#view=FitH`}
+            src={activeDoc.pdfUrl}
           />
-          <div style={{ padding: 24, textAlign: 'center', display: 'grid', gap: 12, justifyItems: 'center' }}>
-            <p className="muted">Your browser could not display this PDF inline.</p>
-            <a className="ctrl-btn on" href={activeDoc.pdfUrl} target="_blank" rel="noopener noreferrer">
-              Open {activeDoc.label}
-            </a>
-          </div>
-        </object>
-      </div>
+        </div>
+      )}
     </motion.section>
   );
 }
