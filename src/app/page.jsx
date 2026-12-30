@@ -19,6 +19,7 @@ import { PHILOSOPHY_PROFILE } from '../data/philosopher-quotes.js';
 import { PRODUCTION_MEDIA_SLOTS } from '../data/media-slots.js';
 import HeroAweStage from '../components/HeroAweStage.jsx';
 import LogoMarqueeStrips from '../components/LogoMarqueeStrips.jsx';
+import SplitText from '../components/SplitText.jsx';
 
 export default function HomePage() {
   const [activeQ, setActiveQ] = useState(0);
@@ -168,9 +169,7 @@ export default function HomePage() {
           <span className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)', letterSpacing: '0.08em' }}>
             WHAT I STAND ON
           </span>
-          <h2 style={{ fontFamily: 'var(--dc-font-display)', fontSize: '26px', lineHeight: 1.15 }}>
-            Principles That Guide Every Campaign
-          </h2>
+          <SplitText text="Principles That Guide Every Campaign" style={{ fontFamily: 'var(--dc-font-display)', fontSize: '26px', lineHeight: 1.15 }} />
           <div style={{ display: 'grid', gap: '12px' }}>
             {CORE_BELIEFS.map((b) => (
               <p key={b.id} style={{ fontSize: '14.5px', color: 'var(--dc-text)', lineHeight: 1.6 }}>
@@ -213,9 +212,7 @@ export default function HomePage() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '12px' }}>
           <div>
             <span className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)' }}>LIVE ECOSYSTEM</span>
-            <h2 style={{ fontFamily: 'var(--dc-font-display)', fontSize: '28px', marginTop: '4px' }}>
-              Websites I Am Building
-            </h2>
+            <SplitText text="Websites I Am Building" style={{ fontFamily: 'var(--dc-font-display)', fontSize: '28px', marginTop: '4px' }} />
           </div>
           <Link href="/work" className="mono" style={{ fontSize: '13px', color: 'var(--dc-accent)' }}>
             View all brand credit cards & trophies →
@@ -409,9 +406,7 @@ export default function HomePage() {
       {/* 10. MY MESSAGE (Clean 16:9 Frame, No Text Overlay) */}
       <section aria-label="My Message" style={{ display: 'grid', gap: '16px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '12px' }}>
-          <h2 style={{ fontFamily: 'var(--dc-font-display)', fontSize: '26px' }}>
-            My Message
-          </h2>
+          <SplitText text="My Message" style={{ fontFamily: 'var(--dc-font-display)', fontSize: '26px' }} />
           <Link href="/proof" className="mono" style={{ fontSize: '13px', color: 'var(--dc-accent)' }}>
             Open Proof Tab →
           </Link>

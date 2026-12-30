@@ -15,6 +15,7 @@ import {
 import { withBasePath } from '../../utils/base-path.js';
 import { IDENTITY, INSTANT_DM, CONTACT_CONFIG } from '../../data/portfolio-registry.js';
 import DecipherLogo from '../../components/DecipherLogo.jsx';
+import GlareHover from '../../components/GlareHover.jsx';
 import { playUiTone } from '../../utils/sound.js';
 
 const QUERY_TYPES = [
@@ -284,13 +285,11 @@ export default function ContactPage() {
           BUSINESS CARD
         </span>
 
-        <div
+        <GlareHover
           style={{
-            position: 'relative',
             width: 'min(500px, 100%)',
             minHeight: '268px',
             borderRadius: '16px',
-            overflow: 'hidden',
             border: '1.5px solid rgba(255, 255, 255, 0.72)',
             background: 'linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 28%, #FFFFFF 48%, #94A3B8 72%, #E2E8F0 100%)',
             color: '#0F172A',
@@ -357,7 +356,7 @@ export default function ContactPage() {
             }}
           >
             <img
-              src={`https://api.qrserver.com/v1/create-qr-code/?size=116x116&margin=0&data=${encodeURIComponent(CONNECT_URL)}`}
+              src={withBasePath('/assets/media/connect/qr-connect.png')}
               alt="QR code linking to DECIPHER Connect page"
               width={116}
               height={116}
@@ -367,7 +366,7 @@ export default function ContactPage() {
               <QrCode size={10} /> SCAN TO CONNECT
             </span>
           </a>
-        </div>
+        </GlareHover>
       </section>
     </div>
   );

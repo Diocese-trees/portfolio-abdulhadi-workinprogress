@@ -129,6 +129,7 @@ export default function ConnectPage() {
               <a
                 key={item.id}
                 href={item.url}
+                className="dc-connect-card"
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
                 onClick={() => playUiTone('click', isSoundEnabled())}
@@ -184,6 +185,7 @@ export default function ConnectPage() {
             <a
               key={site.id}
               href={site.url}
+              className="dc-connect-card"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playUiTone('click', isSoundEnabled())}

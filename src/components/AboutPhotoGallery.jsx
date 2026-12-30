@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Maximize2, X, Image as ImageIcon } from 'lucide-react';
 import { withBasePath } from '../utils/base-path.js';
+import GlareHover from './GlareHover.jsx';
 
 export default function AboutPhotoGallery({ photos = [] }) {
   const [active, setActive] = useState(null);
@@ -31,14 +32,12 @@ export default function AboutPhotoGallery({ photos = [] }) {
               transition: 'transform 0.22s ease, border-color 0.22s ease',
             }}
           >
-            <div
+            <GlareHover
               style={{
                 aspectRatio: '1 / 1',
                 background: 'var(--dc-bg)',
                 display: 'grid',
                 placeItems: 'center',
-                overflow: 'hidden',
-                position: 'relative',
               }}
             >
               {slot.ready && slot.src ? (
@@ -76,7 +75,7 @@ export default function AboutPhotoGallery({ photos = [] }) {
               >
                 <Maximize2 size={12} /> Expand
               </button>
-            </div>
+            </GlareHover>
 
             <figcaption
               className="mono"

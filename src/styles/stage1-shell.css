@@ -422,3 +422,28 @@
   background-color: #050505 !important;
   border-top-color: rgba(255, 255, 255, 0.25) !important;
 }
+
+/* React Bits: SplitText staggered word entrance */
+.dc-split-heading {
+  display: inline-block;
+}
+
+.dc-split-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: dcSplitReveal 0.48s var(--dc-ease-snap) forwards;
+}
+
+@keyframes dcSplitReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* UI/UX Pro Max: Connect Linktree card hover micro-lift */
+.dc-connect-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 6px 0 var(--dc-accent) !important;
+}

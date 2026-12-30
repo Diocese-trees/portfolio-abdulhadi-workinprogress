@@ -19,7 +19,7 @@
     <img src="https://img.shields.io/badge/Vercel%20Canonical-Live-00FF41?style=flat-square&labelColor=050806" alt="Vercel Canonical Live">
   </a>
   <a href="./CHANGELOG.md">
-    <img src="https://img.shields.io/badge/Release-v6.1.0-00FF41?style=flat-square&labelColor=050806" alt="Release v6.1.0">
+    <img src="https://img.shields.io/badge/Release-v6.3.0-00FF41?style=flat-square&labelColor=050806" alt="Release v6.3.0">
   </a>
 </p>
 
@@ -68,6 +68,7 @@ AI may help in many things, but keeping your audience hooked with your voice tha
 - **Multi-Track OST Deck (`src/data/ost-playlist.js`):** Persistent opt-in bottom player with prev/next, scrollable queue drawer, loop, seek, mute, and volume controls. Starts paused (`preload="none"`) and ships with normalized `Rob Dougan - Clubbed to Death (Kurayamino Variation)` (`44.1 kHz`, `-16 LUFS`, `-1.6 dB` peak, `6.79 MB`).
 - **Interactive 3D &amp; Clean Navigation:** Standalone hero questions + subtitle above a draggable 6-face 3D Strategy Box (`Marketing Strategist`, `Human Resource`, `Corporate Communications`, `Content Strategist`, `Playbooks`, `DECIPHER`) + *What I Stand On*. Zero `//` UI separators site-wide.
 - **Target Brands Marquee:** Crumble Pakistan, Yuka Coffee, WWE, Ismail Global, Habib Bank, and Habib Group of Companies.
+- **React Bits &amp; UI/UX Pro Max (`v6.3.0`):** `GlareHover` metallic sheen on the Chrome Business Card &amp; `1:1` About frames, `SplitText` staggered heading reveals, self-hosted `qr-connect.png` with strict `img-src 'self' data: blob:` CSP, and hover micro-lift states on `/connect` Linktree cards.
 - **Honest by design:** `/api/contact` never fakes delivery; when unconfigured it returns HTTP `503` and offers a pre-filled `mailto:` link plus 1-tap WhatsApp DM.
 
 ---
