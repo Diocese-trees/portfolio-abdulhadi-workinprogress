@@ -37,3 +37,29 @@ All notable changes to `decipher-portfolio` are documented here.
 - **Next.js App Router migration** (`src/app/`): dedicated static routes for `/`, `/about`, `/work`, `/tool`, `/pdf`, `/contact` and dynamic API routes (`/api/health`, `/api/contact`, `/api/portfolio`).
 - **CSP middleware** (`src/middleware.js`) and canonical SEO alignment (`https://abdul-hadi-lakhpatwala.vercel.app`).
 - **Canonical Professional Dataset** (`PROFESSIONAL_DATASET.md`), **Living Audit Report** (`report.md`), **React Bits (`JS-CSS`) components**, and **`vinext` Cloudflare Workers integration** (`cloudflare.config.ts`).
+
+
+## [6.2.0] - 2026-12-30 (LOCKED)
+
+### Added
+- **Multi-Track OST Player (`src/data/ost-playlist.js`, `src/components/SoundtrackPlayer.jsx`):** Normalized `Rob Dougan - Clubbed to Death (Kurayamino Variation)` (`44.1 kHz`, `-16 LUFS`, `-1.6 dB` peak, `6.79 MB`, stripped cover bloat), prev/next track controls, scrollable queue drawer, loop, seek, mute/volume, `preload="metadata"`, and immutable Vercel Edge caching (`max-age=31536000, immutable`).
+- **Real CV & Resume PDFs (`public/docs/Abdul_Hadi_*.pdf`):** Replaced stub files with 4 byte-for-byte untouched originals (Digital Marketing & Content Strategist CV, HR Executive CV, LinkedIn Profile Export, Social Media Marketer Resume).
+- **Connect Avatar & Linktree Redesign (`src/app/connect/page.jsx`):** Added monochrome illustrated portrait (`avatar-connect.jpg`), `Available on Demand`, updated discovery call bio, single-column stacked Linktree cards with proper icons for every social channel, and renamed `Live Ventures` to `My Websites`.
+- **Metallic Chrome Business Card (`src/app/contact/page.jsx`):** Fixed proportional sizing, brushed chrome finish, removed city line, kept email-only contact form, and added QR code linking to `/connect`.
+- **Moveable 3D Strategy Cube (`src/components/HeroAweStage.jsx`):** Full pointer/touch drag rotation with faces for `Marketing Strategist`, `Human Resource`, `Corporate Communications`, `Content Strategist`, `Playbooks`, and `DECIPHER`.
+- **1:1 About Photo Gallery (`src/components/AboutPhotoGallery.jsx`):** Square frames with hover animations, Expand/View buttons, and lightbox modal.
+- **Proof Images Tab (`src/app/proof/page.jsx`):** Removed teardowns context strip and added image proof buttons/filter.
+
+### Changed
+- **Themes:** Replaced Crimson with **B&W Matrix** (`#000000` / `#FFFFFF` monochrome); reshaped **Clean Light** into a distinct rounded editorial design language preserving credit cards, logo, and copy.
+- **Landing (`/`):** Standalone executive questions + subtitle hero; moved 3D box + *What I Stand On* below hero; removed Credit Cards and Achievements from landing (dedicated to `/work`); added 16:9 screenshot grid for *Websites I Am Building*; renamed showreel to *My Message* with clean frame.
+- **Target Brands Marquee:** Crumble Pakistan, Yuka Coffee, WWE, Ismail Global, Habib Bank, Habib Group of Companies.
+- **ELITE:** Renamed `ELITE (TCN Wing)` to `ELITE`.
+- **Global Cleanup:** Removed all UI `//` separators site-wide and anchored footer uniformly at the bottom with OST dock positioned cleanly above it (`bottom: 76px`).
+- **Removed:** `.cloudflare/` build artifacts and `cloudflare.config.ts`.
+
+### Verified
+- `npm test`: `7/7` passing (`vitest v5.1.2`).
+- `npm run build`: `29/29` routes compiled cleanly.
+- Live Vercel production (`https://abdul-hadi-lakhpatwala.vercel.app`, `dpl_JE6znHtxkGFza5jeL1P1oyLydYeg`): `HTTP 200` on all routes, real PDFs, avatar, and immutable-cached soundtrack.
+- Locked Git anchors: branch `backup/v6.2-locked`, tag `v6.2.0-locked` at `604e181`.

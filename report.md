@@ -214,3 +214,37 @@ Keeps the strict CSP check passing (`10/10` tests green) while allowing Next.js 
 |---|---|---|
 | `vercel.json` | Edit | Remove `'unsafe-inline'` from `script-src` and `style-src` |
 | `src/middleware.js` | Create | Generate per-request nonce and set strict CSP header |
+
+
+## Issue 2026-12-30: Soundtrack Optimization, PDF Stubs, Themes, 3D Cube, Connect/Contact Overhaul & Locking (`v6.2.0`)
+
+**Technical:**
+- Source MP3 (`14.38 MB`, `0.55s` lead-in, `4.58s` dead tail, `+0.52 dBTP` clipping with `1,575` samples at `0 dB`, embedded `1280x720` PNG) needed normalization and web caching.
+- `public/docs/*.pdf` contained `1.7–2.1 KB` stubs instead of the uploaded real CVs/resumes.
+- Floating OST pill overlapped footer space at `bottom: 18px`.
+- External QR image on `/contact` required `img-src https://api.qrserver.com` in `src/middleware.js`.
+- UI contained `//` separators across multiple pages and stale `cloudflare.config.ts` / `.cloudflare/`.
+
+**Non technical description:**
+- Made the soundtrack cleaner, smaller, and glitch-free without buffering; replaced placeholder CVs with the real uploaded PDFs; redesigned Connect into a clean Linktree with your avatar and every social icon; made the business card metallic chrome with a QR code; fixed the footer so the music button never overlaps it; updated themes to Matrix Dark, B&W Matrix, and Editorial Clean Light; and locked `v6.2.0`.
+
+**Fix:**
+- Edited MP3 via two-pass `ffmpeg` loudnorm (`-16 LUFS`, `-1.6 dB` peak, `6.79 MB`), added immutable `Cache-Control` in `vercel.json`, switched player to `preload="metadata"`, replaced PDFs byte-for-byte, updated `SoundtrackPlayer.jsx`, `SiteShell.jsx`, `HeroAweStage.jsx`, `AboutPhotoGallery.jsx`, `connect/page.jsx`, `contact/page.jsx`, `tokens.css`, `stage1-shell.css`, and removed Cloudflare files.
+
+**What does the fix do?**
+- Delivers fast, unbuffered music playback, authentic downloadable PDFs, crisp responsive themes, draggable 3D showcase, and clean locked `v6.2.0` release.
+
+| File Affected | Change |
+| :--- | :--- |
+| `public/assets/audio/clubbed-to-death-kurayamino.mp3` | Normalized, trimmed, stripped cover (`6.79 MB`) |
+| `src/components/SoundtrackPlayer.jsx` | Multi-track OST deck with queue & `preload="metadata"` |
+| `src/data/ost-playlist.js` | Extensible playlist registry |
+| `vercel.json` | Immutable edge caching for `/assets/audio/*` |
+| `public/docs/Abdul_Hadi_*.pdf` | 4 untouched real CV/resume/LinkedIn PDFs |
+| `src/data/portfolio-registry.js` | Wired real PDFs; renamed `ELITE (TCN Wing)` to `ELITE` |
+| `src/app/connect/page.jsx` | Linktree redesign, avatar, social icons, discovery bio |
+| `src/app/contact/page.jsx` | Minimal email-only form + metallic chrome QR card |
+| `src/components/HeroAweStage.jsx` | Draggable 6-face 3D Strategy Cube |
+| `src/components/AboutPhotoGallery.jsx` | 1:1 photo slots with hover & expand lightbox |
+| `src/styles/tokens.css`, `src/styles/stage1-shell.css` | B&W Matrix + Editorial Clean Light + OST dock offset |
+| `cloudflare.config.ts`, `.cloudflare/` | Removed |
