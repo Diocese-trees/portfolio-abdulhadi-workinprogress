@@ -6,9 +6,9 @@ import DecipherLogo from './DecipherLogo.jsx';
 import { playUiTone } from '../utils/sound.js';
 
 const TIPS = [
-  'Press Ctrl+K anytime to jump directly to any page, brand card, or badge.',
+  'Press Ctrl+K anytime to jump directly to any page, project, or badge.',
+  'Use the Work tabs to separate Client Work, Projects, Proof of Work, and Awards.',
   'Switch between White on Red, Matrix Dark, and Clean Light in the top bar.',
-  'Every project card, resume PDF, and proof metric stays accessible without waiting.',
 ];
 
 export default function CodSplashLoader({ soundOn = false, onComplete }) {
@@ -46,7 +46,7 @@ export default function CodSplashLoader({ soundOn = false, onComplete }) {
     const tick = (now) => {
       const dt = Math.min(80, now - lastNow);
       lastNow = now;
-      const delta = dt * (100 / 2600) + boostRef.current;
+      const delta = dt * (100 / 2800) + boostRef.current;
       boostRef.current = 0;
 
       const nextPct = Math.min(100, progressRef.current + delta);
@@ -57,7 +57,7 @@ export default function CodSplashLoader({ soundOn = false, onComplete }) {
       if (rounded < 100) {
         raf = requestAnimationFrame(tick);
       } else {
-        doneTimer = window.setTimeout(finishOnce, 180);
+        doneTimer = window.setTimeout(finishOnce, 200);
       }
     };
 
@@ -102,26 +102,41 @@ export default function CodSplashLoader({ soundOn = false, onComplete }) {
           paddingBlock: 32,
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
-          <span className="mono" style={{ fontSize: 12, color: 'var(--dc-muted)' }}>
-            Abdul Hadi Lakhpatwala · Karachi
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: 16,
+            paddingBottom: 16,
+            borderBottom: '1px solid var(--dc-border)',
+          }}
+        >
+          <span className="mono" style={{ fontSize: 12, color: 'var(--dc-text)' }}>
+            DECIPHER // BRIEFING
           </span>
-          <button type="button" className="ctrl-btn on" onClick={finishOnce}>
-            Skip
-          </button>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <button type="button" className="ctrl-btn on" onClick={finishOnce}>
+              Skip [Esc]
+            </button>
+          </div>
         </div>
 
-        <div style={{ display: 'grid', gap: 20, justifyItems: 'center', textAlign: 'center' }}>
+        <div style={{ display: 'grid', gap: 20, justifyItems: 'center', textAlign: 'center', paddingBlock: 24 }}>
           <DecipherLogo size="hero" />
-          <p className="mono" style={{ fontSize: 13, color: 'var(--dc-muted)', maxWidth: '54ch' }}>
-            {TIPS[tipIndex]}
+          <div className="mono" style={{ display: 'grid', gap: 6, fontSize: 13, color: 'var(--dc-muted)' }}>
+            <div><strong style={{ color: 'var(--dc-text)', fontWeight: 500 }}>ROLE:</strong> Marketer · Content Strategist · AI Systems</div>
+            <div><strong style={{ color: 'var(--dc-text)', fontWeight: 500 }}>BASE:</strong> Karachi, Pakistan</div>
+          </div>
+          <p className="mono" style={{ fontSize: 13, color: 'var(--dc-muted)', maxWidth: '54ch', marginTop: 8 }}>
+            MISSION TIP: {TIPS[tipIndex]}
           </p>
         </div>
 
-        <div style={{ display: 'grid', gap: 12 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+        <div style={{ display: 'grid', gap: 12, paddingTop: 16, borderTop: '1px solid var(--dc-border)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
             <span className="mono" style={{ fontSize: 12, color: 'var(--dc-muted)' }}>
-              Initializing portfolio
+              STATUS: Loading dossiers...
             </span>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               <button

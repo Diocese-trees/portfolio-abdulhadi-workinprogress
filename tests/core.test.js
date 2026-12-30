@@ -153,7 +153,7 @@ describe('Next.js App Router structure & API endpoints', () => {
   it('includes snapshot automation script and reiteration workflow files', () => {
     expect(fs.existsSync(path.join(ROOT_DIR, 'scripts/snapshot-before-refine.mjs'))).toBe(true);
     expect(fs.existsSync(path.join(ROOT_DIR, 'scripts/refresh-readme.mjs'))).toBe(true);
-    expect(fs.existsSync(path.join(ROOT_DIR, 'REITERATION_PIPELINE.md'))).toBe(true);
+    expect(fs.existsSync(path.join(ROOT_DIR, 'dormant/REITERATION_PIPELINE.md'))).toBe(true);
     expect(fs.existsSync(path.join(ROOT_DIR, '.github/workflows/snapshot-backup.yml'))).toBe(true);
     expect(fs.existsSync(path.join(ROOT_DIR, '.github/workflows/reiterate-pipeline.yml'))).toBe(true);
     expect(fs.existsSync(path.join(ROOT_DIR, '.github/workflows/auto-readme-refresh.yml'))).toBe(true);

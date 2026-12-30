@@ -2,19 +2,17 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, FileText, Mail, User, Wrench } from 'lucide-react';
+import { ArrowRight, Briefcase, FileText, Sparkles } from 'lucide-react';
 import ShowreelStage from '../components/ShowreelStage.jsx';
 import WebsiteShowcase from '../components/WebsiteShowcase.jsx';
 import CountUpMetric from '../components/CountUpMetric.jsx';
 import DecryptedText from '../components/react-bits/DecryptedText.jsx';
-import LetterGlitch from '../components/react-bits/LetterGlitch.jsx';
 import { IDENTITY } from '../data/portfolio-registry.js';
 
-const QUICK_DESTINATIONS = [
-  { href: '/about', tag: 'About me', title: 'Get to know me', desc: 'My story, 3 content pillars, credentials, and image slots', icon: User },
-  { href: '/tool', tag: 'Hosted tool', title: '60-second audit tool', desc: 'Score your social and copy clarity with instant action tips', icon: Wrench },
-  { href: '/pdf', tag: 'Hosted PDF', title: 'Read CVs and resumes', desc: 'Browse all 6 PDFs inline or download Markdown and PDF', icon: FileText },
-  { href: '/contact', tag: 'Contact', title: 'Get in touch', desc: 'Send a message directly or check Karachi availability', icon: Mail },
+const AUDIENCE_PATHS = [
+  { href: '/work?tab=proof', label: 'For clients & founders', title: 'View proof of work', icon: Briefcase },
+  { href: '/about', label: 'For audience & creators', title: 'Story & content pillars', icon: Sparkles },
+  { href: '/pdf', label: 'For HR & recruiters', title: 'Read CVs & resumes', icon: FileText },
 ];
 
 export default function HomePage() {
@@ -49,9 +47,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ShowreelStage onOpenCampaign={() => router.push('/work')} theme="crimson" />
-
-      <section aria-label="Proof Metrics" className="g4">
+      <section aria-label="Proof metrics" className="g4">
         {IDENTITY.proofMetrics.map((m) => (
           <div className="surface-panel gm-stat" key={m.label}>
             <strong className="mono"><CountUpMetric value={m.value} /></strong>
@@ -60,42 +56,24 @@ export default function HomePage() {
         ))}
       </section>
 
-      <WebsiteShowcase />
-
-      <section aria-label="Portfolio Destinations" style={{ position: 'relative', overflow: 'hidden' }}>
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            opacity: 0.12,
-            pointerEvents: 'none',
-            zIndex: 0,
-          }}
-        >
-          <LetterGlitch glitchSpeed={65} smooth outerVignette />
-        </div>
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          <div className="sec-subhead">
-            <span>
-              <DecryptedText text="Explore portfolio sections" animateOn="view" sequential speed={30} />
-            </span>
-            <span className="label">Playbook · Tool · PDF · Contact</span>
-          </div>
-          <div className="g2">
-            {QUICK_DESTINATIONS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <Link key={item.href} href={item.href} className="surface-panel card dest-card">
-                  <span className="tag"><Icon size={16} strokeWidth={1.5} aria-hidden="true" /> {item.tag}</span>
-                  <h2 className="card-h2">{item.title}</h2>
-                  <p className="muted card-sub">{item.desc}</p>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
+      <section aria-label="Choose your path" className="audience-strip">
+        {AUDIENCE_PATHS.map((item) => {
+          const Icon = item.icon;
+          return (
+            <Link key={item.href} href={item.href} className="surface-panel audience-pill">
+              <span className="mono muted" style={{ fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <Icon size={14} strokeWidth={1.5} aria-hidden="true" />
+                {item.label}
+              </span>
+              <strong style={{ fontWeight: 500 }}>{item.title}</strong>
+            </Link>
+          );
+        })}
       </section>
+
+      <ShowreelStage onOpenCampaign={() => router.push('/work')} theme="crimson" />
+
+      <WebsiteShowcase />
     </div>
   );
 }
