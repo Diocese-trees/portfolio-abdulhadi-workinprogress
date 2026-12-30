@@ -1,16 +1,25 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Play, Pause, Volume2, VolumeX, Repeat, ChevronDown, Disc3 } from 'lucide-react';
+import {
+  Play,
+  Pause,
+  SkipBack,
+  SkipForward,
+  Volume2,
+  VolumeX,
+  Repeat,
+  ChevronDown,
+  Disc3,
+  ListMusic,
+} from 'lucide-react';
 import { withBasePath } from '../utils/base-path.js';
 import { playUiTone } from '../utils/sound.js';
+import { OST_PLAYLIST, OST_DEFAULT_VOLUME } from '../data/ost-playlist.js';
 
 export const SOUNDTRACK_META = {
-  title: 'Rob Dougan - Clubbed to Death (Kurayamino Variation)',
-  artist: 'Rob Dougan',
-  album: 'Furious Angels',
-  src: '/assets/audio/clubbed-to-death-kurayamino.mp3',
-  defaultVolume: 0.45,
+  ...OST_PLAYLIST[0],
+  defaultVolume: OST_DEFAULT_VOLUME,
 };
 
 function formatTime(sec) {
@@ -23,16 +32,21 @@ function formatTime(sec) {
 
 export default function SoundtrackPlayer({ soundOn = false }) {
   const audioRef = useRef(null);
+  const [trackIndex, setTrackIndex] = useState(0);
   const [expanded, setExpanded] = useState(false);
+  const [showQueue, setShowQueue] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const [loop, setLoop] = useState(true);
-  const [volume, setVolume] = useState(SOUNDTRACK_META.defaultVolume);
+  const [volume, setVolume] = useState(OST_DEFAULT_VOLUME);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [errorMsg, setErrorMsg] = useState('');
 
-  const audioSrc = withBasePath(SOUNDTRACK_META.src);
+  const safeIndex = Math.min(Math.max(0, trackIndex), OST_PLAYLIST.length - 1);
+  const currentTrack = OST_PLAYLIST[safeIndex] || OST_PLAYLIST[0];
+  const hasMultiple = OST_PLAYLIST.length > 1;
+  const audioSrc = withBasePath(currentTrack.src);
 
   useEffect(() => {
     const savedVol = Number(window.localStorage.getItem('dc-ost-volume'));
@@ -50,16 +64,25 @@ export default function SoundtrackPlayer({ soundOn = false }) {
     if (!audio) return;
     audio.volume = volume;
     audio.muted = muted;
-    audio.loop = loop;
-  }, [volume, muted, loop]);
+    audio.loop = loop && !hasMultiple;
+  }, [volume, muted, loop, hasMultiple]);
 
   useEffect(() => {
     window.dispatchEvent(
       new CustomEvent('dc-ost-state', {
-        detail: { isPlaying, muted, volume, loop, expanded },
+        detail: {
+          isPlaying,
+          muted,
+          volume,
+          loop,
+          expanded,
+          trackIndex: safeIndex,
+          trackTitle: currentTrack.title,
+          trackCount: OST_PLAYLIST.length,
+        },
       })
     );
-  }, [isPlaying, muted, volume, loop, expanded]);
+  }, [isPlaying, muted, volume, loop, expanded, safeIndex, currentTrack.title]);
 
   useEffect(() => {
     const onExternalToggle = () => {
@@ -96,6 +119,29 @@ export default function SoundtrackPlayer({ soundOn = false }) {
       window.removeEventListener('dc-ost-open', onExternalOpen);
     };
   }, [muted]);
+
+  const switchTrack = (nextIdx, autoPlay = isPlaying) => {
+    const wrapped = (nextIdx + OST_PLAYLIST.length) % OST_PLAYLIST.length;
+    setTrackIndex(wrapped);
+    setCurrentTime(0);
+    setDuration(0);
+    setErrorMsg('');
+    if (autoPlay) {
+      window.setTimeout(() => {
+        audioRef.current?.play().catch(() => {});
+      }, 60);
+    }
+  };
+
+  const handleEnded = () => {
+    if (hasMultiple) {
+      if (safeIndex < OST_PLAYLIST.length - 1 || loop) {
+        switchTrack(safeIndex + 1, true);
+        return;
+      }
+    }
+    setIsPlaying(false);
+  };
 
   const togglePlay = async () => {
     const audio = audioRef.current;
@@ -150,17 +196,19 @@ export default function SoundtrackPlayer({ soundOn = false }) {
   };
 
   const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+  const trackCounter = `${String(safeIndex + 1).padStart(2, '0')} / ${String(OST_PLAYLIST.length).padStart(2, '0')}`;
 
   return (
     <>
       <audio
         ref={audioRef}
+        key={currentTrack.id}
         src={audioSrc}
-        preload="none"
-        loop={loop}
+        preload="metadata"
+        loop={loop && !hasMultiple}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
-        onEnded={() => setIsPlaying(false)}
+        onEnded={handleEnded}
         onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
         onError={() => {
@@ -170,7 +218,7 @@ export default function SoundtrackPlayer({ soundOn = false }) {
       />
 
       <aside
-        aria-label={`Soundtrack player: ${SOUNDTRACK_META.title}`}
+        aria-label={`Soundtrack player: ${currentTrack.title}`}
         className={`dc-ost-dock${expanded ? ' is-expanded' : ''}${isPlaying ? ' is-playing' : ''}`}
       >
         {!expanded ? (
@@ -179,7 +227,7 @@ export default function SoundtrackPlayer({ soundOn = false }) {
               type="button"
               onClick={togglePlay}
               className="dc-ost-pill-play"
-              aria-label={isPlaying ? `Pause ${SOUNDTRACK_META.title}` : `Play ${SOUNDTRACK_META.title}`}
+              aria-label={isPlaying ? `Pause ${currentTrack.title}` : `Play ${currentTrack.title}`}
               title={isPlaying ? 'Pause Soundtrack' : 'Play Soundtrack'}
             >
               {isPlaying ? <Pause size={13} /> : <Play size={13} />}
@@ -193,7 +241,7 @@ export default function SoundtrackPlayer({ soundOn = false }) {
               }}
               className="dc-ost-pill-label"
               aria-label="Open soundtrack controls"
-              title={SOUNDTRACK_META.title}
+              title={currentTrack.title}
             >
               <span className="dc-ost-eq" aria-hidden="true">
                 <i />
@@ -201,32 +249,76 @@ export default function SoundtrackPlayer({ soundOn = false }) {
                 <i />
               </span>
               <span className="dc-ost-pill-text">OST</span>
+              <span className="dc-ost-pill-count">{trackCounter}</span>
             </button>
           </div>
         ) : (
           <div className="dc-ost-card">
             <div className="dc-ost-head">
               <div className="dc-ost-title-wrap">
-                <Disc3 size={16} className={`dc-ost-disc${isPlaying ? ' is-spinning' : ''}`} aria-hidden="true" />
+                <Disc3 size={17} className={`dc-ost-disc${isPlaying ? ' is-spinning' : ''}`} aria-hidden="true" />
                 <div className="dc-ost-meta">
-                  <span className="dc-ost-eyebrow">SOUNDTRACK · {isPlaying ? 'PLAYING' : 'PAUSED'}</span>
-                  <p className="dc-ost-title">{SOUNDTRACK_META.title}</p>
+                  <span className="dc-ost-eyebrow">
+                    OST {trackCounter} · {isPlaying ? 'PLAYING' : 'PAUSED'}
+                  </span>
+                  <p className="dc-ost-title">{currentTrack.title}</p>
+                  {currentTrack.qualityLabel && (
+                    <span className="dc-ost-sub">{currentTrack.qualityLabel}</span>
+                  )}
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  playUiTone('click', soundOn);
-                  setExpanded(false);
-                }}
-                className="dc-ost-icon-btn"
-                aria-label="Minimize soundtrack player"
-                title="Minimize"
-              >
-                <ChevronDown size={15} />
-              </button>
+              <div style={{ display: 'inline-flex', gap: '4px', flexShrink: 0 }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playUiTone('click', soundOn);
+                    setShowQueue((q) => !q);
+                  }}
+                  className={`dc-ost-icon-btn${showQueue ? ' is-active' : ''}`}
+                  aria-label="Toggle track queue"
+                  title="Track Queue"
+                >
+                  <ListMusic size={14} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playUiTone('click', soundOn);
+                    setExpanded(false);
+                  }}
+                  className="dc-ost-icon-btn"
+                  aria-label="Minimize soundtrack player"
+                  title="Minimize"
+                >
+                  <ChevronDown size={15} />
+                </button>
+              </div>
             </div>
+
+            {showQueue && (
+              <div className="dc-ost-queue" role="list" aria-label="Soundtrack playlist">
+                {OST_PLAYLIST.map((track, idx) => {
+                  const active = idx === safeIndex;
+                  return (
+                    <button
+                      key={track.id}
+                      type="button"
+                      role="listitem"
+                      onClick={() => {
+                        playUiTone('click', soundOn);
+                        switchTrack(idx, true);
+                      }}
+                      className={`dc-ost-queue-item${active ? ' is-active' : ''}`}
+                    >
+                      <span className="dc-ost-queue-num">{String(idx + 1).padStart(2, '0')}</span>
+                      <span className="dc-ost-queue-title">{track.title}</span>
+                      <span className="dc-ost-queue-dur">{track.durationLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
             <div className="dc-ost-seek-row">
               <input
@@ -243,11 +335,25 @@ export default function SoundtrackPlayer({ soundOn = false }) {
               />
               <div className="dc-ost-times">
                 <span>{formatTime(currentTime)}</span>
-                <span>{duration > 0 ? formatTime(duration) : '07:25'}</span>
+                <span>{duration > 0 ? formatTime(duration) : currentTrack.durationLabel}</span>
               </div>
             </div>
 
             <div className="dc-ost-controls">
+              <button
+                type="button"
+                onClick={() => {
+                  playUiTone('click', soundOn);
+                  switchTrack(safeIndex - 1, isPlaying);
+                }}
+                disabled={!hasMultiple}
+                className="dc-ost-icon-btn"
+                aria-label="Previous track"
+                title={hasMultiple ? 'Previous Track' : 'Add more tracks to unlock'}
+              >
+                <SkipBack size={13} />
+              </button>
+
               <button
                 type="button"
                 onClick={togglePlay}
@@ -260,12 +366,26 @@ export default function SoundtrackPlayer({ soundOn = false }) {
 
               <button
                 type="button"
+                onClick={() => {
+                  playUiTone('click', soundOn);
+                  switchTrack(safeIndex + 1, isPlaying);
+                }}
+                disabled={!hasMultiple}
+                className="dc-ost-icon-btn"
+                aria-label="Next track"
+                title={hasMultiple ? 'Next Track' : 'Add more tracks to unlock'}
+              >
+                <SkipForward size={13} />
+              </button>
+
+              <button
+                type="button"
                 onClick={toggleLoop}
                 className={`dc-ost-icon-btn${loop ? ' is-active' : ''}`}
                 aria-label={loop ? 'Disable loop' : 'Enable loop'}
                 title={loop ? 'Loop: On' : 'Loop: Off'}
               >
-                <Repeat size={14} />
+                <Repeat size={13} />
               </button>
 
               <button
@@ -275,7 +395,7 @@ export default function SoundtrackPlayer({ soundOn = false }) {
                 aria-label={muted ? 'Unmute soundtrack' : 'Mute soundtrack'}
                 title={muted ? 'Unmute' : 'Mute'}
               >
-                {muted || volume === 0 ? <VolumeX size={14} /> : <Volume2 size={14} />}
+                {muted || volume === 0 ? <VolumeX size={13} /> : <Volume2 size={13} />}
               </button>
 
               <input

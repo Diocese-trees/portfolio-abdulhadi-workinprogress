@@ -637,80 +637,34 @@ export const WHEN_DATA = {
 export const DOSSIER_DOCS = {
   cvs: [
     {
-      id: 'europass-cv',
-      title: 'Europass Format CV',
-      subtitle: 'Standard Europass CV (.pdf)',
-      pdfUrl: '/docs/Europass_CV_Abdul_Hadi.pdf',
-      filename: 'Europass_CV_Abdul_Hadi.pdf',
+      id: 'digital-marketing-content-strategist-cv',
+      title: 'Digital Marketing & Content Strategist CV',
+      subtitle: 'Full 3-page CV (.pdf)',
+      pdfUrl: '/docs/Abdul_Hadi_Digital_Marketing_Content_Strategist_CV.pdf',
+      filename: 'Abdul_Hadi_Digital_Marketing_Content_Strategist_CV.pdf',
     },
     {
-      id: 'master-cv',
-      title: 'Master CV',
-      subtitle: 'Full history of work, events & projects (.pdf)',
-      pdfUrl: '/docs/Master_CV_Abdul_Hadi.pdf',
-      filename: 'Master_CV_Abdul_Hadi.pdf',
+      id: 'hr-executive-cv',
+      title: 'HR Executive CV (SMA-0901)',
+      subtitle: 'Talent coordination, team ops & documentation (.pdf)',
+      pdfUrl: '/docs/Abdul_Hadi_HR_Executive_CV.pdf',
+      filename: 'Abdul_Hadi_HR_Executive_CV.pdf',
+    },
+    {
+      id: 'linkedin-profile-pdf',
+      title: 'LinkedIn Profile Export',
+      subtitle: 'Complete 7-page LinkedIn profile (.pdf)',
+      pdfUrl: '/docs/Abdul_Hadi_LinkedIn_Profile.pdf',
+      filename: 'Abdul_Hadi_LinkedIn_Profile.pdf',
     },
   ],
   resumes: [
     {
-      id: 'social-media-strategist',
-      title: 'Social Media Strategist',
-      focus: '60,000+ organic views, content plans & short videos',
-      pdfUrl: '/docs/Social_Media_Strategist_Resume_Abdul_Hadi.pdf',
-      mdUrl: '/docs/Social_Media_Strategist_Resume_Abdul_Hadi.md',
-      mdPreview: `# Abdul Hadi · Social Media Strategist
-Karachi, PK | abdulhadi.45879@gmail.com | linkedin.com/in/abdulhadi-lakhpatwala
-
-## Summary
-3+ years turning brand stories into social posts and short videos across LinkedIn, Instagram, TikTok, and YouTube (60,000+ views, 2,000+ youth impacted).
-
-## Experience
-- Advegen / Brandvegen · Content Strategist (Oct 2026 - Now)
-- Naqsh Media · Content Strategist (Jul 2026 - Now) · 20K+ founder brand views
-- Content Kitchen · Social Media Strategist · 11K+ short-video views`,
-    },
-    {
-      id: 'marketer',
-      title: 'Marketer',
-      focus: 'Clear writing, ad guides, organic growth & live events',
-      pdfUrl: '/docs/Marketer_Resume_Abdul_Hadi.pdf',
-      mdUrl: '/docs/Marketer_Resume_Abdul_Hadi.md',
-      mdPreview: `# Abdul Hadi · Marketer
-Karachi, PK | abdulhadi.45879@gmail.com
-
-## Summary
-A marketer who leads with clear words, honest ads, and strong teamwork online and in person.
-
-## Highlights
-- Brandvegen (Advegen): 17-page Google & Meta Ads writing guide
-- Pakistan Legal Forum: Led 30+ remote ambassadors across Pakistan
-- PIMEC 2025: Helped run 15 international business meetings at Expo Center`,
-    },
-    {
-      id: 'content-strategist',
-      title: 'Content Strategist',
-      focus: 'Everyday copy, content calendars & AI short films',
-      pdfUrl: '/docs/Content_Strategist_Resume_Abdul_Hadi.pdf',
-      mdUrl: '/docs/Content_Strategist_Resume_Abdul_Hadi.md',
-      mdPreview: `# Abdul Hadi · Content Strategist
-Karachi, PK | abdulhadi.45879@gmail.com
-
-## Highlights
-- Naqsh Media: Daily copy & 500+ Baithak 2.0 event signups
-- Absolutely AI (Brisbane): Award-nominated 60s AI short film
-- HWIT: 1st Place, 2025 HVP Inter-University Viral Reel Contest`,
-    },
-    {
-      id: 'master-resume',
-      title: 'Master Resume',
-      focus: 'One-page summary of all projects and work',
-      pdfUrl: '/docs/Master_Resume_Abdul_Hadi.pdf',
-      mdUrl: '/docs/Master_Resume_Abdul_Hadi.md',
-      mdPreview: `# Abdul Hadi Lakhpatwala (Dani) · Master Resume
-Role: Marketer | Karachi, Sindh, Pakistan
-
-## Ongoing Projects
-Brandvegen · Emplowise · Emplowstart · The Creative Nexus · ELITE · Abdul Hadi · DISCREET`,
+      id: 'social-media-marketer-resume',
+      title: 'Social Media Marketer & Content Strategist',
+      focus: '2-page focused resume (.pdf)',
+      pdfUrl: '/docs/Abdul_Hadi_Social_Media_Marketer_Resume.pdf',
+      filename: 'Abdul_Hadi_Social_Media_Marketer_Resume.pdf',
     },
   ],
 };
@@ -814,7 +768,7 @@ export const LIVE_WEBSITES = [
   },
   {
     id: 'site-elite',
-    name: 'ELITE (TCN Wing)',
+    name: 'ELITE',
     role: 'Director & Original Founder',
     domainLabel: 'diocese-trees.github.io/the-creative-nexus/elite.html',
     url: 'https://diocese-trees.github.io/the-creative-nexus/elite.html',

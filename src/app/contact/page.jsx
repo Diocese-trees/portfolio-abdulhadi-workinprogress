@@ -278,8 +278,8 @@ export default function ContactPage() {
         )}
       </form>
 
-      {/* 2. Credit-Card-Styled DECIPHER Business Card with QR Code to /connect */}
-      <section aria-label="Digital Business Card" style={{ display: 'grid', gap: '14px' }}>
+      {/* 2. Metallic Chrome Business Card with QR Code to /connect */}
+      <section aria-label="Digital Business Card" style={{ display: 'grid', gap: '14px', justifyItems: 'start' }}>
         <span className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)', letterSpacing: '0.08em' }}>
           BUSINESS CARD
         </span>
@@ -287,37 +287,36 @@ export default function ContactPage() {
         <div
           style={{
             position: 'relative',
-            borderRadius: '14px',
+            width: 'min(500px, 100%)',
+            minHeight: '268px',
+            borderRadius: '16px',
             overflow: 'hidden',
-            border: '1px solid rgba(255,255,255,0.18)',
-            background: 'linear-gradient(135deg, #0D1611 0%, #060907 58%, #020303 100%)',
-            color: '#F8FAFC',
-            padding: '28px',
+            border: '1.5px solid rgba(255, 255, 255, 0.72)',
+            background: 'linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 28%, #FFFFFF 48%, #94A3B8 72%, #E2E8F0 100%)',
+            color: '#0F172A',
+            padding: '24px 26px',
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'space-between',
             alignItems: 'center',
-            gap: '24px',
-            boxShadow: '0 18px 40px rgba(0,0,0,0.45)',
+            gap: '20px',
+            boxShadow: '0 22px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.95)',
           }}
         >
-          <div style={{ display: 'grid', gap: '14px', minWidth: '240px', flex: 1 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div style={{ display: 'grid', gap: '14px', minWidth: '210px', flex: 1 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', filter: 'invert(1) brightness(0.15)' }}>
               <DecipherLogo compact />
             </div>
 
             <div style={{ display: 'grid', gap: '4px' }}>
-              <strong style={{ fontFamily: 'var(--dc-font-display)', fontSize: '22px', letterSpacing: '0.04em', color: '#FFFFFF' }}>
+              <strong style={{ fontFamily: 'var(--dc-font-display)', fontSize: '20px', letterSpacing: '0.03em', color: '#0B0F14' }}>
                 {IDENTITY.fullName}
               </strong>
-              <span className="mono" style={{ fontSize: '12px', color: '#00FF41' }}>
+              <span className="mono" style={{ fontSize: '12px', color: '#1E293B', fontWeight: 700 }}>
                 {IDENTITY.designation}
               </span>
-              <span className="mono" style={{ fontSize: '12px', color: '#CBD5E1' }}>
+              <span className="mono" style={{ fontSize: '12px', color: '#334155' }}>
                 {IDENTITY.email}
-              </span>
-              <span className="mono" style={{ fontSize: '11px', color: '#94A3B8' }}>
-                {IDENTITY.location}
               </span>
             </div>
 
@@ -325,12 +324,13 @@ export default function ContactPage() {
               href="/connect"
               className="mono"
               style={{
-                fontSize: '12px',
-                color: '#00FF41',
+                fontSize: '11.5px',
+                color: '#0F172A',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '5px',
                 width: 'fit-content',
+                fontWeight: 700,
                 textDecoration: 'underline',
               }}
             >
@@ -345,24 +345,26 @@ export default function ContactPage() {
             aria-label="Scan or click QR code to open Connect page"
             style={{
               background: '#FFFFFF',
-              color: '#050806',
-              padding: '12px',
+              color: '#0B0F14',
+              padding: '10px',
               borderRadius: '10px',
+              border: '1px solid rgba(15, 23, 42, 0.16)',
               display: 'grid',
               justifyItems: 'center',
-              gap: '6px',
+              gap: '5px',
               flexShrink: 0,
+              boxShadow: '0 6px 18px rgba(15, 23, 42, 0.14)',
             }}
           >
             <img
-              src={`https://api.qrserver.com/v1/create-qr-code/?size=132x132&margin=0&data=${encodeURIComponent(CONNECT_URL)}`}
+              src={`https://api.qrserver.com/v1/create-qr-code/?size=116x116&margin=0&data=${encodeURIComponent(CONNECT_URL)}`}
               alt="QR code linking to DECIPHER Connect page"
-              width={132}
-              height={132}
+              width={116}
+              height={116}
               style={{ display: 'block', borderRadius: '4px' }}
             />
-            <span className="mono" style={{ fontSize: '10px', letterSpacing: '0.08em', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-              <QrCode size={11} /> SCAN TO CONNECT
+            <span className="mono" style={{ fontSize: '9.5px', letterSpacing: '0.08em', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <QrCode size={10} /> SCAN TO CONNECT
             </span>
           </a>
         </div>

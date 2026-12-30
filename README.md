@@ -15,14 +15,11 @@
   <a href="https://diocese-trees.github.io/portfolio-abdulhadi-workinprogress/">
     <img src="https://img.shields.io/badge/GitHub%20Pages-Live-047857?style=flat-square" alt="GitHub Pages Live">
   </a>
-  <a href="https://abdulhadi-portfolio.emplowise.workers.dev">
-    <img src="https://img.shields.io/badge/Cloudflare%20Workers-Deployed-f38020?style=flat-square" alt="Cloudflare Workers">
-  </a>
   <a href="https://abdul-hadi-lakhpatwala.vercel.app">
     <img src="https://img.shields.io/badge/Vercel%20Canonical-Live-00FF41?style=flat-square&labelColor=050806" alt="Vercel Canonical Live">
   </a>
   <a href="./CHANGELOG.md">
-    <img src="https://img.shields.io/badge/Release-v6.0.0-00FF41?style=flat-square&labelColor=050806" alt="Release v6.0.0">
+    <img src="https://img.shields.io/badge/Release-v6.1.0-00FF41?style=flat-square&labelColor=050806" alt="Release v6.1.0">
   </a>
 </p>
 
@@ -32,11 +29,29 @@
 
 | Target | Role | Link | Status |
 | :--- | :--- | :--- | :--- |
-| **GitHub Repository (`main`)** | Canonical source (`v6.0.0` Executive Revamp) | [Diocese-trees/portfolio-abdulhadi-workinprogress](https://github.com/Diocese-trees/portfolio-abdulhadi-workinprogress) | Live |
+| **GitHub Repository (`main`)** | Canonical source (`v6.1.0` + OST &amp; Overhaul) | [Diocese-trees/portfolio-abdulhadi-workinprogress](https://github.com/Diocese-trees/portfolio-abdulhadi-workinprogress) | Live |
 | **GitHub Pages Mirror** | Static export deployment (`GITHUB_PAGES=1`) | [diocese-trees.github.io/portfolio-abdulhadi-workinprogress](https://diocese-trees.github.io/portfolio-abdulhadi-workinprogress/) | Live |
-| **Cloudflare Workers (`vinext`)** | Next.js 16 App Router + `/api/*` edge integration | [abdulhadi-portfolio.emplowise.workers.dev](https://abdulhadi-portfolio.emplowise.workers.dev) | Paused |
-| **Vercel Production** | Canonical SEO host (`robots.txt`, `sitemap.xml`, `llms.txt`, `metadataBase`) | [abdul-hadi-lakhpatwala.vercel.app](https://abdul-hadi-lakhpatwala.vercel.app) | Live (`v6.0.0`) |
-| **Repo Version Archives** | Pre-overhaul codebase snapshots (`v3.0`, `v3.1`, `v5.1`) | [`previous-versions/`](./previous-versions/) | Archived |
+| **Vercel Production** | Canonical SEO host (`robots.txt`, `sitemap.xml`, `llms.txt`, `metadataBase`) | [abdul-hadi-lakhpatwala.vercel.app](https://abdul-hadi-lakhpatwala.vercel.app) | Live (`v6.1.0`) |
+| **Repo Version Archives** | Pre-overhaul codebase snapshots (`v3.0`, `v3.1`, `v5.1`, `v6.0-soundtrack`) | [`previous-versions/`](./previous-versions/) | Archived |
+
+---
+
+## Live Performance &amp; Speed Check (`abdul-hadi-lakhpatwala.vercel.app`)
+
+Measured on `2026-12-30` against live Vercel production (`HTTP 200` on all routes). The embedded soundtrack uses `preload="none"`, adding **0 KB** to initial page load.
+
+| Route | HTTP | Response Time | HTML Size |
+| :--- | :---: | :---: | :---: |
+| `/` | `200` | `700 ms` | `70.0 KB` |
+| `/work` | `200` | `280 ms` | `134.8 KB` |
+| `/proof` | `200` | `331 ms` | `35.9 KB` |
+| `/framework` | `200` | `695 ms` | `32.6 KB` |
+| `/writing` | `200` | `664 ms` | `29.4 KB` |
+| `/about` | `200` | `257 ms` | `67.4 KB` |
+| `/pdf` | `200` | `220 ms` | `27.5 KB` |
+| `/connect` | `200` | `231 ms` | `39.3 KB` |
+| `/contact` | `200` | `221 ms` | `30.2 KB` |
+| `/settings` | `200` | `216 ms` | `31.2 KB` |
 
 ---
 
@@ -49,7 +64,10 @@ AI may help in many things, but keeping your audience hooked with your voice tha
 - **Real, verifiable proof:** `3+ Years` diverse marketing &amp; strategy experience, `60,000+` real organic views, `2,000+` youth impacted, and teams of `5 - 50` led across Karachi.
 - **7 Content Pillars:** `Kindness`, `Authority`, `Cooperate`, `Confidence`, `Identity`, `Substance`, and `Ego` ([`docs/CONTENT_PILLARS.md`](./docs/CONTENT_PILLARS.md)).
 - **Mental Models &amp; Schools:** Grounded in `Stoicism`, `Absurdism`, and `Cynicism (Diogenes)`, guided by Marcus Aurelius, Socrates, Sun Tzu, Rumi, Diogenes, Fyodor Dostoevsky, and Albert Camus ([`docs/PHILOSOPHY_AND_PSYCHOLOGY.md`](./docs/PHILOSOPHY_AND_PSYCHOLOGY.md)).
-- **Self-Hosted Matrix Identity:** Matrix Dark default (`#050806` / `#00FF41`) alongside White-on-Crimson (`#6B0B14`) and Clean Light (`#FFFFFF` / `#047857`), powered by self-hosted `Orbitron`, `Courier Prime`, and `Share Tech Mono` via `@fontsource` (zero external font calls).
+- **Self-Hosted Matrix Identity:** Matrix Dark default (`#050806` / `#00FF41`) alongside **B&amp;W Matrix** (monochrome `#000000` / `#FFFFFF`) and **Clean Light** (distinct rounded editorial design language), powered by self-hosted `Orbitron`, `Courier Prime`, and `Share Tech Mono` via `@fontsource` (zero external font calls).
+- **Multi-Track OST Deck (`src/data/ost-playlist.js`):** Persistent opt-in bottom player with prev/next, scrollable queue drawer, loop, seek, mute, and volume controls. Starts paused (`preload="none"`) and ships with normalized `Rob Dougan - Clubbed to Death (Kurayamino Variation)` (`44.1 kHz`, `-16 LUFS`, `-1.6 dB` peak, `6.79 MB`).
+- **Interactive 3D &amp; Clean Navigation:** Standalone hero questions + subtitle above a draggable 6-face 3D Strategy Box (`Marketing Strategist`, `Human Resource`, `Corporate Communications`, `Content Strategist`, `Playbooks`, `DECIPHER`) + *What I Stand On*. Zero `//` UI separators site-wide.
+- **Target Brands Marquee:** Crumble Pakistan, Yuka Coffee, WWE, Ismail Global, Habib Bank, and Habib Group of Companies.
 - **Honest by design:** `/api/contact` never fakes delivery; when unconfigured it returns HTTP `503` and offers a pre-filled `mailto:` link plus 1-tap WhatsApp DM.
 
 ---

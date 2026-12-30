@@ -282,14 +282,14 @@ export default function SiteShell({ children }) {
           {children}
         </main>
 
-        {/* Solid, non-transparent 2027 footer */}
+        {/* Solid, non-transparent 2027 footer (consistent site-wide) */}
         <footer
           style={{
             position: 'relative',
             zIndex: 10,
             backgroundColor: 'var(--dc-footer-bg, #080D0A)',
             borderTop: '1px solid var(--dc-border)',
-            padding: '22px 0 66px',
+            padding: '22px 0',
           }}
         >
           <div

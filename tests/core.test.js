@@ -110,8 +110,8 @@ describe('v6.0 Portfolio data integrity & anti-slop locks', () => {
     });
     DOSSIER_DOCS.cvs.forEach((d) => relPaths.push(d.pdfUrl));
     DOSSIER_DOCS.resumes.forEach((d) => {
-      relPaths.push(d.pdfUrl);
-      relPaths.push(d.mdUrl);
+      if (d.pdfUrl) relPaths.push(d.pdfUrl);
+      if (d.mdUrl) relPaths.push(d.mdUrl);
     });
     WRITING_ENTRIES.forEach((entry) => {
       if (entry.pdfUrl) relPaths.push(entry.pdfUrl);

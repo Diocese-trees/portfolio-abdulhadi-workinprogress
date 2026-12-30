@@ -13,6 +13,10 @@ import {
   Copy,
   Check,
   MapPin,
+  Cloud,
+  BookOpen,
+  Music2,
+  MoreVertical,
 } from 'lucide-react';
 import { Instagram, Linkedin, Github } from '../../components/BrandIcons.jsx';
 import { withBasePath } from '../../utils/base-path.js';
@@ -20,11 +24,23 @@ import { IDENTITY, INSTANT_DM, LIVE_WEBSITES } from '../../data/portfolio-regist
 import { PRODUCTION_MEDIA_SLOTS } from '../../data/media-slots.js';
 import { playUiTone } from '../../utils/sound.js';
 
-const EXTRA_CHANNELS = [
-  { label: 'Bluesky', note: '@diocese-trees.bsky.social', status: 'LIVE', url: 'https://bsky.app/profile/diocese-trees.bsky.social' },
-  { label: 'Facebook', note: 'Diocese.Trees', status: 'LIVE', url: 'https://www.facebook.com/Diocese.Trees/' },
-  { label: 'Substack', note: 'Long-Form Essays', status: 'COMING SOON', url: '' },
-  { label: 'TikTok', note: 'Short-Form Hooks', status: 'PLANNED', url: '' },
+function FacebookIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
+
+const SOCIAL_LINKS = [
+  { id: 'whatsapp', label: 'WhatsApp', url: INSTANT_DM.whatsapp.url, icon: MessageCircle, external: true, status: 'LIVE' },
+  { id: 'instagram', label: 'Instagram', url: INSTANT_DM.instagram.url, icon: Instagram, external: true, status: 'LIVE' },
+  { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/abdulhadi-lakhpatwala/', icon: Linkedin, external: true, status: 'LIVE' },
+  { id: 'github', label: 'GitHub', url: 'https://github.com/Diocese-trees/', icon: Github, external: true, status: 'LIVE' },
+  { id: 'bluesky', label: 'Bluesky', url: 'https://bsky.app/profile/diocese-trees.bsky.social', icon: Cloud, external: true, status: 'LIVE' },
+  { id: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/Diocese.Trees/', icon: FacebookIcon, external: true, status: 'LIVE' },
+  { id: 'substack', label: 'Substack', url: '', icon: BookOpen, external: false, status: 'SOON' },
+  { id: 'tiktok', label: 'TikTok', url: '', icon: Music2, external: false, status: 'PLANNED' },
 ];
 
 export default function ConnectPage() {
@@ -45,28 +61,20 @@ export default function ConnectPage() {
 
   return (
     <div style={{ background: 'var(--dc-bg)', minHeight: 'calc(100vh - 130px)', padding: '44px 20px 80px' }}>
-      <div style={{ maxWidth: '540px', marginInline: 'auto', display: 'grid', gap: '30px' }}>
-        {/* Compact Solid Identity Card */}
-        <header
-          style={{
-            padding: '26px 22px',
-            background: 'var(--dc-surface)',
-            border: '1px solid var(--dc-border-strong)',
-            textAlign: 'center',
-            display: 'grid',
-            justifyItems: 'center',
-            gap: '12px',
-          }}
-        >
+      <div style={{ maxWidth: '480px', marginInline: 'auto', display: 'grid', gap: '28px' }}>
+        {/* Clean Centered Linktree-Style Profile Header */}
+        <header style={{ textAlign: 'center', display: 'grid', justifyItems: 'center', gap: '10px', paddingTop: '8px' }}>
           <div
             style={{
-              width: '88px',
-              height: '88px',
-              border: '2px solid var(--dc-accent)',
-              background: 'var(--dc-bg)',
+              width: '92px',
+              height: '92px',
+              borderRadius: '50%',
+              border: '2px solid var(--dc-border-strong)',
+              background: 'var(--dc-surface)',
               display: 'grid',
               placeItems: 'center',
               overflow: 'hidden',
+              boxShadow: '0 8px 24px rgba(0, 0, 0, 0.22)',
             }}
           >
             {avatar.ready && avatar.src ? (
@@ -78,84 +86,72 @@ export default function ConnectPage() {
             )}
           </div>
 
-          <div style={{ display: 'grid', gap: '4px' }}>
-            <h1 style={{ fontFamily: 'var(--dc-font-display)', fontSize: '24px', lineHeight: 1.15 }}>
-              {IDENTITY.fullName}
-            </h1>
-            <p className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)' }}>
-              {IDENTITY.designation}
-            </p>
+          <h1 style={{ fontFamily: 'var(--dc-font-display)', fontSize: '22px', lineHeight: 1.2, marginTop: '4px' }}>
+            {IDENTITY.fullName}
+          </h1>
+
+          <div className="mono" style={{ fontSize: '12px', color: 'var(--dc-muted)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <MapPin size={12} color="var(--dc-accent)" />
+            <span>{IDENTITY.location}</span>
+            <span>·</span>
+            <span style={{ color: 'var(--dc-accent)' }}>Available on Demand</span>
           </div>
 
-          <span
-            className="mono"
-            style={{
-              fontSize: '11px',
-              color: 'var(--dc-muted)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-            }}
-          >
-            <MapPin size={12} color="var(--dc-accent)" /> {IDENTITY.location} · AVAILABLE 2026 - 2027
-          </span>
-
-          <p style={{ fontSize: '14px', color: 'var(--dc-muted)', maxWidth: '40ch', lineHeight: 1.55 }}>
-            Clear words. Honest work. Reach me directly, run a 60-second brand audit, or inspect my live ventures below.
+          <p style={{ fontSize: '13.5px', color: 'var(--dc-muted)', maxWidth: '44ch', lineHeight: 1.6 }}>
+            I&apos;m a marketer by design BUT storyteller by passion. let&apos;s have a quick discovery call before we make any assumptions or guesses about your goals with your brands, product or service
           </p>
         </header>
 
-        {/* 1. Primary Instant DM Stack */}
-        <section style={{ display: 'grid', gap: '10px' }}>
-          <span className="mono" style={sectionLabelStyle}>01 · INSTANT DM</span>
+        {/* Social Media Stack (Clean Linktree Cards with Proper Icons) */}
+        <section style={{ display: 'grid', gap: '12px' }}>
+          <span className="mono" style={sectionLabelStyle}>SOCIAL MEDIA</span>
 
-          <a
-            href={INSTANT_DM.whatsapp.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => playUiTone('click', isSoundEnabled())}
-            style={{
-              padding: '15px 18px',
-              background: 'var(--dc-accent)',
-              color: 'var(--dc-accent-ink)',
-              fontFamily: 'var(--dc-font-mono)',
-              fontSize: '14px',
-              fontWeight: 700,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-          >
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
-              <MessageCircle size={18} /> WhatsApp DM ({INSTANT_DM.whatsapp.number})
-            </span>
-            <ArrowUpRight size={16} />
-          </a>
+          {SOCIAL_LINKS.map((item) => {
+            const Icon = item.icon;
+            if (!item.url) {
+              return (
+                <div
+                  key={item.id}
+                  style={{
+                    ...pillCardStyle,
+                    opacity: 0.62,
+                    cursor: 'default',
+                  }}
+                >
+                  <Icon size={18} color="var(--dc-accent)" />
+                  <span style={{ fontWeight: 600, textAlign: 'center' }}>{item.label}</span>
+                  <span className="mono" style={{ fontSize: '10px', color: 'var(--dc-accent)' }}>{item.status}</span>
+                </div>
+              );
+            }
 
-          <a
-            href={INSTANT_DM.instagram.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => playUiTone('click', isSoundEnabled())}
-            style={linkBtnStyle}
-          >
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
-              <Instagram size={18} color="var(--dc-accent)" /> Instagram DM ({INSTANT_DM.instagram.handle})
-            </span>
-            <ArrowUpRight size={16} color="var(--dc-muted)" />
-          </a>
+            return (
+              <a
+                key={item.id}
+                href={item.url}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+                onClick={() => playUiTone('click', isSoundEnabled())}
+                style={pillCardStyle}
+              >
+                <Icon size={18} color="var(--dc-accent)" />
+                <span style={{ fontWeight: 600, textAlign: 'center' }}>{item.label}</span>
+                <MoreVertical size={15} color="var(--dc-muted)" />
+              </a>
+            );
+          })}
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '8px' }}>
             <a
               href={INSTANT_DM.email.url}
               onClick={() => playUiTone('click', isSoundEnabled())}
-              style={linkBtnStyle}
+              style={{ ...pillCardStyle, gridTemplateColumns: 'auto 1fr auto' }}
             >
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                <Mail size={18} color="var(--dc-accent)" style={{ flexShrink: 0 }} />
-                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{IDENTITY.email}</span>
+              <Mail size={18} color="var(--dc-accent)" />
+              <span style={{ fontWeight: 600, textAlign: 'center', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {IDENTITY.email}
               </span>
-              <ArrowUpRight size={16} color="var(--dc-muted)" style={{ flexShrink: 0 }} />
+              <ArrowUpRight size={15} color="var(--dc-muted)" />
             </a>
 
             <button
@@ -164,125 +160,26 @@ export default function ConnectPage() {
               aria-label="Copy email address"
               style={{
                 padding: '0 14px',
+                borderRadius: '12px',
                 background: 'var(--dc-surface)',
-                border: `1px solid ${copied ? 'var(--dc-accent)' : 'var(--dc-border)'}`,
+                border: `1.5px solid ${copied ? 'var(--dc-accent)' : 'var(--dc-border-strong)'}`,
                 color: copied ? 'var(--dc-accent)' : 'var(--dc-text)',
                 fontFamily: 'var(--dc-font-mono)',
-                fontSize: '12px',
+                fontSize: '11px',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '6px',
+                gap: '5px',
               }}
             >
               {copied ? <Check size={14} /> : <Copy size={14} />}
-              <span>{copied ? 'Copied' : 'Copy'}</span>
             </button>
           </div>
         </section>
 
-        {/* 2. Core Portfolio Shortcuts */}
-        <section style={{ display: 'grid', gap: '10px' }}>
-          <span className="mono" style={sectionLabelStyle}>02 · PORTFOLIO & TOOLS</span>
+        {/* My Websites */}
+        <section style={{ display: 'grid', gap: '12px' }}>
+          <span className="mono" style={sectionLabelStyle}>MY WEBSITES</span>
 
-          <Link href="/" onClick={() => playUiTone('click', isSoundEnabled())} style={linkBtnStyle}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
-              <Globe size={18} color="var(--dc-accent)" /> Full DECIPHER Website
-            </span>
-            <ArrowUpRight size={16} color="var(--dc-muted)" />
-          </Link>
-
-          <Link href="/framework" onClick={() => playUiTone('click', isSoundEnabled())} style={linkBtnStyle}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
-              <Sparkles size={18} color="var(--dc-accent)" /> Run 60-Second Brand Audit
-            </span>
-            <ArrowUpRight size={16} color="var(--dc-muted)" />
-          </Link>
-
-          <Link href="/proof" onClick={() => playUiTone('click', isSoundEnabled())} style={linkBtnStyle}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
-              <Play size={18} color="var(--dc-accent)" /> Watch Short-Form Proof & AI Film
-            </span>
-            <ArrowUpRight size={16} color="var(--dc-muted)" />
-          </Link>
-
-          <Link href="/pdf" onClick={() => playUiTone('click', isSoundEnabled())} style={linkBtnStyle}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
-              <FileText size={18} color="var(--dc-accent)" /> Read / Download CVs & Resumes
-            </span>
-            <ArrowUpRight size={16} color="var(--dc-muted)" />
-          </Link>
-        </section>
-
-        {/* 3. Verified Social Profiles */}
-        <section style={{ display: 'grid', gap: '10px' }}>
-          <span className="mono" style={sectionLabelStyle}>03 · SOCIAL PROFILES</span>
-
-          <a
-            href="https://www.linkedin.com/in/abdulhadi-lakhpatwala/"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => playUiTone('click', isSoundEnabled())}
-            style={linkBtnStyle}
-          >
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
-              <Linkedin size={18} color="var(--dc-accent)" /> LinkedIn · in/abdulhadi-lakhpatwala
-            </span>
-            <ArrowUpRight size={16} color="var(--dc-muted)" />
-          </a>
-
-          <a
-            href="https://github.com/Diocese-trees/"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => playUiTone('click', isSoundEnabled())}
-            style={linkBtnStyle}
-          >
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
-              <Github size={18} color="var(--dc-accent)" /> GitHub · @Diocese-trees
-            </span>
-            <ArrowUpRight size={16} color="var(--dc-muted)" />
-          </a>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '8px' }}>
-            {EXTRA_CHANNELS.map((ch) =>
-              ch.url ? (
-                <a
-                  key={ch.label}
-                  href={ch.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={linkBtnStyle}
-                >
-                  <span>{ch.label}</span>
-                  <ArrowUpRight size={14} color="var(--dc-muted)" />
-                </a>
-              ) : (
-                <div
-                  key={ch.label}
-                  style={{
-                    padding: '12px 14px',
-                    background: 'var(--dc-surface)',
-                    border: '1px solid var(--dc-border)',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    opacity: 0.72,
-                  }}
-                >
-                  <div>
-                    <div className="mono" style={{ fontSize: '12px', color: 'var(--dc-text)' }}>{ch.label}</div>
-                    <div style={{ fontSize: '11px', color: 'var(--dc-muted)' }}>{ch.note}</div>
-                  </div>
-                  <span className="mono" style={{ fontSize: '10px', color: 'var(--dc-accent)' }}>{ch.status}</span>
-                </div>
-              )
-            )}
-          </div>
-        </section>
-
-        {/* 4. Live Ventures & Ecosystem */}
-        <section style={{ display: 'grid', gap: '10px' }}>
-          <span className="mono" style={sectionLabelStyle}>04 · LIVE VENTURES</span>
           {LIVE_WEBSITES.map((site) => (
             <a
               key={site.id}
@@ -290,19 +187,42 @@ export default function ConnectPage() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playUiTone('click', isSoundEnabled())}
-              style={linkBtnStyle}
+              style={pillCardStyle}
             >
-              <div>
-                <div style={{ fontFamily: 'var(--dc-font-display)', fontSize: '14px', fontWeight: 600 }}>
-                  {site.name}
-                </div>
-                <div className="mono" style={{ fontSize: '11px', color: 'var(--dc-muted)', marginTop: '2px' }}>
-                  {site.role}
-                </div>
-              </div>
-              <ArrowUpRight size={16} color="var(--dc-accent)" />
+              <Globe size={18} color="var(--dc-accent)" />
+              <span style={{ fontWeight: 600, textAlign: 'center' }}>{site.name}</span>
+              <ArrowUpRight size={15} color="var(--dc-muted)" />
             </a>
           ))}
+        </section>
+
+        {/* Portfolio Shortcuts */}
+        <section style={{ display: 'grid', gap: '12px' }}>
+          <span className="mono" style={sectionLabelStyle}>PORTFOLIO</span>
+
+          <Link href="/" onClick={() => playUiTone('click', isSoundEnabled())} style={pillCardStyle}>
+            <Globe size={18} color="var(--dc-accent)" />
+            <span style={{ fontWeight: 600, textAlign: 'center' }}>Full DECIPHER Website</span>
+            <ArrowUpRight size={15} color="var(--dc-muted)" />
+          </Link>
+
+          <Link href="/framework" onClick={() => playUiTone('click', isSoundEnabled())} style={pillCardStyle}>
+            <Sparkles size={18} color="var(--dc-accent)" />
+            <span style={{ fontWeight: 600, textAlign: 'center' }}>60-Second Brand Audit</span>
+            <ArrowUpRight size={15} color="var(--dc-muted)" />
+          </Link>
+
+          <Link href="/proof" onClick={() => playUiTone('click', isSoundEnabled())} style={pillCardStyle}>
+            <Play size={18} color="var(--dc-accent)" />
+            <span style={{ fontWeight: 600, textAlign: 'center' }}>Short-Form Proof & AI Film</span>
+            <ArrowUpRight size={15} color="var(--dc-muted)" />
+          </Link>
+
+          <Link href="/pdf" onClick={() => playUiTone('click', isSoundEnabled())} style={pillCardStyle}>
+            <FileText size={18} color="var(--dc-accent)" />
+            <span style={{ fontWeight: 600, textAlign: 'center' }}>CVs & Resumes</span>
+            <ArrowUpRight size={15} color="var(--dc-muted)" />
+          </Link>
         </section>
       </div>
     </div>
@@ -312,18 +232,22 @@ export default function ConnectPage() {
 const sectionLabelStyle = {
   fontSize: '11px',
   color: 'var(--dc-muted)',
-  letterSpacing: '0.1em',
+  letterSpacing: '0.12em',
+  textAlign: 'center',
 };
 
-const linkBtnStyle = {
-  padding: '14px 16px',
+const pillCardStyle = {
+  display: 'grid',
+  gridTemplateColumns: '22px 1fr 22px',
+  alignItems: 'center',
+  gap: '12px',
+  padding: '15px 18px',
+  borderRadius: '12px',
   background: 'var(--dc-surface)',
-  border: '1px solid var(--dc-border)',
+  border: '1.5px solid var(--dc-border-strong)',
+  boxShadow: '3px 4px 0 var(--dc-border-strong)',
   color: 'var(--dc-text)',
   fontFamily: 'var(--dc-font-mono)',
-  fontSize: '13px',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: '10px',
+  fontSize: '13.5px',
+  transition: 'transform 0.14s ease, box-shadow 0.14s ease',
 };
