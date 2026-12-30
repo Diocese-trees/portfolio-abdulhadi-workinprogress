@@ -140,7 +140,7 @@ flowchart TD
 | Completed Brand Cards | 4 | `src/data/portfolio-registry.js` |
 | Achievement Badges | 10 | `src/data/portfolio-registry.js` |
 | Target Collaboration Tracks | 3 | `src/data/portfolio-registry.js` |
-| Serverless Backend Endpoints | 3 (`api/contact.js`, `api/health.js`, `api/portfolio.js`) | `src/app/api/` |
+| Serverless Backend Endpoints | 0 (none) | `api/` |
 | Pending WIP Media Slots | 10 | `src/data/media-slots.js` |
 | Latest Lock Tag | `backup/locked-portfolio` | `git tag` |
 <!-- AUTO_README_METRICS:END -->
