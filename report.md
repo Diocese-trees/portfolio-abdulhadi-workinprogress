@@ -124,6 +124,7 @@ Explicitly pins Turbopack's workspace root to `decipher-portfolio`, eliminating 
 | 2026-12-30 | Applied `unslop` polish pass (`tokens.css`, `global.css`, `src/app/page.jsx`). |
 | 2026-12-30 | Resolved Issues 1, 2, 4, 5 (moved `src/pages/` → `src/views/`, repaired `tests/core.test.js`, added `metadataBase`, set `turbopack.root`). `next build` passes 11/11 routes. |
 | 2026-12-30 | Resolved Issues 6–8 (fixed invalid JSON syntax in `vercel.json`, fixed P0 contact truthfulness in `src/app/api/contact/route.js` + `ProtocolContact.jsx`, aligned canonical/robots/sitemap/OG URLs to Vercel). Issue 9 (`'unsafe-inline'` CSP) logged as open. |
+| 2026-12-30 07:26 PKT | v5.0 overhaul completed & verified (`10/10` tests, `39/39` static routes). Fixed `/pdf` blocking (`X-Frame-Options: SAMEORIGIN`), rebuilt `MatrixRain` on `winterbe` engine, added `/proof`, `/writing`, `/framework`, `/settings`, `/connect`, bottom taskbar nav, and 3D inspect views. |
 
 ---
 

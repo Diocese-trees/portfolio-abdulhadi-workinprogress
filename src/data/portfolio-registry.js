@@ -16,9 +16,7 @@ export const IDENTITY = {
   coordinates: '24.8607° N, 67.0011° E',
   languages: ['English', 'Urdu'],
   email: 'abdulhadi.45879@gmail.com',
-  portraits: [
-    { src: '/assets/abdul-hadi-portrait.jpg', alt: 'Abdul Hadi Lakhpatwala', caption: 'Karachi, Pakistan · Marketer' },
-  ],
+  portraits: [],
   socials: [
     { label: 'WEBSITE', handle: 'diocese-trees.github.io', url: 'https://diocese-trees.github.io/discreet/' },
     { label: 'LINKEDIN', handle: 'in/abdulhadi-lakhpatwala', url: 'https://www.linkedin.com/in/abdulhadi-lakhpatwala/' },
@@ -26,10 +24,10 @@ export const IDENTITY = {
     { label: 'INSTAGRAM', handle: '@diocese.trees', url: 'https://www.instagram.com/diocese.trees/' },
   ],
   proofMetrics: [
-    { value: '3+ Years', label: 'Social Media & Marketing' },
-    { value: '31,000+', label: 'Real Organic Views' },
-    { value: '700+', label: 'Event Signups' },
-    { value: '30+ People', label: 'Teams & Events Led' },
+    { value: '3+ Years', label: 'Diverse Experience' },
+    { value: '60,000+', label: 'Real Organic Views' },
+    { value: '2,000+', label: 'Youth Impacted' },
+    { value: '5 - 50', label: 'Teams Led' },
   ],
   howIWork: {
     style: 'Remote or in-person, depending on what the job needs',

@@ -1,69 +1,102 @@
 'use client';
 
+import { useState } from 'react';
+import Link from 'next/link';
 import ProtocolContact from '../components/ProtocolContact.jsx';
-import CrtKarachiMap from '../components/CrtKarachiMap.jsx';
-import ImageSlot from '../components/ImageSlot.jsx';
-import DelayedQuote from '../components/DelayedQuote.jsx';
+import DecipherLogo from '../components/DecipherLogo.jsx';
 import { IDENTITY } from '../data/portfolio-registry.js';
-import { MEDIA_SLOTS } from '../data/media-slots.js';
-import { isSafeUrl } from '../utils/security.js';
+import { UI_COPY } from '../data/i18n.js';
 
-export default function CommsPage({ t, quote, onRollQuote, preselectedSubject, prefilledMessage }) {
+export default function CommsPage() {
+  const t = UI_COPY.en;
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(IDENTITY.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* ignore */
+    }
+  };
+
   return (
     <div className="page-view">
       <div className="container page-header">
-        <span className="label">{t.comms.eyebrow}</span>
-        <h1>{t.comms.title}</h1>
-        <p>{t.comms.subtitle}</p>
+        <span className="label">Contact</span>
+        <h1>Get in touch</h1>
+        <p>Send a direct message below or use my digital business card.</p>
       </div>
 
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <div id="comms-form">
-            <ProtocolContact
-              key={`${preselectedSubject}-${prefilledMessage}`}
-              preselectedOffer={preselectedSubject}
-              prefilledMessage={prefilledMessage}
-              copy={t.comms}
-            />
-          </div>
+      <section className="section section-flush">
+        <div className="container" style={{ maxWidth: 720, display: 'grid', gap: 32 }}>
+          <ProtocolContact copy={t.comms} />
 
-          <div className="g2" style={{ marginTop: 24 }}>
-            <div className="surface-panel card" style={{ gap: 16 }}>
-              <span className="tag">{t.comms.linksTag}</span>
-              <h2 style={{ fontFamily: 'var(--dc-font-mono)', fontSize: 22 }}>{t.comms.linksTitle}</h2>
-              <div style={{ display: 'grid', gap: 10 }}>
-                {IDENTITY.socials
-                  .filter((s) => isSafeUrl(s.url))
-                  .map((s) => (
-                    <a
-                      key={s.label}
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="doc-row"
-                    >
-                      <span className="mono" style={{ color: 'var(--dc-emerald)', fontSize: 12 }}>{s.label}</span>
-                      <span className="mono" dir="ltr" style={{ fontSize: 14 }}>{s.handle}</span>
-                    </a>
-                  ))}
+          <article
+            aria-label="Abdul Hadi DECIPHER Business Card"
+            className="surface-panel inspect-3d-card"
+            style={{
+              padding: 28,
+              display: 'grid',
+              gap: 18,
+              background: '#6B0B14',
+              color: '#FFFFFF',
+              borderColor: 'rgba(255,255,255,0.28)',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+              <div style={{ width: 180 }}>
+                <DecipherLogo size="network" />
               </div>
+              <span className="mono" style={{ fontSize: 11, opacity: 0.85 }}>
+                DIGITAL BUSINESS CARD
+              </span>
             </div>
 
-            <CrtKarachiMap copy={t.comms} />
-          </div>
+            <div style={{ display: 'grid', gap: 4 }}>
+              <strong style={{ fontSize: 22, fontFamily: 'var(--dc-font-serif)', fontWeight: 500 }}>
+                {IDENTITY.fullName}
+              </strong>
+              <span style={{ fontSize: 14, color: '#FDE2E4' }}>
+                Market Strategist · AI Product Designer · Content Strategist
+              </span>
+            </div>
 
-          <div style={{ marginTop: 24 }}>
-            <ImageSlot slot={MEDIA_SLOTS.whereScene} labels={t.common} />
-          </div>
+            <div
+              className="mono"
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: 'space-between',
+                gap: 12,
+                paddingTop: 14,
+                borderTop: '1px solid rgba(255,255,255,0.24)',
+                fontSize: 12,
+              }}
+            >
+              <span>{IDENTITY.email}</span>
+              <span>+92 320 0283269 · Karachi, PK</span>
+            </div>
 
-          <DelayedQuote
-            pageKey="COMMS"
-            quote={quote}
-            onRoll={onRollQuote}
-            heading={t.menu.quoteHeading}
-            rollLabel={t.menu.newQuote}
-          />
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="ctrl-btn"
+                style={{ borderColor: '#FFFFFF', color: '#FFFFFF' }}
+              >
+                {copied ? 'Email copied' : 'Copy email'}
+              </button>
+              <Link
+                href="/connect"
+                className="ctrl-btn"
+                style={{ borderColor: 'rgba(255,255,255,0.45)', color: '#FFFFFF' }}
+              >
+                All social links
+              </Link>
+            </div>
+          </article>
         </div>
       </section>
     </div>

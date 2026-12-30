@@ -29,12 +29,12 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#6B0B14',
+  themeColor: '#050806',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" dir="ltr" data-theme="crimson">
+    <html lang="en" dir="ltr" data-theme="dark">
       <head>
         <link rel="stylesheet" href="/fonts.css" />
       </head>

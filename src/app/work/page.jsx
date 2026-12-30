@@ -5,13 +5,30 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import SplitProjectCard, { BrandMark } from '../../components/SplitProjectCard.jsx';
 import AchievementGrid from '../../components/AchievementGrid.jsx';
-import TeardownGrid from '../../components/TeardownGrid.jsx';
 import WebsiteShowcase from '../../components/WebsiteShowcase.jsx';
 import ImageSlot from '../../components/ImageSlot.jsx';
 import { UI_COPY } from '../../data/i18n.js';
 import { WHEN_DATA } from '../../data/portfolio-registry.js';
 import { buildProjectPreviewSlot } from '../../data/media-slots.js';
 import { isSafeUrl } from '../../utils/security.js';
+
+const LEAP_SKILLS_PROJECT = {
+  id: 'leap-skills',
+  name: 'Leap Skills',
+  role: 'Strategic Partner · Career & Youth Growth',
+  period: '2026 – Present',
+  logo: '/assets/leap-skills.jpg',
+  modalLogo: '/assets/leap-skills.jpg',
+  summary: 'Career counselling & youth skills initiatives partnered through The Creative Nexus.',
+  details: ['Partnered through The Creative Nexus', 'Youth skill-building & regional campaign alignment'],
+};
+
+const YOUR_BRAND_CARDS = [
+  { id: 'yb-crimson', label: 'Your Brand · Crimson Edition', accent: '#6B0B14', ink: '#FFFFFF', tier: '01 // STRATEGY' },
+  { id: 'yb-emerald', label: 'Your Brand · Matrix Edition', accent: '#063B1D', ink: '#00FF41', tier: '02 // CONTENT' },
+  { id: 'yb-gold', label: 'Your Brand · Executive Gold', accent: '#422E06', ink: '#FDE68A', tier: '03 // FOUNDER' },
+  { id: 'yb-obsidian', label: 'Your Brand · Obsidian Edition', accent: '#111827', ink: '#F8FAFC', tier: '04 // LAUNCH' },
+];
 
 const TABS = [
   { id: 'work', label: 'Work' },
@@ -24,7 +41,16 @@ export default function WorkPage() {
   const t = UI_COPY.en;
   const [activeTab, setActiveTab] = useState('work');
   const [activeItem, setActiveItem] = useState(null);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const previewSlot = activeItem ? buildProjectPreviewSlot(activeItem) : null;
+
+  const onInspectMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: Number((-py * 12).toFixed(2)), ry: Number((px * 14).toFixed(2)) });
+  };
+  const onInspectLeave = () => setTilt({ rx: 0, ry: 0 });
 
   return (
     <div className="page-view">
@@ -73,20 +99,33 @@ export default function WorkPage() {
               </div>
 
               <div id="campaign-target" className="sec-subhead row-gap-xl">
-                <span>{t.campaign.targetHead} ({WHEN_DATA.targetBrands.length})</span>
+                <span>Your Brand (Reserve a Slot)</span>
               </div>
-              <div className="split-grid">
-                {WHEN_DATA.targetBrands.map((p, idx) => (
-                  <SplitProjectCard
-                    key={p.id}
-                    project={p}
-                    index={idx}
-                    kind="target"
-                    theme="crimson"
-                    onOpen={setActiveItem}
-                    onSound={() => {}}
-                    labels={t.card}
-                  />
+              <div className="g2">
+                {YOUR_BRAND_CARDS.map((card) => (
+                  <Link
+                    key={card.id}
+                    href="/contact"
+                    className="your-brand-credit-card"
+                    style={{ background: card.accent, color: card.ink }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 11 }} className="mono">
+                      <span>{card.tier}</span>
+                      <span>DECIPHER PARTNER</span>
+                    </div>
+                    <div style={{ marginBlock: 16 }}>
+                      <strong style={{ fontSize: 22, fontFamily: 'var(--dc-font-serif)', fontWeight: 500 }}>
+                        {card.label}
+                      </strong>
+                      <p style={{ fontSize: 13, opacity: 0.85, marginTop: 4 }}>
+                        Click to claim this slot for your brand or campaign
+                      </p>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, opacity: 0.8 }} className="mono">
+                      <span>XXXX · XXXX · XXXX · 2026</span>
+                      <span>AVAILABLE</span>
+                    </div>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -95,11 +134,11 @@ export default function WorkPage() {
           {activeTab === 'projects' && (
             <div>
               <div id="campaign-current" className="sec-subhead">
-                <span>Ongoing builds &amp; ventures ({WHEN_DATA.currentProjects.length})</span>
+                <span>Ongoing builds &amp; ventures ({WHEN_DATA.currentProjects.length + 1})</span>
                 <span className="label">{t.campaign.currentSub}</span>
               </div>
               <div className="split-grid">
-                {WHEN_DATA.currentProjects.map((p, idx) => (
+                {[...WHEN_DATA.currentProjects, LEAP_SKILLS_PROJECT].map((p, idx) => (
                   <SplitProjectCard
                     key={p.id}
                     project={p}
@@ -210,7 +249,23 @@ export default function WorkPage() {
                   {t.common.close}
                 </button>
               </div>
-              <BrandMark project={activeItem} size="modal" theme="crimson" />
+              <div
+                className="inspect-3d-stage"
+                onMouseMove={onInspectMove}
+                onMouseLeave={onInspectLeave}
+              >
+                <div
+                  className="inspect-3d-surface"
+                  style={{
+                    transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+                  }}
+                >
+                  <BrandMark project={activeItem} size="modal" theme="crimson" />
+                  <span className="mono muted" style={{ fontSize: 11, marginTop: 8, display: 'block' }}>
+                    3D Inspect View · move pointer to tilt
+                  </span>
+                </div>
+              </div>
               <ImageSlot slot={previewSlot} compact labels={t.common} />
               <div>
                 <h3 className="card-h2">{activeItem.name}</h3>

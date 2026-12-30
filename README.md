@@ -40,7 +40,7 @@
 
 I wanted a portfolio that behaves like my marketing work: straightforward, fast, and verifiable.
 
-- **No fake urgency or inflated metrics:** Real numbers from my work so far: 3+ years in marketing, 31,000+ organic views across founder accounts and short videos, 700+ event signups, and teams of 30+ people led across Karachi.
+- **No fake urgency or inflated metrics:** Real numbers from my work so far: 3+ years diverse experience, 60,000+ real organic views, 2,000+ youth impacted, and teams of 5 - 50 led across Karachi.
 - **Matrix identity without sacrificing clarity:** White-on-Crimson (`#6B0B14`), Matrix Dark (`#050806` / `#00FF41`), and Clean Light (`#FFFFFF`) themes all pass **WCAG 2.1 AA** contrast so visitors can read effortlessly without fighting the interface.
 - **Honest by design:** If a direct email provider is not configured, the contact form never fakes "Message sent" - it transparently returns `503` and opens your email app with your message pre-filled.
 
@@ -109,12 +109,16 @@ flowchart TD
 
 | Route | Component | Purpose |
 | :--- | :--- | :--- |
-| `/` | `src/app/page.jsx` | Hero showreel (`ShowreelStage`), proof metrics (`CountUp`), live website showcase, and quick destination cards with `DecryptedText` & `LetterGlitch` |
-| `/work` | `src/app/work/page.jsx` | Ongoing brand cards, completed brand cards, achievement badges, and live external website showcase |
-| `/about` | `src/app/about/page.jsx` → `src/views/OperatorPage.jsx` | Personal story, 3 content pillars, tool stack, education, certifications, and portrait slots |
-| `/tool` | `src/app/tool/page.jsx` → `src/views/MissionsPage.jsx` | Interactive 60-second brand/social/copy clarity checkup with instant recommendations |
-| `/pdf` | `src/app/pdf/page.jsx` → `src/views/IntelPage.jsx` | Inline PDF dossier viewer and Markdown resume/CV downloads |
-| `/contact` | `src/app/contact/page.jsx` → `src/views/CommsPage.jsx` | Availability rules, copy-to-clipboard email, and honest contact form with `mailto:` fallback |
+| [`01`] `/` | `src/app/page.jsx` | Typed hero & positioning copy, proof metrics, SocialShowcase, WebsiteShowcase, boxless `BrandMarquee`, philosopher quotes |
+| [`02`] `/work` | `src/app/work/page.jsx` | Client work, 4 colored `Your Brand` credit cards, Projects (incl. Leap Skills), Live 3D Inspect drawer, Achievements & 3D Awards |
+| [`03`] `/proof` | `src/app/proof/page.jsx` | Standalone video/image proof with `Single player` (±10s, Next/Prev, Fullscreen) vs `Grid view` toggle |
+| [`04`] `/writing` | `src/app/writing/page.jsx` | Clean thumbnail writing hub viewable in HTML, inline PDF, and distraction-free Reader Mode |
+| [`05`] `/about` | `src/views/OperatorPage.jsx` | Written story, track record, 3 curated `16:9` photo frames, and core philosophies |
+| [`06`] `/framework` | `src/app/framework/page.jsx` | Command-driven 4-mode audit questionnaire (`/audit self`, `social`, `short-form`, `founder`) + quote |
+| [`07`] `/pdf` | `src/app/pdf/page.jsx` → `src/views/IntelPage.jsx` | Inline PDF dossier viewer (`X-Frame-Options: SAMEORIGIN`) + Markdown resume/CV downloads |
+| [`08`] `/contact` | `src/app/contact/page.jsx` → `src/views/CommsPage.jsx` | Minimal contact form (`Who you are`, `Your query`, `Your message`) + DECIPHER Business Card |
+| `Menu` `/connect` | `src/app/connect/page.jsx` | Linktree-style social hub (Instagram, LinkedIn, Bluesky, Substack, Facebook, TikTok planned, WhatsApp, Call, Email) |
+| `⚙` `/settings` | `src/app/settings/page.jsx` | Theme polarity, Matrix rain toggle & speed presets, Custom cursor toggle, UI Sound, Replay intro loader |
 
 ---
 

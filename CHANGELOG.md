@@ -2,6 +2,16 @@
 
 All notable changes to `decipher-portfolio` are documented here.
 
+## [5.0.0] — 2026-12-30 07:26 PKT
+
+### What Changed for End Users
+- **Bottom Windows-taskbar navigation:** Flat, buttonless taskbar links + Start `Menu` popup anchored cleanly at the bottom, leaving the top bar minimal.
+- **Matrix Dark default + `winterbe` rain engine:** Authentic column-drop Matrix texture with fading trails and live speed presets (`0.5x Slow`, `1x Normal`, `1.8x Fast`, `2.6x Hyper`) in `/settings`.
+- **Working inline CV/PDF viewer (`/pdf`):** Fixed `X-Frame-Options: SAMEORIGIN` and `frame-ancestors 'self'` so all CVs and resumes render directly inside the browser.
+- **Minimal 3-Stage Loading Screen:** White-on-Black / Black-on-White `Loading -> Entering -> Welcome` sequence with quotes from Marcus Aurelius, Sun Tzu, Rumi, Diogenes, and Albert Camus.
+- **New sections & upgraded UX:** Standalone `/proof` video player (`Single player` / `Grid view`, Play/Pause, ±10s, Fullscreen), `/writing` with HTML/PDF/Reader Mode, `/framework` 4-mode command audit (`Self`, `Social Media`, `Short-Form`, `Founder's Audit`), minimal `/contact` + DECIPHER business card, `/connect` Linktree page, and 3D Inspect views on `/work`.
+- **Visual cleanup:** Removed banned corner L-brackets and dashed `1:1` boxes; standardized `16:9` hover-animated frames; added Leap Skills & 4 colored `Your Brand` credit cards; updated copy & proof metrics (`3+ Years`, `60,000+`, `2,000+`, `5 - 50`).
+
 ## [3.0.0] — 2026-12-30
 
 ### What Changed for End Users

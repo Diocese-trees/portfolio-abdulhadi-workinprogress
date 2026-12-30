@@ -6,7 +6,8 @@
 ## 1. Identity & Contact
 - **Full Name:** Abdul Hadi Lakhpatwala (Dani)
 - **Location:** Karachi, Sindh, Pakistan (Karachi East District)
-- **Headline / Positioning:** Marketer by Design, Storyteller by Passion | Digital Marketing | Content Strategist | Social Media Marketer | AI Specialist
+- **Headline / Positioning:** 3+ Years Experience in Marketing | Market Strategist | AI Product Designer | Content Strategist | Community Building & People Management
+- **Upcoming Project Additions:** Leap Skills (logo saved at `public/assets/leap-skills.jpg`)
 - **Framework:** Rebuild, Rethink & Rewire
 - **Phone (WhatsApp):** `+92 320 0283269`
 - **Phone (Call):** `+92 332 9503674`

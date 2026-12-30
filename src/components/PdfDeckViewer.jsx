@@ -6,20 +6,28 @@ import { Download, ExternalLink, FileText } from 'lucide-react';
 import { DOSSIER_DOCS } from '../data/portfolio-registry.js';
 import { isSafeUrl } from '../utils/security.js';
 
+function normalizeAssetUrl(url) {
+  if (!url) return '';
+  if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('/')) {
+    return url;
+  }
+  return `/${url.replace(/^\.\//, '')}`;
+}
+
 export default function PdfDeckViewer() {
   const allPdfs = [
     ...DOSSIER_DOCS.cvs.map((d) => ({
       id: d.id,
       label: d.title,
       subtitle: d.subtitle,
-      pdfUrl: d.pdfUrl,
+      pdfUrl: normalizeAssetUrl(d.pdfUrl),
       filename: d.filename,
     })),
     ...DOSSIER_DOCS.resumes.map((r) => ({
       id: r.id,
       label: r.title,
       subtitle: r.focus,
-      pdfUrl: r.pdfUrl,
+      pdfUrl: normalizeAssetUrl(r.pdfUrl),
       filename: `${r.id}_Abdul_Hadi.pdf`,
     })),
   ].filter((doc) => isSafeUrl(doc.pdfUrl));
@@ -40,8 +48,8 @@ export default function PdfDeckViewer() {
     >
       <div className="pdf-deck-head">
         <div>
-          <span className="tag">HOSTED PDF VIEWER</span>
-          <h2 className="card-h2 row-gap-sm">Interactive CV &amp; Resume Reader</h2>
+          <span className="tag">Hosted PDF viewer</span>
+          <h2 className="card-h2 row-gap-sm">Interactive CV &amp; resume reader</h2>
           <p className="muted card-sub">{activeDoc.subtitle}</p>
         </div>
 
@@ -52,10 +60,10 @@ export default function PdfDeckViewer() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <ExternalLink size={13} aria-hidden="true" /> Open Tab
+            <ExternalLink size={14} strokeWidth={1.5} aria-hidden="true" /> Open tab
           </a>
           <a className="ctrl-btn" href={activeDoc.pdfUrl} download={activeDoc.filename}>
-            <Download size={13} aria-hidden="true" /> Download PDF
+            <Download size={14} strokeWidth={1.5} aria-hidden="true" /> Download PDF
           </a>
         </div>
       </div>
@@ -72,19 +80,32 @@ export default function PdfDeckViewer() {
               className={`filter-btn${isOn ? ' on' : ''}`}
               onClick={() => setSelectedId(doc.id)}
             >
-              <FileText size={12} aria-hidden="true" /> {doc.label}
+              <FileText size={14} strokeWidth={1.5} aria-hidden="true" /> {doc.label}
             </button>
           );
         })}
       </div>
 
       <div className="pdf-frame-wrap">
-        <iframe
+        <object
           key={activeDoc.id}
           className="pdf-embed-frame"
-          title={`${activeDoc.label} PDF Viewer`}
-          src={`${activeDoc.pdfUrl}#view=FitH`}
-        />
+          data={`${activeDoc.pdfUrl}#view=FitH`}
+          type="application/pdf"
+          aria-label={`${activeDoc.label} PDF Viewer`}
+        >
+          <iframe
+            className="pdf-embed-frame"
+            title={`${activeDoc.label} PDF Viewer`}
+            src={`${activeDoc.pdfUrl}#view=FitH`}
+          />
+          <div style={{ padding: 24, textAlign: 'center', display: 'grid', gap: 12, justifyItems: 'center' }}>
+            <p className="muted">Your browser could not display this PDF inline.</p>
+            <a className="ctrl-btn on" href={activeDoc.pdfUrl} target="_blank" rel="noopener noreferrer">
+              Open {activeDoc.label}
+            </a>
+          </div>
+        </object>
       </div>
     </motion.section>
   );

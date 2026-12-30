@@ -290,13 +290,6 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   background: var(--dc-surface); border: 1px solid var(--dc-border); border-radius: var(--dc-radius);
   transition: border-color 0.18s var(--dc-ease-snap), transform 0.18s var(--dc-ease-snap);
 }
-[data-theme='dark'] .surface-panel::before,
-[data-theme='dark'] .surface-panel::after {
-  content: ''; position: absolute; width: 10px; height: 10px; pointer-events: none;
-  border-color: var(--dc-emerald); border-style: solid; opacity: 0.75;
-}
-[data-theme='dark'] .surface-panel::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
-[data-theme='dark'] .surface-panel::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
 
 .card { padding: 26px; display: flex; flex-direction: column; gap: 12px; }
 .g2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
@@ -1175,24 +1168,14 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   gap: 8px;
   margin-bottom: 24px;
 }
-.media-frame-video {
-  aspect-ratio: 16 / 9;
-  border: 1px dashed var(--dc-border-strong);
-  border-radius: var(--dc-radius);
-  background: var(--dc-surface);
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 16px;
-  color: var(--dc-muted);
-  font-family: var(--dc-font-mono);
-  font-size: 12px;
-}
+.media-frame-video,
 .media-frame-image {
-  aspect-ratio: 1 / 1;
-  border: 1px dashed var(--dc-border-strong);
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--dc-border);
   border-radius: var(--dc-radius);
-  background: var(--dc-surface);
+  background: var(--dc-surface-2);
   display: grid;
   place-items: center;
   text-align: center;
@@ -1200,9 +1183,310 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   color: var(--dc-muted);
   font-family: var(--dc-font-mono);
   font-size: 12px;
+  transition: border-color 0.22s var(--dc-ease-snap), transform 0.22s var(--dc-ease-snap), background-color 0.22s var(--dc-ease-snap);
+}
+.media-frame-video:hover,
+.media-frame-image:hover,
+.audience-pill:hover .media-frame-image,
+.audience-pill:focus-visible .media-frame-image {
+  border-color: var(--dc-emerald);
+  background: var(--dc-surface);
+  transform: translateY(-2px);
 }
 @media (max-width: 760px) {
   .audience-strip { grid-template-columns: 1fr; }
+}
+
+/* ===== Custom Scrollbar ===== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--dc-border-strong) var(--dc-bg);
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--dc-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--dc-border-strong);
+  border-radius: 4px;
+}
+
+/* ===== Custom Cursor (desktop pointer: fine only) ===== */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+.dc-cursor-dot,
+.dc-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 999px;
+  will-change: transform;
+}
+.dc-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--dc-emerald);
+}
+.dc-cursor-ring {
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 1px solid var(--dc-border-strong);
+  transition: width 0.16s ease, height 0.16s ease, margin 0.16s ease, border-color 0.16s ease;
+}
+.dc-cursor-ring.is-hover {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-color: var(--dc-emerald);
+}
+
+/* ===== Infinite Boxless Brand Marquee (Single Horizontal Row) ===== */
+.brand-marquee-wrap {
+  width: 100%;
+  overflow: hidden;
+  padding-block: 18px;
+  border-top: 1px solid var(--dc-border);
+  border-bottom: 1px solid var(--dc-border);
+  mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+}
+.brand-marquee-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 36px;
+  width: max-content;
+  white-space: nowrap;
+  animation: dc-marquee 32s linear infinite;
+}
+.brand-marquee-wrap:hover .brand-marquee-track {
+  animation-play-state: paused;
+}
+.brand-marquee-item {
+  display: inline-block;
+  flex-shrink: 0;
+  font-family: var(--dc-font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--dc-muted);
+  white-space: nowrap;
+}
+@keyframes dc-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ===== Footer Hover-Only Connect Link & Linktree Page ===== */
+.footer-connect-link {
+  font-family: var(--dc-font-mono);
+  font-size: 13px;
+  color: var(--dc-muted);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+.footer-connect-link:hover,
+.footer-connect-link:focus-visible {
+  color: var(--dc-emerald);
+  border-bottom-color: var(--dc-emerald);
+}
+.connect-link-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--dc-border);
+  border-radius: var(--dc-radius);
+  background: var(--dc-surface);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.connect-link-row:hover,
+.connect-link-row:focus-visible {
+  border-color: var(--dc-emerald);
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee-track { animation: none; overflow-x: auto; max-width: 100%; }
+  .dc-cursor-dot, .dc-cursor-ring { display: none !important; }
+}
+
+/* ===== Navbar Readability Polish ===== */
+.nav-pills {
+  gap: 8px;
+}
+.nav-pills .ctrl-btn {
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 7px 12px;
+  color: var(--dc-text);
+  opacity: 0.85;
+}
+.nav-pills .ctrl-btn:hover,
+.nav-pills .ctrl-btn.on {
+  opacity: 1;
+}
+
+/* ===== Live 3D Inspect View & 3D Award Cards ===== */
+.inspect-3d-stage {
+  perspective: 900px;
+}
+.inspect-3d-surface {
+  padding: 16px;
+  border: 1px solid var(--dc-border);
+  border-radius: var(--dc-radius);
+  background: var(--dc-surface-2);
+  transform-style: preserve-3d;
+  transition: transform 0.14s ease-out, border-color 0.2s ease;
+}
+.inspect-3d-surface:hover {
+  border-color: var(--dc-emerald);
+}
+.inspect-3d-card {
+  transition: transform 0.22s var(--dc-ease-snap);
+}
+.inspect-3d-card:hover {
+  transform: perspective(900px) rotateX(1.5deg) rotateY(-1.5deg) translateY(-2px);
+}
+.ach-card {
+  transition: transform 0.22s var(--dc-ease-snap), border-color 0.2s ease;
+}
+.ach-card:hover {
+  transform: perspective(700px) rotateX(3deg) rotateY(-3deg) translateY(-3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .inspect-3d-surface,
+  .inspect-3d-card:hover,
+  .ach-card:hover { transform: none !important; }
+}
+
+/* ===== Bottom Windows-Taskbar Menu Bar (Buttonless Flat Links) ===== */
+body {
+  padding-bottom: 64px;
+}
+.taskbar-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  color: var(--dc-muted);
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+.taskbar-icon-link:hover,
+.taskbar-icon-link.is-on {
+  color: var(--dc-emerald);
+}
+.win-taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  background: var(--dc-header-bg);
+  border-top: 1px solid var(--dc-border);
+  backdrop-filter: blur(10px);
+}
+.win-taskbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 52px;
+}
+.win-start-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--dc-font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dc-text);
+  padding: 6px 4px;
+}
+.win-start-link.is-on,
+.win-start-link:hover {
+  color: var(--dc-emerald);
+}
+.win-start-menu {
+  position: absolute;
+  bottom: 46px;
+  left: 0;
+  min-width: 220px;
+  padding: 8px;
+  display: grid;
+  gap: 2px;
+  z-index: 80;
+}
+.win-start-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  font-size: 13.5px;
+  border-radius: var(--dc-radius-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.win-start-item:hover {
+  background: var(--dc-surface-2);
+  color: var(--dc-emerald);
+}
+.win-taskbar-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.win-taskbar-links::-webkit-scrollbar {
+  display: none;
+}
+.win-taskbar-link {
+  position: relative;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--dc-muted);
+  white-space: nowrap;
+  padding: 12px 2px;
+  transition: color 0.16s ease;
+}
+.win-taskbar-link:hover,
+.win-taskbar-link.is-active {
+  color: var(--dc-text);
+}
+.win-taskbar-link.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 2px;
+  background: var(--dc-emerald);
+}
+
+/* ===== 4 Colored "Your Brand" Credit Cards ===== */
+.your-brand-credit-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  min-height: 196px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--dc-radius);
+  transition: transform 0.22s var(--dc-ease-snap), border-color 0.22s ease;
+}
+.your-brand-credit-card:hover,
+.your-brand-credit-card:focus-visible {
+  transform: perspective(800px) rotateX(2deg) rotateY(-2deg) translateY(-3px);
+  border-color: #FFFFFF;
 }
 
 @media print {

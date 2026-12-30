@@ -4,10 +4,11 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
-import { RotateCcw, Search, Volume2, VolumeX } from 'lucide-react';
+import { Flame, LayoutGrid, Moon, RotateCcw, Search, Settings, Sparkles, Sun, Volume2, VolumeX } from 'lucide-react';
 import MatrixRain from './MatrixRain.jsx';
 import CommandJump from './CommandJump.jsx';
 import CodSplashLoader from './CodSplashLoader.jsx';
+import CustomCursor from './CustomCursor.jsx';
 import { IDENTITY } from '../data/portfolio-registry.js';
 import { readStorage, writeStorage } from '../utils/security.js';
 import { safeRun } from '../utils/safeInit.js';
@@ -15,21 +16,27 @@ import { playUiTone } from '../utils/sound.js';
 
 const NAV_LINKS = [
   { href: '/', code: '01', label: 'Home' },
-  { href: '/work', code: '02', label: 'Work & Websites' },
-  { href: '/about', code: '03', label: 'About & Pillars' },
-  { href: '/tool', code: '04', label: 'Audit Tool' },
-  { href: '/pdf', code: '05', label: 'Hosted PDF' },
-  { href: '/contact', code: '06', label: 'Contact' },
+  { href: '/work', code: '02', label: 'Work' },
+  { href: '/proof', code: '03', label: 'Proof' },
+  { href: '/writing', code: '04', label: 'Writing' },
+  { href: '/about', code: '05', label: 'About' },
+  { href: '/framework', code: '06', label: 'Framework' },
+  { href: '/pdf', code: '07', label: 'PDF' },
+  { href: '/contact', code: '08', label: 'Contact' },
 ];
 
-const VALID_THEMES = new Set(['crimson', 'dark', 'light']);
+const VALID_THEMES = new Set(['dark', 'crimson', 'light']);
 
 export default function SiteShell({ children }) {
   const pathname = usePathname() || '/';
   const router = useRouter();
-  const [theme, setTheme] = useState('crimson');
+  const [theme, setTheme] = useState('dark');
+  const [rainOn, setRainOn] = useState(true);
+  const [rainSpeed, setRainSpeed] = useState(1);
+  const [cursorOn, setCursorOn] = useState(true);
   const [soundOn, setSoundOn] = useState(false);
   const [jumpOpen, setJumpOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [showSplash, setShowSplash] = useState(false);
 
   const { scrollYProgress } = useScroll();
@@ -37,13 +44,16 @@ export default function SiteShell({ children }) {
 
   useEffect(() => {
     safeRun('init-prefs', () => {
-      const savedTheme = readStorage('ah_theme', 'crimson');
-      const nextTheme = VALID_THEMES.has(savedTheme) ? savedTheme : 'crimson';
+      const savedTheme = readStorage('ah_theme', 'dark');
+      const nextTheme = VALID_THEMES.has(savedTheme) ? savedTheme : 'dark';
       setTheme(nextTheme);
       document.documentElement.setAttribute('data-theme', nextTheme);
 
-      const savedSound = Boolean(readStorage('ah_sound', false));
-      setSoundOn(savedSound);
+      setRainOn(readStorage('ah_rain', true) !== false);
+      const savedSpeed = Number(readStorage('ah_rain_speed', 1));
+      setRainSpeed(Number.isFinite(savedSpeed) && savedSpeed > 0 ? savedSpeed : 1);
+      setCursorOn(readStorage('ah_cursor', true) !== false);
+      setSoundOn(Boolean(readStorage('ah_sound', false)));
 
       if (typeof window !== 'undefined' && pathname === '/') {
         const seen = window.sessionStorage.getItem('ah_splash_seen');
@@ -55,6 +65,20 @@ export default function SiteShell({ children }) {
   }, [pathname]);
 
   useEffect(() => {
+    const onPrefs = (e) => {
+      const d = e.detail || {};
+      if (d.theme && VALID_THEMES.has(d.theme)) setTheme(d.theme);
+      if (typeof d.rainOn === 'boolean') setRainOn(d.rainOn);
+      if (typeof d.rainSpeed === 'number') setRainSpeed(d.rainSpeed);
+      if (typeof d.cursorOn === 'boolean') setCursorOn(d.cursorOn);
+      if (typeof d.soundOn === 'boolean') setSoundOn(d.soundOn);
+      if (d.replaySplash) setShowSplash(true);
+    };
+    window.addEventListener('decipher-prefs-change', onPrefs);
+    return () => window.removeEventListener('decipher-prefs-change', onPrefs);
+  }, []);
+
+  useEffect(() => {
     const onKey = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -64,6 +88,17 @@ export default function SiteShell({ children }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
+
+  useEffect(() => {
+    if (!soundOn) return undefined;
+    const onDocClick = (e) => {
+      if (e.target?.closest?.('a, button, [role="tab"]')) {
+        playUiTone('click', true);
+      }
+    };
+    document.addEventListener('click', onDocClick, true);
+    return () => document.removeEventListener('click', onDocClick, true);
+  }, [soundOn]);
 
   const dismissSplash = useCallback(() => {
     setShowSplash(false);
@@ -78,11 +113,20 @@ export default function SiteShell({ children }) {
 
   const cycleTheme = useCallback(() => {
     setTheme((cur) => {
-      const next = cur === 'crimson' ? 'dark' : cur === 'dark' ? 'light' : 'crimson';
+      const next = cur === 'dark' ? 'crimson' : cur === 'crimson' ? 'light' : 'dark';
       safeRun('save-theme', () => {
         document.documentElement.setAttribute('data-theme', next);
         writeStorage('ah_theme', next);
       });
+      playUiTone('click', soundOn);
+      return next;
+    });
+  }, [soundOn]);
+
+  const toggleRain = useCallback(() => {
+    setRainOn((cur) => {
+      const next = !cur;
+      safeRun('save-rain', () => writeStorage('ah_rain', next));
       playUiTone('click', soundOn);
       return next;
     });
@@ -97,18 +141,20 @@ export default function SiteShell({ children }) {
     });
   }, []);
 
+  const ThemeIcon = theme === 'dark' ? Moon : theme === 'crimson' ? Flame : Sun;
   const themeLabel =
-    theme === 'crimson' ? 'White on Red' : theme === 'dark' ? 'Matrix Dark' : 'Clean Light';
+    theme === 'dark' ? 'Matrix Dark' : theme === 'crimson' ? 'White on Red' : 'Clean Light';
 
   return (
     <MotionConfig reducedMotion="user">
+      <CustomCursor enabled={cursorOn} />
       <motion.div className="scroll-progress-bar no-print" style={{ scaleX }} aria-hidden="true" />
       <div className="bg-stage no-print" aria-hidden="true">
-        {(theme === 'crimson' || theme === 'dark') && (
+        {rainOn && (theme === 'dark' || theme === 'crimson') && (
           <MatrixRain
             enabled
             theme="dark"
-            speed={1}
+            speed={rainSpeed}
             color={theme === 'crimson' ? '#FFFFFF' : '#00FF41'}
           />
         )}
@@ -126,59 +172,59 @@ export default function SiteShell({ children }) {
               <span className="muted mono gm-role-pill">DECIPHER</span>
             </Link>
 
-            <nav className="nav-pills" aria-label="Primary Navigation">
-              {NAV_LINKS.map((item) => {
-                const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`ctrl-btn${isActive ? ' on' : ''}`}
-                    aria-current={isActive ? 'page' : undefined}
-                  >
-                    <span className="mono" style={{ opacity: 0.65, marginRight: 6, fontSize: 11 }}>
-                      {item.code}
-                    </span>
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-
             <div className="gm-controls">
               <button
                 type="button"
-                className="ctrl-btn"
+                className="taskbar-icon-link"
                 onClick={replaySplash}
                 aria-label="Replay intro loader"
                 title="Replay intro loader"
               >
-                <RotateCcw size={14} strokeWidth={1.5} aria-hidden="true" />
+                <RotateCcw size={15} strokeWidth={1.5} aria-hidden="true" />
               </button>
               <button
                 type="button"
-                className="ctrl-btn"
+                className="taskbar-icon-link"
                 onClick={() => setJumpOpen(true)}
                 aria-label="Open quick jump search (Ctrl+K)"
                 title="Quick jump (Ctrl+K)"
               >
-                <Search size={14} strokeWidth={1.5} aria-hidden="true" />
+                <Search size={15} strokeWidth={1.5} aria-hidden="true" />
               </button>
               <button
                 type="button"
-                className="ctrl-btn on"
-                onClick={cycleTheme}
-                aria-label={`Switch visual theme (${theme})`}
+                className={`taskbar-icon-link${rainOn ? ' is-on' : ''}`}
+                onClick={toggleRain}
+                aria-label="Toggle Matrix rain background"
+                title="Matrix rain background"
               >
-                {themeLabel}
+                <Sparkles size={15} strokeWidth={1.5} aria-hidden="true" />
               </button>
               <button
                 type="button"
-                className={`ctrl-btn${soundOn ? ' on' : ''}`}
+                className="taskbar-icon-link is-on"
+                onClick={cycleTheme}
+                aria-label={`Switch visual theme (${themeLabel})`}
+                title={`Theme: ${themeLabel}`}
+              >
+                <ThemeIcon size={15} strokeWidth={1.5} aria-hidden="true" />
+              </button>
+              <Link
+                href="/settings"
+                className={`taskbar-icon-link${pathname === '/settings' ? ' is-on' : ''}`}
+                aria-label="Settings"
+                title="Settings"
+              >
+                <Settings size={15} strokeWidth={1.5} aria-hidden="true" />
+              </Link>
+              <button
+                type="button"
+                className={`taskbar-icon-link${soundOn ? ' is-on' : ''}`}
                 onClick={toggleSound}
                 aria-label="Toggle UI Sound"
+                title="UI Sound"
               >
-                {soundOn ? <Volume2 size={13} aria-hidden="true" /> : <VolumeX size={13} aria-hidden="true" />}
+                {soundOn ? <Volume2 size={15} strokeWidth={1.5} aria-hidden="true" /> : <VolumeX size={15} strokeWidth={1.5} aria-hidden="true" />}
               </button>
             </div>
           </div>
@@ -188,10 +234,69 @@ export default function SiteShell({ children }) {
 
         <footer className="footer no-print">
           <div className="container footer-inner">
-            <span>{IDENTITY.fullName} · {IDENTITY.designation}</span>
-            <span>{IDENTITY.location}</span>
+            <span className="muted" style={{ fontSize: 13 }}>
+              {IDENTITY.fullName} · {IDENTITY.location}
+            </span>
+            <Link href="/connect" className="footer-connect-link">
+              Connect
+            </Link>
           </div>
         </footer>
+
+        <nav className="win-taskbar no-print" aria-label="Bottom Taskbar Navigation">
+          <div className="container win-taskbar-inner">
+            <div style={{ position: 'relative' }}>
+              <button
+                type="button"
+                className={`win-start-link${menuOpen ? ' is-on' : ''}`}
+                onClick={() => setMenuOpen((o) => !o)}
+                aria-expanded={menuOpen}
+              >
+                <LayoutGrid size={15} strokeWidth={1.5} aria-hidden="true" />
+                <span>Menu</span>
+              </button>
+
+              {menuOpen && (
+                <div className="win-start-menu surface-panel">
+                  {NAV_LINKS.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="win-start-item"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      <span className="mono muted" style={{ fontSize: 11 }}>{item.code}</span>
+                      <span>{item.label}</span>
+                    </Link>
+                  ))}
+                  <Link href="/connect" className="win-start-item" onClick={() => setMenuOpen(false)}>
+                    <span className="mono muted" style={{ fontSize: 11 }}>09</span>
+                    <span>Connect</span>
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            <div className="win-taskbar-links">
+              {NAV_LINKS.map((item) => {
+                const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`win-taskbar-link${isActive ? ' is-active' : ''}`}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    <span className="mono" style={{ opacity: 0.55, marginRight: 5, fontSize: 11 }}>
+                      {item.code}
+                    </span>
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </nav>
       </div>
 
       <CommandJump

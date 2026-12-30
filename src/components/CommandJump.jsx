@@ -7,7 +7,7 @@ const SECTION_ENTRIES = [
   { key: 'route-home', kind: 'route', badge: 'Page', title: 'Home', sub: 'Showreel, proof metrics, live websites & quick links', href: '/' },
   { key: 'route-work', kind: 'route', badge: 'Page', title: 'Work & Websites', sub: 'Ongoing projects, completed cards, badges & live sites', href: '/work' },
   { key: 'route-about', kind: 'route', badge: 'Page', title: 'About & Pillars', sub: 'Story, 3 content pillars, tool stack & credentials', href: '/about' },
-  { key: 'route-tool', kind: 'route', badge: 'Tool', title: '60-Second Audit Tool', sub: 'Score your social and copy clarity', href: '/tool' },
+  { key: 'route-tool', kind: 'route', badge: 'Framework', title: 'Audit Framework', sub: 'Self, Social, Short-Form & Founder audit questionnaires', href: '/framework' },
   { key: 'route-pdf', kind: 'route', badge: 'Docs', title: 'Hosted PDFs & Resumes', sub: 'Read CVs and resumes inline or download', href: '/pdf' },
   { key: 'route-contact', kind: 'route', badge: 'Contact', title: 'Contact & Availability', sub: 'Direct email, Karachi hours & honest inquiry form', href: '/contact' },
 ];

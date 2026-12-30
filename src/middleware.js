@@ -11,7 +11,7 @@ export function middleware(request) {
     "frame-src 'self'",
     "object-src 'self'",
     "connect-src 'self' https://api.web3forms.com https://formspree.io",
-    "frame-ancestors 'none'",
+    "frame-ancestors 'self'",
     "base-uri 'self'",
     "form-action 'self' https://api.web3forms.com https://formspree.io mailto:",
   ].join('; ');

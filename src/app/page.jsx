@@ -1,41 +1,41 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { ArrowRight, Briefcase, FileText, Sparkles } from 'lucide-react';
-import ShowreelStage from '../components/ShowreelStage.jsx';
+import { ArrowRight } from 'lucide-react';
 import WebsiteShowcase from '../components/WebsiteShowcase.jsx';
+import SocialShowcase from '../components/SocialShowcase.jsx';
+import BrandMarquee from '../components/BrandMarquee.jsx';
 import CountUpMetric from '../components/CountUpMetric.jsx';
-import DecryptedText from '../components/react-bits/DecryptedText.jsx';
+import TypedText from '../components/TypedText.jsx';
 import { IDENTITY } from '../data/portfolio-registry.js';
-
-const AUDIENCE_PATHS = [
-  { href: '/work?tab=proof', label: 'For clients & founders', title: 'View proof of work', icon: Briefcase },
-  { href: '/about', label: 'For audience & creators', title: 'Story & content pillars', icon: Sparkles },
-  { href: '/pdf', label: 'For HR & recruiters', title: 'Read CVs & resumes', icon: FileText },
-];
+import { PHILOSOPHER_QUOTES } from '../data/philosopher-quotes.js';
 
 export default function HomePage() {
-  const router = useRouter();
-
   return (
     <div className="gm-wrap container">
       <section aria-label="Digital business card" className="surface-panel hero-card-stage">
         <div className="hero-depth-grid" aria-hidden="true" />
         <div className="hero-card-inner">
-          <div className="hero-card-meta">
-            <span className="label">Abdul Hadi Lakhpatwala (Dani) · Karachi, Pakistan</span>
-            <span className="mono muted" style={{ fontSize: 12 }}>Rebuild, Rethink &amp; Rewire</span>
-          </div>
-          <h1 className="hero-card-title">
-            <DecryptedText text="Marketer by design, storyteller by passion" animateOn="view" sequential speed={24} />
-          </h1>
-          <p className="hero-card-sub muted">
-            Content strategy, short-form video, commercial copywriting, and AI-assisted systems built for real results.
+          <p className="mono muted" style={{ fontSize: 13 }}>
+            Abdul Hadi Lakhpatwala (Dani) · Karachi, Pakistan
           </p>
+          <h1 className="hero-card-title">
+            <TypedText text="Marketer by design BUT storyteller by passion" speed={32} />
+          </h1>
+          <div className="hero-card-sub muted" style={{ maxWidth: '64ch', lineHeight: 1.7, display: 'grid', gap: 10 }}>
+            <p>
+              I have learned that marketing changes at a rapid pace beyond control. BUT the delivery of an event&apos;s vision and reaching an audience for your products all boils down to a mix of emotion, intention, and a clean framework designed on data.
+            </p>
+            <p>
+              AI may help in many things, but keeping your audience hooked with your voice that is vastly different from how everyone sounds these days: let me tell your story.
+            </p>
+            <p>
+              I&apos;m a marketing strategist devising contingency plans and models which leave the guesswork in the archive.
+            </p>
+          </div>
           <div className="hero-card-actions">
-            <Link href="/work" className="ctrl-btn on hero-cta-btn">
-              View work <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
+            <Link href="/proof" className="ctrl-btn on hero-cta-btn">
+              View proof <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
             </Link>
             <Link href="/contact" className="ctrl-btn hero-cta-btn">
               Contact
@@ -56,24 +56,24 @@ export default function HomePage() {
         ))}
       </section>
 
-      <section aria-label="Choose your path" className="audience-strip">
-        {AUDIENCE_PATHS.map((item) => {
-          const Icon = item.icon;
-          return (
-            <Link key={item.href} href={item.href} className="surface-panel audience-pill">
-              <span className="mono muted" style={{ fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <Icon size={14} strokeWidth={1.5} aria-hidden="true" />
-                {item.label}
-              </span>
-              <strong style={{ fontWeight: 500 }}>{item.title}</strong>
-            </Link>
-          );
-        })}
-      </section>
-
-      <ShowreelStage onOpenCampaign={() => router.push('/work')} theme="crimson" />
+      <SocialShowcase />
 
       <WebsiteShowcase />
+
+      <BrandMarquee />
+
+      <section aria-label="Philosophical notes" style={{ paddingBlock: 20 }}>
+        <div className="g2">
+          {PHILOSOPHER_QUOTES.map((q) => (
+            <blockquote key={q.id} className="surface-panel card" style={{ gap: 8 }}>
+              <p className="muted" style={{ fontSize: 15, lineHeight: 1.6 }}>
+                &ldquo;{q.text}&rdquo;
+              </p>
+              <footer className="mono" style={{ fontSize: 12 }}>{q.author}</footer>
+            </blockquote>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
