@@ -156,7 +156,7 @@ flowchart TD
 | Target Collaboration Tracks | 3 | `src/data/portfolio-registry.js` |
 | App Router API Endpoints | 3 (`/api/contact`, `/api/health`, `/api/portfolio`) | `src/app/api/` |
 | Pending WIP Media Slots | 10 | `src/data/media-slots.js` |
-| Latest Lock Tag | `backup/v5.1-pre-v6.0` | `git tag` |
+| Latest Lock Tag | `backup/pre-v5.0-2026-12-30` | `git tag` |
 <!-- AUTO_README_METRICS:END -->
 
 ---
