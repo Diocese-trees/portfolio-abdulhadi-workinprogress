@@ -3,9 +3,18 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+const isGhPages = process.env.GITHUB_PAGES === '1';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  ...(isGhPages
+    ? {
+        output: 'export',
+        basePath: '/portfolio-abdulhadi-workinprogress',
+        trailingSlash: true,
+      }
+    : {}),
   turbopack: {
     root: __dirname,
   },

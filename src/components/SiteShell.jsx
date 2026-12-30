@@ -2,30 +2,35 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
-import { Volume2, VolumeX } from 'lucide-react';
+import { RotateCcw, Search, Volume2, VolumeX } from 'lucide-react';
 import MatrixRain from './MatrixRain.jsx';
+import CommandJump from './CommandJump.jsx';
+import CodSplashLoader from './CodSplashLoader.jsx';
 import { IDENTITY } from '../data/portfolio-registry.js';
 import { readStorage, writeStorage } from '../utils/security.js';
 import { safeRun } from '../utils/safeInit.js';
 import { playUiTone } from '../utils/sound.js';
 
 const NAV_LINKS = [
-  { href: '/', label: 'Home' },
-  { href: '/work', label: 'Work & Websites' },
-  { href: '/about', label: 'About & Pillars' },
-  { href: '/tool', label: 'Audit Tool' },
-  { href: '/pdf', label: 'Hosted PDF' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/', code: '01', label: 'Home' },
+  { href: '/work', code: '02', label: 'Work & Websites' },
+  { href: '/about', code: '03', label: 'About & Pillars' },
+  { href: '/tool', code: '04', label: 'Audit Tool' },
+  { href: '/pdf', code: '05', label: 'Hosted PDF' },
+  { href: '/contact', code: '06', label: 'Contact' },
 ];
 
 const VALID_THEMES = new Set(['crimson', 'dark', 'light']);
 
 export default function SiteShell({ children }) {
   const pathname = usePathname() || '/';
+  const router = useRouter();
   const [theme, setTheme] = useState('crimson');
   const [soundOn, setSoundOn] = useState(false);
+  const [jumpOpen, setJumpOpen] = useState(false);
+  const [showSplash, setShowSplash] = useState(false);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 280, damping: 30, restDelta: 0.001 });
@@ -39,7 +44,36 @@ export default function SiteShell({ children }) {
 
       const savedSound = Boolean(readStorage('ah_sound', false));
       setSoundOn(savedSound);
+
+      if (typeof window !== 'undefined' && pathname === '/') {
+        const seen = window.sessionStorage.getItem('ah_splash_seen');
+        if (!seen) {
+          setShowSplash(true);
+        }
+      }
     });
+  }, [pathname]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setJumpOpen((cur) => !cur);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const dismissSplash = useCallback(() => {
+    setShowSplash(false);
+    safeRun('save-splash', () => {
+      window.sessionStorage.setItem('ah_splash_seen', '1');
+    });
+  }, []);
+
+  const replaySplash = useCallback(() => {
+    setShowSplash(true);
   }, []);
 
   const cycleTheme = useCallback(() => {
@@ -102,6 +136,9 @@ export default function SiteShell({ children }) {
                     className={`ctrl-btn${isActive ? ' on' : ''}`}
                     aria-current={isActive ? 'page' : undefined}
                   >
+                    <span className="mono" style={{ opacity: 0.65, marginRight: 6, fontSize: 11 }}>
+                      {item.code}
+                    </span>
                     {item.label}
                   </Link>
                 );
@@ -109,6 +146,24 @@ export default function SiteShell({ children }) {
             </nav>
 
             <div className="gm-controls">
+              <button
+                type="button"
+                className="ctrl-btn"
+                onClick={replaySplash}
+                aria-label="Replay intro loader"
+                title="Replay intro loader"
+              >
+                <RotateCcw size={14} strokeWidth={1.5} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="ctrl-btn"
+                onClick={() => setJumpOpen(true)}
+                aria-label="Open quick jump search (Ctrl+K)"
+                title="Quick jump (Ctrl+K)"
+              >
+                <Search size={14} strokeWidth={1.5} aria-hidden="true" />
+              </button>
               <button
                 type="button"
                 className="ctrl-btn on"
@@ -138,6 +193,16 @@ export default function SiteShell({ children }) {
           </div>
         </footer>
       </div>
+
+      <CommandJump
+        isOpen={jumpOpen}
+        onClose={() => setJumpOpen(false)}
+        onNavigate={(href) => router.push(href)}
+      />
+
+      {showSplash && (
+        <CodSplashLoader soundOn={soundOn} onComplete={dismissSplash} />
+      )}
     </MotionConfig>
   );
 }

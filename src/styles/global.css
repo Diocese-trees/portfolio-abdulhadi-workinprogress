@@ -1068,6 +1068,88 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   .door-abstract-svg, .visa-tilt-wrap, .visa-card { transition: none !important; transform: none; }
 }
 
+/* ===== Digital Business Card Hero + 3D Depth Grid ===== */
+.hero-card-stage {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 32px;
+  border: 1px solid var(--dc-border);
+  border-radius: var(--dc-radius);
+}
+.hero-depth-grid {
+  position: absolute;
+  inset: -20% -20% -60% -20%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.28;
+  background-image:
+    linear-gradient(var(--dc-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--dc-border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(760px) rotateX(60deg);
+  transform-origin: center top;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 45%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 45%, transparent 100%);
+}
+.hero-card-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 16px;
+  max-width: 760px;
+}
+.hero-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+}
+.hero-card-title {
+  font-family: var(--dc-font-serif);
+  font-size: clamp(28px, 4.4vw, 48px);
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--dc-text);
+}
+.hero-card-sub {
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 60ch;
+}
+.hero-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.hero-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+}
+.hero-text-link {
+  font-family: var(--dc-font-mono);
+  font-size: 13px;
+  color: var(--dc-muted);
+  padding: 8px 4px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hero-text-link:hover,
+.hero-text-link:focus-visible {
+  color: var(--dc-text);
+}
+@media (max-width: 640px) {
+  .hero-card-stage { padding: 28px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-depth-grid { transform: none; opacity: 0.14; }
+}
+
 @media print {
   .no-print { display: none !important; }
   body { background: #FFFFFF !important; color: #000000 !important; }

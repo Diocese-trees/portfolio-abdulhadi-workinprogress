@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FileText, Mail, User, Wrench } from 'lucide-react';
+import { ArrowRight, FileText, Mail, User, Wrench } from 'lucide-react';
 import ShowreelStage from '../components/ShowreelStage.jsx';
 import WebsiteShowcase from '../components/WebsiteShowcase.jsx';
 import CountUpMetric from '../components/CountUpMetric.jsx';
@@ -22,6 +22,33 @@ export default function HomePage() {
 
   return (
     <div className="gm-wrap container">
+      <section aria-label="Digital business card" className="surface-panel hero-card-stage">
+        <div className="hero-depth-grid" aria-hidden="true" />
+        <div className="hero-card-inner">
+          <div className="hero-card-meta">
+            <span className="label">Abdul Hadi Lakhpatwala (Dani) · Karachi, Pakistan</span>
+            <span className="mono muted" style={{ fontSize: 12 }}>Rebuild, Rethink &amp; Rewire</span>
+          </div>
+          <h1 className="hero-card-title">
+            <DecryptedText text="Marketer by design, storyteller by passion" animateOn="view" sequential speed={24} />
+          </h1>
+          <p className="hero-card-sub muted">
+            Content strategy, short-form video, commercial copywriting, and AI-assisted systems built for real results.
+          </p>
+          <div className="hero-card-actions">
+            <Link href="/work" className="ctrl-btn on hero-cta-btn">
+              View work <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
+            </Link>
+            <Link href="/contact" className="ctrl-btn hero-cta-btn">
+              Contact
+            </Link>
+            <Link href="/pdf" className="hero-text-link">
+              Read CV
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <ShowreelStage onOpenCampaign={() => router.push('/work')} theme="crimson" />
 
       <section aria-label="Proof Metrics" className="g4">
