@@ -1,0 +1,12 @@
+# Antigravity Translation Layer - Plain English to Exact Code Actions
+
+| When Abdul Hadi Says... | Exact Engineering Action | Target Files |
+|---|---|---|
+| "Keep exact logo and tab thumbnail" | Do NOT modify `DecipherLogo.jsx`, `brand/brand-kit/*`, or `public/favicon.svg`. Import `<DecipherLogo />` directly. | `SiteShell.jsx`, `GlitchPreloader.jsx` |
+| "Matrix font hosted locally" | Install `@fontsource/orbitron`, `@fontsource/courier-prime`, `@fontsource/share-tech-mono` and import in `src/app/layout.jsx` so `font-src 'self'` CSP passes cleanly. | `package.json`, `src/app/layout.jsx`, `src/styles/tokens.css` |
+| "Loading screen with multiple fonts, glitch, name, decipher logo, heartbeat wavelength, quotes" | Maintain `GlitchPreloader.jsx` cycling font families with RGB glitch ticks, `<DecipherLogo />`, animated SVG heartbeat wavelength, and `PHILOSOPHER_QUOTES` subtitle. | `src/components/GlitchPreloader.jsx`, `src/components/SiteShell.jsx` |
+| "Hero with hook questions, beliefs below, 3D core, psychology word art, logo strips, bottom reel" | Maintain `/` layout: 5 corporate hook tabs -> 4 core beliefs -> `HeroAweStage` (`3D Core` + `Psychology Art`) -> `LogoMarqueeStrips` -> Metrics -> Skills & Philosophy -> 7 Pillars -> Brand Cards -> Audit CTA -> Trophies -> Websites -> Socials -> Bottom Showreel. | `src/app/page.jsx`, `HeroAweStage.jsx`, `LogoMarqueeStrips.jsx` |
+| "Linktree alternative personal landing page" | Standalone mobile-first `/connect` with solid opaque background, 1-tap WhatsApp & Instagram DM, Email + Copy, LinkedIn, GitHub, Facebook, Bluesky, CV, and Ventures. | `src/app/connect/page.jsx` |
+| "Interactive questionnaire like a game with popup questions" | 1-question-at-a-time modal popup on `/framework` using `src/data/audit-quiz.js`: progress bar, A/B/C/D tiles, live score, 3 fixes, and pre-filled WhatsApp handoff. | `src/app/framework/page.jsx`, `src/data/audit-quiz.js` |
+| "Stop rewriting articles / inventing em-dashes" | Treat `writing-entries.js` and `public/docs/` as immutable; enforce zero `\u2014` in `tests/core.test.js`. | `src/data/writing-entries.js`, `tests/core.test.js` |
+| "Prepare ahead of time for shot/edited/produced content" | Drop exported `.webp` / `.mp4` files into `public/assets/media/` matching `src/data/media-slots.js` and `src/data/proof-clips.js`, then flip `ready: true`. | `src/data/media-slots.js`, `src/data/proof-clips.js`, `docs/MEDIA_PIPELINE.md` |

@@ -1,319 +1,331 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
-import { Flame, LayoutGrid, Moon, RotateCcw, Search, Settings, Sparkles, Sun, Volume2, VolumeX } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import {
+  Volume2,
+  VolumeX,
+  Sun,
+  Moon,
+  Flame,
+  Menu,
+  X,
+  Settings,
+  MessageCircle,
+  Mail,
+} from 'lucide-react';
+import { Instagram, Linkedin, Github } from './BrandIcons.jsx';
+import DecipherLogo from './DecipherLogo.jsx';
 import MatrixRain from './MatrixRain.jsx';
-import CommandJump from './CommandJump.jsx';
-import CodSplashLoader from './CodSplashLoader.jsx';
-import CustomCursor from './CustomCursor.jsx';
-import { IDENTITY } from '../data/portfolio-registry.js';
-import { readStorage, writeStorage } from '../utils/security.js';
-import { safeRun } from '../utils/safeInit.js';
+import GlitchPreloader from './GlitchPreloader.jsx';
+import { IDENTITY, INSTANT_DM } from '../data/portfolio-registry.js';
 import { playUiTone } from '../utils/sound.js';
 
 const NAV_LINKS = [
-  { href: '/', code: '01', label: 'Home' },
-  { href: '/work', code: '02', label: 'Work' },
-  { href: '/proof', code: '03', label: 'Proof' },
-  { href: '/writing', code: '04', label: 'Writing' },
-  { href: '/about', code: '05', label: 'About' },
-  { href: '/framework', code: '06', label: 'Framework' },
-  { href: '/pdf', code: '07', label: 'PDF' },
-  { href: '/contact', code: '08', label: 'Contact' },
+  { href: '/', label: 'Home' },
+  { href: '/work', label: 'Work' },
+  { href: '/proof', label: 'Proof' },
+  { href: '/framework', label: 'Framework' },
+  { href: '/writing', label: 'Writing' },
+  { href: '/about', label: 'About' },
+  { href: '/pdf', label: 'CV' },
+  { href: '/connect', label: 'Connect' },
+  { href: '/contact', label: 'Contact' },
 ];
 
-const VALID_THEMES = new Set(['dark', 'crimson', 'light']);
+const THEMES = ['dark', 'crimson', 'light'];
 
 export default function SiteShell({ children }) {
-  const pathname = usePathname() || '/';
-  const router = useRouter();
+  const pathname = usePathname();
   const [theme, setTheme] = useState('dark');
-  const [rainOn, setRainOn] = useState(true);
-  const [rainSpeed, setRainSpeed] = useState(1);
-  const [cursorOn, setCursorOn] = useState(true);
   const [soundOn, setSoundOn] = useState(false);
-  const [jumpOpen, setJumpOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [showSplash, setShowSplash] = useState(false);
-  const [forceReplay, setForceReplay] = useState(false);
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 280, damping: 30, restDelta: 0.001 });
+  const [matrixSpeed, setMatrixSpeed] = useState(1);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    safeRun('init-prefs', () => {
-      const savedTheme = readStorage('ah_theme', 'dark');
-      const nextTheme = VALID_THEMES.has(savedTheme) ? savedTheme : 'dark';
-      setTheme(nextTheme);
-      document.documentElement.setAttribute('data-theme', nextTheme);
+    const savedTheme = window.localStorage.getItem('dc-theme') || 'dark';
+    const savedSpeed = Number(window.localStorage.getItem('dc-matrix-speed') || '1');
+    const savedSound = window.localStorage.getItem('dc-sound') === '1';
+    setTheme(THEMES.includes(savedTheme) ? savedTheme : 'dark');
+    setMatrixSpeed(Number.isFinite(savedSpeed) ? savedSpeed : 1);
+    setSoundOn(savedSound);
 
-      setRainOn(readStorage('ah_rain', true) !== false);
-      const savedSpeed = Number(readStorage('ah_rain_speed', 1));
-      setRainSpeed(Number.isFinite(savedSpeed) && savedSpeed > 0 ? savedSpeed : 1);
-      setCursorOn(readStorage('ah_cursor', true) !== false);
-      setSoundOn(Boolean(readStorage('ah_sound', false)));
+    const onSpeedUpdate = (e) => {
+      const next = Number(e?.detail ?? window.localStorage.getItem('dc-matrix-speed') ?? 1);
+      if (Number.isFinite(next)) setMatrixSpeed(next);
+    };
+    const onThemeUpdate = (e) => {
+      const next = e?.detail;
+      if (THEMES.includes(next)) setTheme(next);
+    };
+    const onSoundUpdate = (e) => {
+      if (typeof e?.detail === 'boolean') setSoundOn(e.detail);
+    };
+    window.addEventListener('dc-matrix-speed-change', onSpeedUpdate);
+    window.addEventListener('dc-theme-change', onThemeUpdate);
+    window.addEventListener('dc-sound-change', onSoundUpdate);
+    return () => {
+      window.removeEventListener('dc-matrix-speed-change', onSpeedUpdate);
+      window.removeEventListener('dc-theme-change', onThemeUpdate);
+      window.removeEventListener('dc-sound-change', onSoundUpdate);
+    };
+  }, []);
 
-      if (typeof window !== 'undefined' && pathname === '/') {
-        const seen = window.sessionStorage.getItem('ah_splash_seen');
-        if (!seen) {
-          setShowSplash(true);
-        }
-      }
-    });
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    window.localStorage.setItem('dc-theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    setMobileOpen(false);
   }, [pathname]);
 
-  useEffect(() => {
-    const onPrefs = (e) => {
-      const d = e.detail || {};
-      if (d.theme && VALID_THEMES.has(d.theme)) setTheme(d.theme);
-      if (typeof d.rainOn === 'boolean') setRainOn(d.rainOn);
-      if (typeof d.rainSpeed === 'number') setRainSpeed(d.rainSpeed);
-      if (typeof d.cursorOn === 'boolean') setCursorOn(d.cursorOn);
-      if (typeof d.soundOn === 'boolean') setSoundOn(d.soundOn);
-      if (d.replaySplash) {
-        setForceReplay(true);
-        setShowSplash(true);
-      }
-    };
-    window.addEventListener('decipher-prefs-change', onPrefs);
-    return () => window.removeEventListener('decipher-prefs-change', onPrefs);
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setJumpOpen((cur) => !cur);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
-  useEffect(() => {
-    if (!soundOn) return undefined;
-    const onDocClick = (e) => {
-      if (e.target?.closest?.('a, button, [role="tab"]')) {
-        playUiTone('click', true);
-      }
-    };
-    document.addEventListener('click', onDocClick, true);
-    return () => document.removeEventListener('click', onDocClick, true);
-  }, [soundOn]);
-
-  const dismissSplash = useCallback(() => {
-    setShowSplash(false);
-    setForceReplay(false);
-    safeRun('save-splash', () => {
-      window.sessionStorage.setItem('ah_splash_seen', '1');
-    });
-  }, []);
-
-  const replaySplash = useCallback(() => {
-    setForceReplay(true);
-    setShowSplash(true);
-  }, []);
-
-  const cycleTheme = useCallback(() => {
-    setTheme((cur) => {
-      const next = cur === 'dark' ? 'crimson' : cur === 'crimson' ? 'light' : 'dark';
-      safeRun('save-theme', () => {
-        document.documentElement.setAttribute('data-theme', next);
-        writeStorage('ah_theme', next);
-      });
-      playUiTone('click', soundOn);
+  const cycleTheme = () => {
+    playUiTone('click', soundOn);
+    setTheme((prev) => {
+      const next = THEMES[(THEMES.indexOf(prev) + 1) % THEMES.length];
+      window.dispatchEvent(new CustomEvent('dc-theme-change', { detail: next }));
       return next;
     });
-  }, [soundOn]);
+  };
 
-  const toggleRain = useCallback(() => {
-    setRainOn((cur) => {
-      const next = !cur;
-      safeRun('save-rain', () => writeStorage('ah_rain', next));
-      playUiTone('click', soundOn);
+  const toggleSound = () => {
+    setSoundOn((prev) => {
+      const next = !prev;
+      window.localStorage.setItem('dc-sound', next ? '1' : '0');
+      window.dispatchEvent(new CustomEvent('dc-sound-change', { detail: next }));
+      if (next) playUiTone('ping', true);
       return next;
     });
-  }, [soundOn]);
+  };
 
-  const toggleSound = useCallback(() => {
-    setSoundOn((cur) => {
-      const next = !cur;
-      safeRun('save-sound', () => writeStorage('ah_sound', next));
-      playUiTone('click', next);
-      return next;
-    });
-  }, []);
-
-  const ThemeIcon = theme === 'dark' ? Moon : theme === 'crimson' ? Flame : Sun;
-  const themeLabel =
-    theme === 'dark' ? 'Matrix Dark' : theme === 'crimson' ? 'White on Red' : 'Clean Light';
+  const isConnectPage = pathname === '/connect';
 
   return (
-    <MotionConfig reducedMotion="user">
-      <CustomCursor enabled={cursorOn} />
-      <motion.div className="scroll-progress-bar no-print" style={{ scaleX }} aria-hidden="true" />
-      <div className="bg-stage no-print" aria-hidden="true">
-        {rainOn && (theme === 'dark' || theme === 'crimson') && (
-          <MatrixRain
-            enabled
-            theme="dark"
-            speed={rainSpeed}
-            color={theme === 'crimson' ? '#FFFFFF' : '#00FF41'}
-          />
-        )}
-        <div className="grid-overlay" />
-      </div>
+    <>
+      <GlitchPreloader soundOn={soundOn} />
+      {!isConnectPage && <MatrixRain speed={matrixSpeed} enabled theme={theme} />}
 
-      <div className="app-shell">
-        <a className="skip" href="#main-content">Skip to content</a>
+      <div className="app-shell" style={{ position: 'relative', zIndex: 1, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+        <a href="#main-content" className="skip">Skip to content</a>
 
-        <header className="site-topbar no-print">
-          <div className="container gm-topbar">
-            <Link href="/" className="gm-brand-group">
-              <span className="brand-dot" aria-hidden="true" />
-              <strong className="mono gm-brand-name">ABDUL HADI</strong>
-              <span className="muted mono gm-role-pill">DECIPHER</span>
+        <header
+          style={{
+            position: 'sticky',
+            top: 0,
+            zIndex: 40,
+            background: 'var(--dc-header-bg)',
+            borderBottom: '1px solid var(--dc-border)',
+            backdropFilter: 'blur(8px)',
+          }}
+        >
+          <div
+            className="container"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '16px',
+              minHeight: '64px',
+            }}
+          >
+            {/* Exact Existing DECIPHER Logo */}
+            <Link
+              href="/"
+              aria-label="DECIPHER Home"
+              onClick={() => playUiTone('click', soundOn)}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}
+            >
+              <DecipherLogo compact />
             </Link>
 
-            <div className="gm-controls">
-              <button
-                type="button"
-                className="taskbar-icon-link"
-                onClick={replaySplash}
-                aria-label="Replay intro loader"
-                title="Replay intro loader"
-              >
-                <RotateCcw size={15} strokeWidth={1.5} aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                className="taskbar-icon-link"
-                onClick={() => setJumpOpen(true)}
-                aria-label="Open quick jump search (Ctrl+K)"
-                title="Quick jump (Ctrl+K)"
-              >
-                <Search size={15} strokeWidth={1.5} aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                className={`taskbar-icon-link${rainOn ? ' is-on' : ''}`}
-                onClick={toggleRain}
-                aria-label="Toggle Matrix rain background"
-                title="Matrix rain background"
-              >
-                <Sparkles size={15} strokeWidth={1.5} aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                className="taskbar-icon-link is-on"
-                onClick={cycleTheme}
-                aria-label={`Switch visual theme (${themeLabel})`}
-                title={`Theme: ${themeLabel}`}
-              >
-                <ThemeIcon size={15} strokeWidth={1.5} aria-hidden="true" />
-              </button>
-              <Link
-                href="/settings"
-                className={`taskbar-icon-link${pathname === '/settings' ? ' is-on' : ''}`}
-                aria-label="Settings"
-                title="Settings"
-              >
-                <Settings size={15} strokeWidth={1.5} aria-hidden="true" />
-              </Link>
-              <button
-                type="button"
-                className={`taskbar-icon-link${soundOn ? ' is-on' : ''}`}
-                onClick={toggleSound}
-                aria-label="Toggle UI Sound"
-                title="UI Sound"
-              >
-                {soundOn ? <Volume2 size={15} strokeWidth={1.5} aria-hidden="true" /> : <VolumeX size={15} strokeWidth={1.5} aria-hidden="true" />}
-              </button>
-            </div>
-          </div>
-        </header>
-
-        <main id="main-content">{children}</main>
-
-        <footer className="footer no-print">
-          <div className="container footer-inner">
-            <span className="muted" style={{ fontSize: 13 }}>
-              {IDENTITY.fullName} · {IDENTITY.location}
-            </span>
-            <Link href="/connect" className="footer-connect-link">
-              Connect
-            </Link>
-          </div>
-        </footer>
-
-        <nav className="win-taskbar no-print" aria-label="Bottom Taskbar Navigation">
-          <div className="container win-taskbar-inner">
-            <div style={{ position: 'relative' }}>
-              <button
-                type="button"
-                className={`win-start-link${menuOpen ? ' is-on' : ''}`}
-                onClick={() => setMenuOpen((o) => !o)}
-                aria-expanded={menuOpen}
-              >
-                <LayoutGrid size={15} strokeWidth={1.5} aria-hidden="true" />
-                <span>Menu</span>
-              </button>
-
-              {menuOpen && (
-                <div className="win-start-menu surface-panel">
-                  {NAV_LINKS.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="win-start-item"
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      <span className="mono muted" style={{ fontSize: 11 }}>{item.code}</span>
-                      <span>{item.label}</span>
-                    </Link>
-                  ))}
-                  <Link href="/connect" className="win-start-item" onClick={() => setMenuOpen(false)}>
-                    <span className="mono muted" style={{ fontSize: 11 }}>09</span>
-                    <span>Connect</span>
-                  </Link>
-                </div>
-              )}
-            </div>
-
-            <div className="win-taskbar-links">
+            <nav aria-label="Primary Navigation" className="dc-desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '18px', flexWrap: 'wrap' }}>
               {NAV_LINKS.map((item) => {
-                const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+                const active = pathname === item.href;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`win-taskbar-link${isActive ? ' is-active' : ''}`}
-                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => playUiTone('click', soundOn)}
+                    style={{
+                      fontFamily: 'var(--dc-font-mono)',
+                      fontSize: '13px',
+                      color: active ? 'var(--dc-accent)' : 'var(--dc-muted)',
+                      borderBottom: active ? '2px solid var(--dc-accent)' : '2px solid transparent',
+                      paddingBlock: '4px',
+                    }}
                   >
-                    <span className="mono" style={{ opacity: 0.55, marginRight: 5, fontSize: 11 }}>
-                      {item.code}
-                    </span>
                     {item.label}
                   </Link>
                 );
               })}
+            </nav>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+              <button
+                type="button"
+                onClick={cycleTheme}
+                aria-label={`Switch theme (current: ${theme})`}
+                title={`Theme: ${theme}`}
+                style={{
+                  padding: '6px 10px',
+                  border: '1px solid var(--dc-border)',
+                  background: 'var(--dc-surface)',
+                  color: 'var(--dc-text)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  fontFamily: 'var(--dc-font-mono)',
+                  fontSize: '12px',
+                }}
+              >
+                {theme === 'dark' ? <Moon size={14} /> : theme === 'crimson' ? <Flame size={14} /> : <Sun size={14} />}
+                <span>{theme.toUpperCase()}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={toggleSound}
+                aria-label={soundOn ? 'Mute UI sounds' : 'Enable UI sounds'}
+                title={soundOn ? 'Sound: On' : 'Sound: Off'}
+                style={{
+                  padding: '6px 8px',
+                  border: '1px solid var(--dc-border)',
+                  background: 'var(--dc-surface)',
+                  color: 'var(--dc-text)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                }}
+              >
+                {soundOn ? <Volume2 size={14} /> : <VolumeX size={14} />}
+              </button>
+
+              <Link
+                href="/settings"
+                onClick={() => playUiTone('click', soundOn)}
+                aria-label="Portfolio Settings"
+                title="Settings (Theme, Matrix Speed & Preloader)"
+                style={{
+                  padding: '6px 8px',
+                  border: `1px solid ${pathname === '/settings' ? 'var(--dc-accent)' : 'var(--dc-border)'}`,
+                  background: 'var(--dc-surface)',
+                  color: pathname === '/settings' ? 'var(--dc-accent)' : 'var(--dc-text)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                }}
+              >
+                <Settings size={14} />
+              </Link>
+
+              <button
+                type="button"
+                className="dc-mobile-menu-btn"
+                onClick={() => setMobileOpen((v) => !v)}
+                aria-label="Toggle navigation menu"
+                style={{
+                  padding: '6px 8px',
+                  border: '1px solid var(--dc-border)',
+                  background: 'var(--dc-surface)',
+                  color: 'var(--dc-text)',
+                  display: 'none',
+                  alignItems: 'center',
+                }}
+              >
+                {mobileOpen ? <X size={16} /> : <Menu size={16} />}
+              </button>
             </div>
           </div>
-        </nav>
+
+          {mobileOpen && (
+            <nav
+              aria-label="Mobile Navigation"
+              style={{
+                borderTop: '1px solid var(--dc-border)',
+                background: 'var(--dc-bg)',
+                padding: '16px 20px',
+                display: 'grid',
+                gap: '12px',
+              }}
+            >
+              {NAV_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => playUiTone('click', soundOn)}
+                  style={{
+                    fontFamily: 'var(--dc-font-mono)',
+                    fontSize: '14px',
+                    color: pathname === item.href ? 'var(--dc-accent)' : 'var(--dc-text)',
+                  }}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <Link
+                href="/settings"
+                onClick={() => playUiTone('click', soundOn)}
+                style={{
+                  fontFamily: 'var(--dc-font-mono)',
+                  fontSize: '14px',
+                  color: pathname === '/settings' ? 'var(--dc-accent)' : 'var(--dc-text)',
+                }}
+              >
+                Settings
+              </Link>
+            </nav>
+          )}
+        </header>
+
+        <main id="main-content" style={{ flex: 1 }}>
+          {children}
+        </main>
+
+        {/* Solid, non-transparent 2027 footer */}
+        <footer
+          style={{
+            position: 'relative',
+            zIndex: 10,
+            backgroundColor: 'var(--dc-footer-bg, #080D0A)',
+            borderTop: '1px solid var(--dc-border)',
+            padding: '22px 0',
+          }}
+        >
+          <div
+            className="container"
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '16px',
+              fontFamily: 'var(--dc-font-mono)',
+              fontSize: '12px',
+              color: 'var(--dc-muted)',
+            }}
+          >
+            <span>© 2027 {IDENTITY.name} · All Rights Reserved</span>
+            <span>MIT License</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+              <a href={INSTANT_DM.whatsapp.url} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp DM">
+                <MessageCircle size={16} />
+              </a>
+              <a href={INSTANT_DM.instagram.url} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                <Instagram size={16} />
+              </a>
+              <a href="https://www.linkedin.com/in/abdulhadi-lakhpatwala/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                <Linkedin size={16} />
+              </a>
+              <a href="https://github.com/Diocese-trees" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <Github size={16} />
+              </a>
+              <a href={INSTANT_DM.email.url} aria-label="Email" title="Email">
+                <Mail size={16} />
+              </a>
+            </div>
+          </div>
+        </footer>
       </div>
-
-      <CommandJump
-        isOpen={jumpOpen}
-        onClose={() => setJumpOpen(false)}
-        onNavigate={(href) => router.push(href)}
-      />
-
-      {showSplash && (
-        <CodSplashLoader forceReplay={forceReplay} onComplete={dismissSplash} />
-      )}
-    </MotionConfig>
+    </>
   );
 }

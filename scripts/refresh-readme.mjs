@@ -23,12 +23,15 @@ function getLatestLockTag() {
 }
 
 function getApiCount() {
-  const apiDir = path.join(ROOT, 'api');
+  const apiDir = path.join(ROOT, 'src', 'app', 'api');
   if (!fs.existsSync(apiDir)) return { count: 0, list: 'none' };
-  const files = fs.readdirSync(apiDir).filter((f) => f.endsWith('.js')).sort();
+  const dirs = fs.readdirSync(apiDir, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && fs.existsSync(path.join(apiDir, d.name, 'route.js')))
+    .map((d) => `/api/${d.name}`)
+    .sort();
   return {
-    count: files.length,
-    list: files.map((f) => `\`api/${f}\``).join(', '),
+    count: dirs.length,
+    list: dirs.map((r) => `\`${r}\``).join(', ') || 'none',
   };
 }
 
@@ -50,9 +53,9 @@ function main() {
     '| :--- | :--- | :--- |',
     `| Ongoing Brand Cards | ${WHEN_DATA.currentProjects.length} | \`src/data/portfolio-registry.js\` |`,
     `| Completed Brand Cards | ${WHEN_DATA.pastProjects.length} | \`src/data/portfolio-registry.js\` |`,
-    `| Achievement Badges | ${WHEN_DATA.achievements.length} | \`src/data/portfolio-registry.js\` |`,
+    `| Achievement Trophies | ${WHEN_DATA.achievements.length} | \`src/data/portfolio-registry.js\` |`,
     `| Target Collaboration Tracks | ${WHEN_DATA.targetBrands.length} | \`src/data/portfolio-registry.js\` |`,
-    `| Serverless Backend Endpoints | ${apiInfo.count} (${apiInfo.list}) | \`api/\` |`,
+    `| App Router API Endpoints | ${apiInfo.count} (${apiInfo.list}) | \`src/app/api/\` |`,
     `| Pending WIP Media Slots | ${pendingSlots} | \`src/data/media-slots.js\` |`,
     `| Latest Lock Tag | \`${lockTag}\` | \`git tag\` |`,
     END_MARKER,

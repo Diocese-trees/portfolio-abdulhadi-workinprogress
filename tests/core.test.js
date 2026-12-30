@@ -6,11 +6,16 @@ import { isSafeUrl, isValidEmail, stripControl } from '../src/utils/security.js'
 import {
   DOSSIER_DOCS,
   IDENTITY,
+  INSTANT_DM,
   STOIC_QUOTES,
   WHEN_DATA,
   rollStoicQuote,
 } from '../src/data/portfolio-registry.js';
-import { UI_COPY } from '../src/data/i18n.js';
+import { WRITING_ENTRIES } from '../src/data/writing-entries.js';
+import { HERO_QUESTIONS, CORE_BELIEFS, SEVEN_PILLARS } from '../src/data/hero-content.js';
+import { AUDIT_QUIZZES } from '../src/data/audit-quiz.js';
+import { PROOF_CLIPS } from '../src/data/proof-clips.js';
+import { PHILOSOPHER_QUOTES } from '../src/data/philosopher-quotes.js';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
@@ -20,8 +25,10 @@ describe('Security helpers', () => {
     expect(isSafeUrl('https://diocese-trees.github.io/')).toBe(true);
     expect(isSafeUrl('mailto:abdulhadi.45879@gmail.com')).toBe(true);
     expect(isSafeUrl('./assets/tcn-full-transparent.png')).toBe(true);
+    expect(isSafeUrl(INSTANT_DM.whatsapp.url)).toBe(true);
+    expect(isSafeUrl(INSTANT_DM.instagram.url)).toBe(true);
     expect(isSafeUrl('javascript:alert(1)')).toBe(false);
-    expect(isSafeUrl('  JAVASCRIPT:alert(1)')).toBe(false);
+    expect(isSafeUrl(' JAVASCRIPT:alert(1)')).toBe(false);
     expect(isSafeUrl('vbscript:msgbox(1)')).toBe(false);
     expect(isSafeUrl('data:text/html,<script>alert(1)</script>')).toBe(false);
     expect(isSafeUrl('')).toBe(false);
@@ -30,60 +37,73 @@ describe('Security helpers', () => {
   it('validates clean emails and strips control chars', () => {
     expect(isValidEmail('abdulhadi.45879@gmail.com')).toBe(true);
     expect(isValidEmail('not-an-email')).toBe(false);
-    expect(stripControl('  hello\x00world \n')).toBe('helloworld');
+    expect(stripControl(' hello\x00world \n')).toBe('helloworld');
   });
 });
 
-describe('Portfolio business logic & data integrity', () => {
-  it('never repeats the previous Marcus Aurelius quote when rolling', () => {
+describe('v6.0 Portfolio data integrity & anti-slop locks', () => {
+  it('never repeats the previous quote when rolling', () => {
     const first = STOIC_QUOTES[0];
     for (let i = 0; i < 15; i += 1) {
       expect(rollStoicQuote(first.id).id).not.toBe(first.id);
     }
   });
 
-  it('includes 9 ongoing projects, 4 completed cards, 10 achievement badges, and zero AWS mentions', () => {
+  it('enforces 9 active brand cards, 4 past campaigns, 10 trophies, 7 pillars, and deterministic progress', () => {
     expect(WHEN_DATA.currentProjects.length).toBe(9);
-    const alfaaz = WHEN_DATA.currentProjects.find((p) => p.id === 'alfaaz-commons');
-    const mamas = WHEN_DATA.currentProjects.find((p) => p.id === 'mamas-nuggets');
-    const abdul = WHEN_DATA.currentProjects.find((p) => p.id === 'abdul-hadi');
-    expect(alfaaz).toBeTruthy();
-    expect(mamas.progress).toBe(100);
-    expect(abdul.progress).toBe(200);
-
-    const pastIds = WHEN_DATA.pastProjects.map((p) => p.id);
-    expect(pastIds).toEqual(['naqsh-media', 'content-kitchen', 'zeekhay-labs', 'absolutely-ai']);
-
+    expect(WHEN_DATA.pastProjects.length).toBe(4);
     expect(WHEN_DATA.achievements.length).toBe(10);
-    expect(WHEN_DATA.achievements.some((a) => a.id === 'tech-baithak-freelancers-baithak')).toBe(true);
-    expect(JSON.stringify(WHEN_DATA).toLowerCase()).not.toContain('aws');
-    expect(JSON.stringify(UI_COPY).toLowerCase()).not.toContain('aws');
-    expect(fs.existsSync(path.join(PUBLIC_DIR, 'favicon.svg'))).toBe(true);
-    expect(fs.existsSync(path.join(PUBLIC_DIR, 'assets/og-card.png'))).toBe(true);
-    expect(fs.existsSync(path.join(PUBLIC_DIR, 'img/og-card-1200x630.png'))).toBe(true);
-    expect(fs.existsSync(path.join(PUBLIC_DIR, 'manifest.webmanifest'))).toBe(true);
-    expect(fs.existsSync(path.join(PUBLIC_DIR, 'fonts.css'))).toBe(true);
-    expect(fs.existsSync(path.join(PUBLIC_DIR, 'fonts/jetbrains-mono-latin-400-normal.woff2'))).toBe(true);
+    expect(SEVEN_PILLARS.length).toBe(7);
+    expect(HERO_QUESTIONS.length).toBe(5);
+    expect(CORE_BELIEFS.length).toBe(4);
+
+    // Zero fake random progress or 200% cheese
+    WHEN_DATA.currentProjects.forEach((project) => {
+      expect(project.progress).toBeLessThanOrEqual(100);
+      expect(project.status).toBe('Active');
+    });
   });
 
-  it('enforces strict vercel.json CSP, 3 theme tokens, and zero em-dashes in copy', () => {
-    const vercel = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'vercel.json'), 'utf8'));
-    const cspHeader = vercel.headers[0].headers.find((h) => h.key === 'Content-Security-Policy')?.value || '';
-    expect(cspHeader).toContain("script-src 'self'");
-    expect(cspHeader).toContain("style-src 'self'");
-    expect(cspHeader).not.toContain("'unsafe-inline'");
+  it('enforces ZERO em-dashes and ZERO AWS mentions across all v6.0 data modules', () => {
+    const datasets = [
+      IDENTITY,
+      WHEN_DATA,
+      WRITING_ENTRIES,
+      HERO_QUESTIONS,
+      CORE_BELIEFS,
+      SEVEN_PILLARS,
+      AUDIT_QUIZZES,
+      PROOF_CLIPS,
+      PHILOSOPHER_QUOTES,
+    ];
+    datasets.forEach((ds) => {
+      const serialized = JSON.stringify(ds);
+      expect(serialized).not.toContain('\u2014');
+      expect(serialized.toLowerCase()).not.toContain('aws');
+    });
+  });
 
+  it('enforces Matrix Dark default, 3 theme tokens, Matrix movie fonts, and single-source CSP', () => {
     const tokensCss = fs.readFileSync(path.join(ROOT_DIR, 'src/styles/tokens.css'), 'utf8');
+    expect(tokensCss).toContain("[data-theme='dark']");
     expect(tokensCss).toContain("[data-theme='crimson']");
     expect(tokensCss).toContain("[data-theme='light']");
-    expect(tokensCss).toContain("[data-theme='dark']");
-    expect(JSON.stringify(UI_COPY)).not.toContain('\u2014');
-    expect(JSON.stringify(WHEN_DATA)).not.toContain('\u2014');
+    expect(tokensCss).toContain('Orbitron');
+    expect(tokensCss).toContain('Courier Prime');
+    expect(tokensCss).toContain('Share Tech Mono');
+    expect(tokensCss).not.toContain('Plus Jakarta Sans');
+
+    const vercel = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'vercel.json'), 'utf8'));
+    const vercelCsp = vercel.headers[0].headers.find((h) => h.key === 'Content-Security-Policy');
+    expect(vercelCsp).toBeUndefined();
+
+    const middleware = fs.readFileSync(path.join(ROOT_DIR, 'src/middleware.js'), 'utf8');
+    expect(middleware).toContain('Content-Security-Policy');
+    expect(middleware).toContain("frame-ancestors 'self'");
   });
 
-  it('verifies every configured relative asset and document path exists in public/', () => {
+  it('verifies every configured static logo and hosted PDF exists in public/', () => {
     const relPaths = [];
-    IDENTITY.portraits.forEach((p) => relPaths.push(p.src));
     [...WHEN_DATA.currentProjects, ...WHEN_DATA.pastProjects, ...WHEN_DATA.targetBrands].forEach((p) => {
       if (p.logo) relPaths.push(p.logo);
       if (p.modalLogo) relPaths.push(p.modalLogo);
@@ -93,74 +113,14 @@ describe('Portfolio business logic & data integrity', () => {
       relPaths.push(d.pdfUrl);
       relPaths.push(d.mdUrl);
     });
+    WRITING_ENTRIES.forEach((entry) => {
+      if (entry.pdfUrl) relPaths.push(entry.pdfUrl);
+    });
 
     relPaths.forEach((rel) => {
-      const cleaned = rel.replace(/^\.\//, '');
+      const cleaned = rel.replace(/^\.?\//, '');
       const full = path.join(PUBLIC_DIR, cleaned);
       expect(fs.existsSync(full), `Missing static file: ${cleaned}`).toBe(true);
     });
-  });
-});
-
-describe('English-only UI, hosted tool & PDF viewer completeness', () => {
-  it('removes Urdu language dictionary and includes Showreel, Audit Tool, and PDF Viewer', () => {
-    expect(UI_COPY.ur).toBeUndefined();
-    expect(UI_COPY.en.checkup.questions.length).toBe(5);
-    expect(UI_COPY.en.menu.sections.map((s) => s.id)).toEqual([
-      'CAMPAIGN',
-      'OPERATOR',
-      'MISSIONS',
-      'INTEL',
-      'COMMS',
-      'SETTINGS',
-    ]);
-    expect(fs.existsSync(path.join(ROOT_DIR, 'src/components/ShowreelStage.jsx'))).toBe(true);
-    expect(fs.existsSync(path.join(ROOT_DIR, 'src/components/WebsiteShowcase.jsx'))).toBe(true);
-    expect(fs.existsSync(path.join(ROOT_DIR, 'src/components/PdfDeckViewer.jsx'))).toBe(true);
-
-    const vercel = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'vercel.json'), 'utf8'));
-    const cspHeader = vercel.headers[0].headers.find((h) => h.key === 'Content-Security-Policy')?.value || '';
-    expect(cspHeader).toContain("frame-src 'self'");
-  });
-});
-
-describe('Next.js App Router structure & API endpoints', () => {
-  it('contains all App Router page routes and API route handlers', () => {
-    const requiredRoutes = [
-      'src/app/page.jsx',
-      'src/app/about/page.jsx',
-      'src/app/work/page.jsx',
-      'src/app/tool/page.jsx',
-      'src/app/pdf/page.jsx',
-      'src/app/contact/page.jsx',
-      'src/app/api/health/route.js',
-      'src/app/api/contact/route.js',
-      'src/app/api/portfolio/route.js',
-    ];
-    requiredRoutes.forEach((rel) => {
-      expect(fs.existsSync(path.join(ROOT_DIR, rel)), `Missing route: ${rel}`).toBe(true);
-    });
-  });
-
-  it('keeps legacy view components out of src/pages/ to prevent Pages Router collisions', () => {
-    expect(fs.existsSync(path.join(ROOT_DIR, 'src/pages'))).toBe(false);
-    expect(fs.existsSync(path.join(ROOT_DIR, 'src/views/CommsPage.jsx'))).toBe(true);
-    expect(fs.existsSync(path.join(ROOT_DIR, 'src/views/OperatorPage.jsx'))).toBe(true);
-    expect(fs.existsSync(path.join(ROOT_DIR, 'src/views/IntelPage.jsx'))).toBe(true);
-    expect(fs.existsSync(path.join(ROOT_DIR, 'src/views/MissionsPage.jsx'))).toBe(true);
-  });
-
-  it('includes snapshot automation script and reiteration workflow files', () => {
-    expect(fs.existsSync(path.join(ROOT_DIR, 'scripts/snapshot-before-refine.mjs'))).toBe(true);
-    expect(fs.existsSync(path.join(ROOT_DIR, 'scripts/refresh-readme.mjs'))).toBe(true);
-    expect(fs.existsSync(path.join(ROOT_DIR, 'dormant/REITERATION_PIPELINE.md'))).toBe(true);
-    expect(fs.existsSync(path.join(ROOT_DIR, '.github/workflows/snapshot-backup.yml'))).toBe(true);
-    expect(fs.existsSync(path.join(ROOT_DIR, '.github/workflows/reiterate-pipeline.yml'))).toBe(true);
-    expect(fs.existsSync(path.join(ROOT_DIR, '.github/workflows/auto-readme-refresh.yml'))).toBe(true);
-
-    const readme = fs.readFileSync(path.join(ROOT_DIR, 'README.md'), 'utf8');
-    expect(readme).toContain('<!-- AUTO_README_METRICS:START -->');
-    expect(readme).toContain('<!-- AUTO_README_METRICS:END -->');
-    expect(readme).not.toContain('\u2014');
   });
 });

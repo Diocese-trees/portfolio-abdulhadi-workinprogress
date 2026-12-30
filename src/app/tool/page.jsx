@@ -1,5 +1,5 @@
-import FrameworkPage from '../framework/page.jsx';
+import { redirect } from 'next/navigation';
 
-export default function ToolRedirectPage() {
-  return <FrameworkPage />;
+export default function LegacyToolRedirectPage() {
+  redirect('/framework');
 }

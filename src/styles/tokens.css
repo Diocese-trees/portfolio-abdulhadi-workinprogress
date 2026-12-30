@@ -1,5 +1,39 @@
-/* DECIPHER DESIGN TOKENS: WHITE-ON-RED SIGNATURE + MATRIX DARK + LIGHT MINIMAL */
+/* DECIPHER DESIGN TOKENS v6.0
+ * Default Theme: Matrix Dark (#050806 / #00FF41)
+ * Typography: Self-hosted Matrix Movie Stack via @fontsource imports in src/app/layout.jsx
+ *   - Display: Orbitron
+ *   - Body:    Courier Prime
+ *   - Mono:    Share Tech Mono
+ */
+
 :root,
+[data-theme='dark'] {
+  --dc-bg: #050806;
+  --dc-surface: #0A120D;
+  --dc-surface-2: #111F16;
+  --dc-text: #F8FAFC;
+  --dc-muted: #A7B8AE;
+  --dc-accent: #00FF41;
+  --dc-emerald: #00FF41;
+  --dc-accent-ink: #050806;
+  --dc-red: #FF4D4D;
+  --dc-strike-red: #FF1E38;
+  --dc-border: rgba(248, 250, 252, 0.14);
+  --dc-border-strong: rgba(0, 255, 65, 0.55);
+  --dc-header-bg: rgba(5, 8, 6, 0.94);
+  --dc-footer-bg: #080D0A;
+  --dc-drawer-bg: #050806;
+  --dc-grid-line: rgba(248, 250, 252, 0.04);
+  --dc-radius: 2px;
+  --dc-radius-sm: 2px;
+  --dc-font-display: 'Orbitron', 'Share Tech Mono', monospace;
+  --dc-font-sans: 'Courier Prime', 'Courier New', monospace;
+  --dc-font-mono: 'Share Tech Mono', 'Courier Prime', ui-monospace, monospace;
+  --dc-font-serif: 'Courier Prime', monospace;
+  --dc-container-max: 1200px;
+  --dc-ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 [data-theme='crimson'] {
   --dc-bg: #6B0B14;
   --dc-surface: #82101B;
@@ -14,15 +48,11 @@
   --dc-border: rgba(255, 255, 255, 0.34);
   --dc-border-strong: #FFFFFF;
   --dc-header-bg: #58070F;
+  --dc-footer-bg: #58070F;
   --dc-drawer-bg: #6B0B14;
   --dc-grid-line: rgba(255, 255, 255, 0.08);
   --dc-radius: 4px;
   --dc-radius-sm: 2px;
-  --dc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --dc-font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --dc-font-serif: 'Spectral', Georgia, 'Times New Roman', serif;
-  --dc-container-max: 1200px;
-  --dc-ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 [data-theme='light'] {
@@ -39,36 +69,15 @@
   --dc-border: #D1D5DB;
   --dc-border-strong: #6B7280;
   --dc-header-bg: #FFFFFF;
+  --dc-footer-bg: #F6F7F6;
   --dc-drawer-bg: #FFFFFF;
   --dc-grid-line: rgba(0, 0, 0, 0.04);
   --dc-radius: 6px;
   --dc-radius-sm: 4px;
 }
 
-[data-theme='dark'] {
-  --dc-bg: #050806;
-  --dc-surface: #0A120D;
-  --dc-surface-2: #111F16;
-  --dc-text: #F8FAFC;
-  --dc-muted: #A7B8AE;
-  --dc-accent: #00FF41;
-  --dc-emerald: #00FF41;
-  --dc-accent-ink: #050806;
-  --dc-red: #FF4D4D;
-  --dc-strike-red: #FF1E38;
-  --dc-border: rgba(248, 250, 252, 0.14);
-  --dc-border-strong: rgba(0, 255, 65, 0.55);
-  --dc-header-bg: #050806;
-  --dc-drawer-bg: #050806;
-  --dc-grid-line: rgba(248, 250, 252, 0.04);
-  --dc-radius: 0px;
-  --dc-radius-sm: 0px;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  *:not(.dc-heartbeat-line):not(.dc-marquee-left):not(.dc-marquee-right):not(.dc-glitch-active) {
     transition-duration: 0.01ms !important;
   }
 }

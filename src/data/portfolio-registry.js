@@ -1,27 +1,51 @@
 // Single Source of Truth for Abdul Hadi Lakhpatwala (Dani)
-// Written in clear, simple English so anyone can read it in seconds.
+// v6.0 Cleaned Registry: deterministic real statuses, synced 60,000+ metrics, instant DM links wired, zero em-dashes.
 
 export const CONTACT_CONFIG = {
   provider: 'web3forms',
-  web3formsAccessKey: '',
-  formspreeEndpoint: '',
+  // Set NEXT_PUBLIC_WEB3FORMS_KEY or WEB3FORMS_ACCESS_KEY in your host env vars
+  web3formsAccessKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '',
+  formspreeEndpoint: process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || '',
+};
+
+export const INSTANT_DM = {
+  whatsapp: {
+    label: 'WhatsApp DM',
+    number: '+92 320 0283269',
+    url: 'https://wa.me/923200283269?text=Hi%20Abdul%20Hadi%2C%20I%20saw%20your%20portfolio%20and%20wanted%20to%20connect.',
+  },
+  instagram: {
+    label: 'Instagram DM',
+    handle: '@diocese.trees',
+    url: 'https://www.instagram.com/diocese.trees/',
+  },
+  email: {
+    label: 'Email Direct',
+    address: 'abdulhadi.45879@gmail.com',
+    url: 'mailto:abdulhadi.45879@gmail.com?subject=Project%20Inquiry%20via%20DECIPHER',
+  },
 };
 
 export const IDENTITY = {
   name: 'Abdul Hadi',
   fullName: 'Abdul Hadi Lakhpatwala',
   alias: 'Dani',
-  designation: 'Marketer',
+  designation: 'Content Strategist & Marketer',
+  era: '2026 - 2027',
   location: 'Karachi, Sindh, Pakistan',
   coordinates: '24.8607° N, 67.0011° E',
   languages: ['English', 'Urdu'],
   email: 'abdulhadi.45879@gmail.com',
+  whatsapp: '+92 320 0283269',
   portraits: [],
   socials: [
-    { label: 'WEBSITE', handle: 'diocese-trees.github.io', url: 'https://diocese-trees.github.io/discreet/' },
-    { label: 'LINKEDIN', handle: 'in/abdulhadi-lakhpatwala', url: 'https://www.linkedin.com/in/abdulhadi-lakhpatwala/' },
-    { label: 'GITHUB', handle: 'Diocese-trees', url: 'https://github.com/Diocese-trees' },
+    { label: 'WHATSAPP', handle: '+92 320 0283269', url: INSTANT_DM.whatsapp.url },
     { label: 'INSTAGRAM', handle: '@diocese.trees', url: 'https://www.instagram.com/diocese.trees/' },
+    { label: 'LINKEDIN', handle: 'in/abdulhadi-lakhpatwala', url: 'https://www.linkedin.com/in/abdulhadi-lakhpatwala/' },
+    { label: 'GITHUB', handle: 'Diocese-trees', url: 'https://github.com/Diocese-trees/' },
+    { label: 'FACEBOOK', handle: 'Diocese.Trees', url: 'https://www.facebook.com/Diocese.Trees/' },
+    { label: 'BLUESKY', handle: '@diocese-trees.bsky.social', url: 'https://bsky.app/profile/diocese-trees.bsky.social' },
+    { label: 'WEBSITE', handle: 'abdul-hadi-lakhpatwala.vercel.app', url: 'https://abdul-hadi-lakhpatwala.vercel.app/' },
   ],
   proofMetrics: [
     { value: '3+ Years', label: 'Diverse Experience' },
@@ -33,7 +57,7 @@ export const IDENTITY = {
     style: 'Remote or in-person, depending on what the job needs',
     messageRule: 'Add a clear subject line when you message me on Slack or WhatsApp',
     meetingRule: 'Send a short agenda before any call so we do not waste time',
-    bestHoursPKT: ['3:00 PM – 12:00 AM PKT', '10:00 PM – 3:00 AM PKT'],
+    bestHoursPKT: ['3:00 PM - 12:00 AM PKT', '10:00 PM - 3:00 AM PKT'],
   },
 };
 
@@ -43,11 +67,6 @@ export const STOIC_QUOTES = [
   { id: 'q3', theme: 'CONFIDENCE', text: 'You have power over your mind - not outside events. Realize this, and you will find strength.', cite: 'Marcus Aurelius · Meditations' },
   { id: 'q4', theme: 'BRAND PRESENCE', text: 'Waste no more time arguing about what a good man should be. Be one.', cite: 'Marcus Aurelius · Meditations 10.16' },
   { id: 'q5', theme: 'STAYING TRUE TO WORD', text: 'If it is not right, do not do it; if it is not true, do not say it.', cite: 'Marcus Aurelius · Meditations 12.17' },
-  { id: 'q6', theme: 'COMMITMENT', text: 'Concentrate every minute like a Roman - on doing what is in front of you with precise and genuine seriousness.', cite: 'Marcus Aurelius · Meditations 2.5' },
-  { id: 'q7', theme: 'KINSHIP', text: 'We were made to work together, like feet, hands, and eyes, like the two rows of teeth, upper and lower.', cite: 'Marcus Aurelius · Meditations 2.1' },
-  { id: 'q8', theme: 'STRATEGY', text: 'Look well into thyself; there is a source of strength which will always spring up if thou wilt always look.', cite: 'Marcus Aurelius · Meditations 7.59' },
-  { id: 'q9', theme: 'CONFIDENCE', text: 'Nothing happens to any man that he is not formed by nature to bear.', cite: 'Marcus Aurelius · Meditations 5.18' },
-  { id: 'q10', theme: 'DISCIPLINE', text: 'Objective judgment, now, at this very moment. Unselfish action, now, at this very moment.', cite: 'Marcus Aurelius · Meditations 9.6' },
 ];
 
 export function rollStoicQuote(prevId) {
@@ -59,18 +78,17 @@ export const WHO_DATA = {
   bioLines: [
     'I am a marketer who starts every project with clear writing.',
     'For the past three years, I have helped brands grow through honest copy, short-form video, and real-world events.',
-    'I have worked with agencies, startups, and teams of 30+ people in Karachi and online.',
+    'I have worked with agencies, startups, and teams of 5 to 50 people in Karachi and online.',
   ],
   credentials: [
-    'BBA in Marketing · FUUAST Karachi (2023–2027)',
-    '31,000+ organic views across personal brands and short videos',
+    'BBA in Marketing · FUUAST Karachi (2023 - 2027)',
+    '60,000+ real organic views across founder brands and short videos',
+    '2,000+ youth impacted across Karachi events and communities',
     '1st Place · 2025 HVP Inter-University Viral Reel Contest (HWIT)',
     'Award-nominated 60-second AI short film · Absolutely AI (Brisbane)',
     'Google AI & Prompting Essentials · DigiSkills BI & Marketing',
   ],
 };
-
-const randomPct = () => 38 + Math.floor(Math.random() * 59);
 
 export const WHEN_DATA = {
   currentProjects: [
@@ -78,8 +96,9 @@ export const WHEN_DATA = {
       id: 'brandvegen',
       name: 'Brandvegen (Advegen)',
       role: 'Content Strategist & Partnerships',
-      period: 'Oct 2026 – Now',
-      progress: randomPct(),
+      period: 'Oct 2026 - Now',
+      status: 'Active',
+      progress: 100,
       brandColor: '#381652',
       brandSecondary: '#43225E',
       brandAccent: '#C1A4D2',
@@ -108,7 +127,8 @@ export const WHEN_DATA = {
       name: 'Emplowise',
       role: 'Co-Founder',
       period: 'Ongoing',
-      progress: randomPct(),
+      status: 'Active',
+      progress: 100,
       brandColor: '#081B3E',
       brandSecondary: '#009B65',
       brandAccent: '#5EEAD4',
@@ -137,7 +157,8 @@ export const WHEN_DATA = {
       name: 'Emplowstart',
       role: 'Co-Founder · Free Career Course',
       period: 'Ongoing',
-      progress: randomPct(),
+      status: 'Active',
+      progress: 100,
       brandColor: '#0A3A40',
       brandSecondary: '#081B3E',
       brandAccent: '#5EEAD4',
@@ -165,8 +186,9 @@ export const WHEN_DATA = {
       id: 'tcn',
       name: 'The Creative Nexus',
       role: 'Founding Member · Growth Lead',
-      period: 'Oct 2026 – Now',
-      progress: randomPct(),
+      period: 'Oct 2026 - Now',
+      status: 'Active',
+      progress: 100,
       brandColor: '#102849',
       brandSecondary: '#0B192C',
       brandAccent: '#D4AF37',
@@ -192,9 +214,10 @@ export const WHEN_DATA = {
     {
       id: 'elite',
       name: 'ELITE',
-      role: 'TCN Leadership Group',
+      role: 'Director & Original Founder',
       period: 'Ongoing',
-      progress: randomPct(),
+      status: 'Active',
+      progress: 100,
       brandColor: '#1E4E5F',
       brandSecondary: '#111318',
       brandAccent: '#C89B3C',
@@ -210,7 +233,7 @@ export const WHEN_DATA = {
         { name: 'Obsidian Ego', hex: '#111318' },
         { name: 'Alabaster Self', hex: '#F6F4EF' },
       ],
-      brandRules: 'Use the standalone E monogram below 110px width and the full wordmark on Teal Tether (#1E4E5F) when wider. Keep Sovereign Gold under 5% and never use it for small text on light backgrounds. No shadows, glows, or gradients.',
+      brandRules: 'Use the standalone E monogram below 110px width and the full wordmark on Teal Tether (#1E4E5F) when wider. Keep Sovereign Gold under 5% and never use it for small text on light backgrounds.',
       url: 'https://diocese-trees.github.io/the-creative-nexus/elite.html',
       summary: 'Transmorphing Minds into Self · the leadership and speaking wing inside The Creative Nexus. Networking comes first.',
       details: [
@@ -222,8 +245,9 @@ export const WHEN_DATA = {
       id: 'abdul-hadi',
       name: 'Abdul Hadi',
       role: 'Personal Work & Audits',
-      period: '2024 – Now',
-      progress: 200,
+      period: '2024 - Now',
+      status: 'Active',
+      progress: 100,
       brandColor: '#050806',
       brandSecondary: '#064E3B',
       brandAccent: '#00FF41',
@@ -236,16 +260,17 @@ export const WHEN_DATA = {
       brandRules: 'Industrial Decipher style: sharp geometry, deep obsidian ground, Signal Green (#00FF41) highlights.',
       summary: 'My own marketing work: helping brands fix their social media, write better copy, and run 48-hour audits.',
       details: [
-        '31,000+ real organic views built across founder accounts and short videos.',
-        '700+ event signups brought in through clear posts and on-ground teamwork.',
+        '60,000+ real organic views built across founder accounts and short videos.',
+        '2,000+ youth impacted through clear posts and on-ground teamwork.',
       ],
     },
     {
       id: 'discreet',
       name: 'DISCREET',
-      role: 'Flagship Project',
+      role: 'Master of Gray · Flagship Project',
       period: 'Ongoing',
-      progress: randomPct(),
+      status: 'Active',
+      progress: 100,
       brandColor: '#111111',
       brandSecondary: '#18181B',
       brandAccent: '#E4E4E7',
@@ -273,7 +298,8 @@ export const WHEN_DATA = {
       name: 'Alfaaz Commons',
       role: 'Creative & Writing Collective',
       period: 'Ongoing',
-      progress: randomPct(),
+      status: 'Active',
+      progress: 100,
       brandColor: '#113326',
       brandSecondary: '#1B4D3E',
       brandAccent: '#E08E55',
@@ -300,6 +326,7 @@ export const WHEN_DATA = {
       name: "Mama's Nuggets",
       role: 'Brand Activation Partner',
       period: 'Ongoing',
+      status: 'Active',
       progress: 100,
       brandColor: '#7F1D1D',
       brandSecondary: '#3B160E',
@@ -329,7 +356,7 @@ export const WHEN_DATA = {
       id: 'naqsh-media',
       name: 'Naqsh Media',
       role: 'Content Strategist',
-      period: 'Jul 2026 – Present',
+      period: 'Jul 2026 - Present',
       brandColor: '#312E81',
       brandAccent: '#818CF8',
       summary: 'Built 20,000+ real organic views for a founder personal brand through daily copy and short scripts.',
@@ -342,7 +369,7 @@ export const WHEN_DATA = {
       id: 'content-kitchen',
       name: 'Content Kitchen',
       role: 'Social Media Strategist',
-      period: 'Jul – Aug 2026',
+      period: 'Jul - Aug 2026',
       brandColor: '#7C2D12',
       brandAccent: '#FB923C',
       summary: 'Took a brand-new social channel from zero to 11,000+ organic views with zero ad spend.',
@@ -355,7 +382,7 @@ export const WHEN_DATA = {
       id: 'zeekhay-labs',
       name: 'Zeekhay Labs',
       role: 'Project Manager Intern',
-      period: 'Sep – Oct 2026',
+      period: 'Sep - Oct 2026',
       brandColor: '#0F3F3C',
       brandAccent: '#2DD4BF',
       tagline: 'Remote agency ops, content strategy & creator rollout.',
@@ -369,7 +396,7 @@ export const WHEN_DATA = {
       id: 'absolutely-ai',
       name: 'Absolutely AI (Brisbane)',
       role: 'Remote AI Video Intern',
-      period: 'May – Jun 2025',
+      period: 'May - Jun 2025',
       brandColor: '#831843',
       brandAccent: '#F472B6',
       summary: 'Made an award-nominated 60-second AI short film with mentor Jamie van Leeuwen.',
@@ -384,7 +411,7 @@ export const WHEN_DATA = {
       id: 'nya-fuuast',
       name: 'NYA FUUAST',
       role: 'Deputy General Secretary · Campus Lead',
-      period: '2025 – 2026',
+      period: '2025 - 2026',
       category: 'campus',
       tier: 'LEADERSHIP MEDAL',
       stat: 'FUUAST Chapter',
@@ -402,7 +429,7 @@ export const WHEN_DATA = {
       id: 'plf',
       name: 'PLF (Pakistan Legal Forum)',
       role: 'Ambassador Lead · Networking',
-      period: '2025 – 2026',
+      period: '2025 - 2026',
       category: 'events',
       tier: 'NATIONAL OPS',
       stat: '30+ Ambassadors',
@@ -438,7 +465,7 @@ export const WHEN_DATA = {
       id: 'nexora',
       name: 'Nexora',
       role: 'Core Team & Volunteer Lead',
-      period: 'Jun – Nov 2026',
+      period: 'Jun - Nov 2026',
       category: 'events',
       tier: 'ARENA OPS TROPHY',
       stat: '8 Karachi Venues',
@@ -446,7 +473,7 @@ export const WHEN_DATA = {
       brandAccent: '#C084FC',
       badgeAsset: '',
       expectedAsset: 'public/assets/badges/nexora.png',
-      summary: 'Ran live esports tournaments across 8 Karachi LAN venues (including IoBM), leading 10–30+ volunteers and 20+ creators.',
+      summary: 'Ran live esports tournaments across 8 Karachi LAN venues (including IoBM), leading 10-30+ volunteers and 20+ creators.',
       details: [
         'Owned match brackets, setup flow, crowd management, and 5 external vendor schedules.',
         'Partnered with 20+ gaming & campus creators to drive tournament visibility.',
@@ -477,22 +504,22 @@ export const WHEN_DATA = {
       period: 'Completed',
       category: 'marketing',
       tier: 'PARTNER BADGE',
-      stat: 'Badge Unlocked',
+      stat: 'Completed',
       brandColor: '#1E293B',
       brandAccent: '#38BDF8',
       badgeAsset: '',
       expectedAsset: 'public/assets/badges/optisphere-networks.png',
-      summary: 'Completed campaign and collaboration milestone with Optisphere Networks (badge artwork and detailed summary slot ready).',
+      summary: 'Completed campaign and collaboration milestone with Optisphere Networks.',
       details: [
-        'Trophy badge unlocked under Completed Projects.',
-        'Placeholder slot ready to attach your exact Optisphere Networks emblem and campaign notes.',
+        'Campaign partnership completed.',
+        'Ready for official Optisphere Networks emblem and campaign notes.',
       ],
     },
     {
       id: 'cega-pakistan',
       name: 'CEGA Pakistan',
       role: 'Creative & Event Campaign',
-      period: 'Completed · Animation Frame',
+      period: 'Oct 2026 · Animation Frame',
       category: 'marketing',
       tier: 'CREATIVE BADGE',
       stat: 'Animation Frame',
@@ -503,14 +530,14 @@ export const WHEN_DATA = {
       summary: 'Online community campaign and creative coordination supporting CEGA Animation Frame initiatives.',
       details: [
         'Built digital visibility alongside The Creative Nexus creator network.',
-        'Badge slot ready for your official CEGA Pakistan emblem and project notes.',
+        'Ready for official CEGA Pakistan emblem and project notes.',
       ],
     },
     {
       id: 'hiwt',
       name: 'Help International Welfare Trust',
       role: 'Event Lead · Reel Contest Winner',
-      period: 'Jan 2025 – 2026',
+      period: 'Jan 2025 - 2026',
       category: 'marketing',
       tier: '1ST PLACE TROPHY',
       stat: '1st Place HVP 25',
@@ -528,7 +555,7 @@ export const WHEN_DATA = {
       id: 'fuuast',
       name: 'Federal Urdu University of Arts, Sciences & Technology',
       role: 'BBA Marketing · Campus Operations',
-      period: '2023 – 2027 · Karachi',
+      period: '2023 - 2027 · Karachi',
       category: 'campus',
       tier: 'CAMPUS SHIELD',
       stat: '16+ Ambassadors',
@@ -554,7 +581,7 @@ export const WHEN_DATA = {
       brandAccent: '#FCA5A5',
       badgeAsset: '',
       expectedAsset: 'public/assets/badges/karachi-sports-society.png',
-      summary: "Sports community coordination and student athletics outreach with Karachi's Sports Society (badge emblem slot ready).",
+      summary: "Sports community coordination and student athletics outreach with Karachi's Sports Society.",
       details: [
         'Built grassroots sports coordination and student participation on the ground.',
         'Ready for official Karachi Sports Society badge art and tournament notes.',
@@ -628,18 +655,18 @@ export const DOSSIER_DOCS = {
     {
       id: 'social-media-strategist',
       title: 'Social Media Strategist',
-      focus: '31,000+ organic views, content plans & short videos',
+      focus: '60,000+ organic views, content plans & short videos',
       pdfUrl: '/docs/Social_Media_Strategist_Resume_Abdul_Hadi.pdf',
       mdUrl: '/docs/Social_Media_Strategist_Resume_Abdul_Hadi.md',
       mdPreview: `# Abdul Hadi · Social Media Strategist
 Karachi, PK | abdulhadi.45879@gmail.com | linkedin.com/in/abdulhadi-lakhpatwala
 
 ## Summary
-3+ years turning brand stories into social posts and short videos across LinkedIn, Instagram, TikTok, and YouTube (31,000+ views, 700+ event signups).
+3+ years turning brand stories into social posts and short videos across LinkedIn, Instagram, TikTok, and YouTube (60,000+ views, 2,000+ youth impacted).
 
 ## Experience
-- Advegen / Brandvegen · Content Strategist (Oct 2026 – Now)
-- Naqsh Media · Content Strategist (Jul 2026 – Now) · 20K+ founder brand views
+- Advegen / Brandvegen · Content Strategist (Oct 2026 - Now)
+- Naqsh Media · Content Strategist (Jul 2026 - Now) · 20K+ founder brand views
 - Content Kitchen · Social Media Strategist · 11K+ short-video views`,
     },
     {
@@ -749,13 +776,13 @@ export const CONTENT_PILLARS = [
   {
     id: 'pillar-video',
     title: 'Short-Form Video & Storytelling',
-    metric: '31,000+ Views · 1st Place Reel',
+    metric: '60,000+ Views · 1st Place Reel',
     summary: 'Three-second video hooks and visual storytelling built to hold viewer attention without ad spend.',
   },
   {
     id: 'pillar-events',
     title: 'Live Events & Community Growth',
-    metric: '700+ Signups · 30+ Teams Led',
+    metric: '2,000+ Youth · 5 - 50 Teams Led',
     summary: 'Turning online creator momentum into full campus auditoriums, workshops, and B2B meetings.',
   },
 ];
@@ -768,7 +795,7 @@ export const LIVE_WEBSITES = [
     domainLabel: 'diocese-trees.github.io/Emplowise-Website-Phase-I',
     url: 'https://diocese-trees.github.io/Emplowise-Website-Phase-I/',
     slotId: 'SITE_EMPLOWISE_THUMB',
-    expectedThumbPath: 'public/assets/sites/emplowise-site.jpg',
+    expectedThumbPath: 'public/assets/media/work/emplowise-cover.webp',
     thumbnail: '',
     logo: '/assets/emplowise-full-white.png',
     story: 'First public site explaining remote HR workflows and onboarding steps for Pakistani teams.',
@@ -780,7 +807,7 @@ export const LIVE_WEBSITES = [
     domainLabel: 'diocese-trees.github.io/the-creative-nexus',
     url: 'https://diocese-trees.github.io/the-creative-nexus/index.html',
     slotId: 'SITE_TCN_THUMB',
-    expectedThumbPath: 'public/assets/sites/tcn-site.jpg',
+    expectedThumbPath: 'public/assets/media/work/tcn-cover.webp',
     thumbnail: '',
     logo: '/assets/tcn-full-transparent.png',
     story: 'Hub for Karachi creators across six active wings covering speaking, writing, films, and events.',
@@ -788,11 +815,11 @@ export const LIVE_WEBSITES = [
   {
     id: 'site-elite',
     name: 'ELITE (TCN Wing)',
-    role: 'Leadership & Speaking',
+    role: 'Director & Original Founder',
     domainLabel: 'diocese-trees.github.io/the-creative-nexus/elite.html',
     url: 'https://diocese-trees.github.io/the-creative-nexus/elite.html',
     slotId: 'SITE_ELITE_THUMB',
-    expectedThumbPath: 'public/assets/sites/elite-site.jpg',
+    expectedThumbPath: 'public/assets/media/work/elite-cover.webp',
     thumbnail: '',
     logo: '/assets/elite-full-transparent.png',
     story: 'Editorial wing site built around clear communication, peer mentorship, and leadership talks.',
@@ -800,11 +827,11 @@ export const LIVE_WEBSITES = [
   {
     id: 'site-discreet',
     name: 'DISCREET',
-    role: 'Flagship Open Library',
+    role: 'Master of Gray · Open Library',
     domainLabel: 'diocese-trees.github.io/discreet',
     url: 'https://diocese-trees.github.io/discreet/',
     slotId: 'SITE_DISCREET_THUMB',
-    expectedThumbPath: 'public/assets/sites/discreet-site.jpg',
+    expectedThumbPath: 'public/assets/media/work/discreet-cover.webp',
     thumbnail: '',
     logo: '/assets/discreet-seal-clean.png',
     story: 'Minimal black-and-white career library sharing practical study notes and real lessons by learners.',

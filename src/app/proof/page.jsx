@@ -1,221 +1,451 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import {
-  ChevronLeft,
-  ChevronRight,
-  Film,
-  Grid,
-  Maximize2,
-  Pause,
   Play,
+  Pause,
+  SkipBack,
+  SkipForward,
   RotateCcw,
   RotateCw,
+  Maximize,
+  LayoutGrid,
+  MonitorPlay,
+  MessageCircle,
+  Film,
 } from 'lucide-react';
+import { Instagram } from '../../components/BrandIcons.jsx';
+import { withBasePath } from '../../utils/base-path.js';
+import { PROOF_CLIPS } from '../../data/proof-clips.js';
+import { TEARDOWNS, INSTANT_DM } from '../../data/portfolio-registry.js';
+import { playUiTone } from '../../utils/sound.js';
 
-const VIDEO_PROOFS = [
-  {
-    id: 'naqsh-reel',
-    title: 'Naqsh Media · Freelancers Baithak 2.0 Reel',
-    meta: '20,000+ organic views · 500+ event registrations',
-    src: '',
-  },
-  {
-    id: 'absolutely-ai-film',
-    title: 'Absolutely AI · 12-Second Generative Film',
-    meta: 'Midjourney + Kling · Weekly production cycle',
-    src: '',
-  },
-  {
-    id: 'content-kitchen-pov',
-    title: 'Content Kitchen · POV & BTS Short-Form',
-    meta: '11,000+ organic views · CapCut & Edits',
-    src: '',
-  },
-];
-
-const IMAGE_PROOFS = [
-  { id: 'ck-analytics', title: 'Content Kitchen analytics', meta: 'Organic growth & conversion audit' },
-  { id: 'mamas-nuggets', title: "Mama's Nuggets activation", meta: 'TEDxSMIU & FDMUN brand stall' },
-  { id: 'copy-deck', title: 'Campaign copy deck', meta: 'B2B & founder personal branding' },
+const FILTERS = [
+  { id: 'all', label: 'All Proof' },
+  { id: 'short-form', label: 'Short-Form (9:16)' },
+  { id: 'founder', label: 'Founder Reels' },
+  { id: 'ai-film', label: 'AI Film (16:9)' },
 ];
 
 export default function ProofPage() {
-  const [viewMode, setViewMode] = useState('player'); // 'player' | 'grid'
-  const [activeIdx, setActiveIdx] = useState(0);
+  const [viewMode, setViewMode] = useState('single'); // 'single' | 'grid'
+  const [filter, setFilter] = useState('all');
+  const [activeId, setActiveId] = useState(PROOF_CLIPS[0].id);
   const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef(null);
-  const stageRef = useRef(null);
 
-  const activeVideo = VIDEO_PROOFS[activeIdx] || VIDEO_PROOFS[0];
+  const visibleClips = useMemo(() => {
+    if (filter === 'all') return PROOF_CLIPS;
+    return PROOF_CLIPS.filter((c) => c.category === filter);
+  }, [filter]);
 
-  const prevVideo = () => {
+  const activeIndex = Math.max(
+    0,
+    visibleClips.findIndex((c) => c.id === activeId)
+  );
+  const activeClip = visibleClips[activeIndex] || visibleClips[0] || PROOF_CLIPS[0];
+
+  const isSoundEnabled = () =>
+    typeof window !== 'undefined' && window.localStorage.getItem('dc-sound') === '1';
+
+  const selectClip = (clipId) => {
+    playUiTone('click', isSoundEnabled());
+    setActiveId(clipId);
     setIsPlaying(false);
-    setActiveIdx((i) => (i - 1 + VIDEO_PROOFS.length) % VIDEO_PROOFS.length);
+    setViewMode('single');
   };
 
-  const nextVideo = () => {
+  const handlePrev = () => {
+    playUiTone('click', isSoundEnabled());
+    const nextIdx = (activeIndex - 1 + visibleClips.length) % visibleClips.length;
+    setActiveId(visibleClips[nextIdx].id);
     setIsPlaying(false);
-    setActiveIdx((i) => (i + 1) % VIDEO_PROOFS.length);
+  };
+
+  const handleNext = () => {
+    playUiTone('click', isSoundEnabled());
+    const nextIdx = (activeIndex + 1) % visibleClips.length;
+    setActiveId(visibleClips[nextIdx].id);
+    setIsPlaying(false);
   };
 
   const togglePlay = () => {
     const el = videoRef.current;
-    if (el && activeVideo.src) {
-      if (el.paused) {
-        el.play().catch(() => {});
-        setIsPlaying(true);
-      } else {
-        el.pause();
-        setIsPlaying(false);
-      }
-      return;
-    }
-    setIsPlaying((p) => !p);
-  };
-
-  const seekBy = (sec) => {
-    const el = videoRef.current;
-    if (el && activeVideo.src) {
-      el.currentTime = Math.max(0, el.currentTime + sec);
-    }
-  };
-
-  const toggleFullscreen = () => {
-    const el = stageRef.current;
+    playUiTone('click', isSoundEnabled());
     if (!el) return;
-    if (document.fullscreenElement) {
-      document.exitFullscreen?.().catch(() => {});
+    if (el.paused) {
+      el.play().catch(() => {});
+      setIsPlaying(true);
     } else {
-      el.requestFullscreen?.().catch(() => {});
+      el.pause();
+      setIsPlaying(false);
     }
   };
+
+  const seekBy = (seconds) => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.currentTime = Math.max(0, Math.min(el.duration || 0, el.currentTime + seconds));
+  };
+
+  const handleFullscreen = () => {
+    const el = videoRef.current;
+    if (el && el.requestFullscreen) {
+      el.requestFullscreen().catch(() => {});
+    }
+  };
+
+  // Keyboard navigation in Single Player mode (Left/Right arrows, Space)
+  useEffect(() => {
+    if (viewMode !== 'single') return undefined;
+    const onKey = (e) => {
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 'ArrowRight') handleNext();
+      if (e.key === 'ArrowLeft') handlePrev();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [viewMode, activeIndex, visibleClips]);
 
   return (
-    <div className="page-view">
-      <div className="container page-header">
-        <span className="label">Proof of work</span>
-        <h1>Verified outputs &amp; media stage</h1>
-        <p>Switch between focused single-video playback and the full 16:9 proof grid.</p>
-      </div>
-
-      <section className="section section-flush">
-        <div className="container" style={{ display: 'grid', gap: 28 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-            <span className="mono muted" style={{ fontSize: 13 }}>
-              Video proof ({VIDEO_PROOFS.length})
+    <div className="container" style={{ paddingBlock: '48px 88px', display: 'grid', gap: '56px' }}>
+      {/* Header + View Switcher */}
+      <header style={{ display: 'grid', gap: '18px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px' }}>
+          <div style={{ display: 'grid', gap: '12px', maxWidth: '64ch' }}>
+            <span className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)', letterSpacing: '0.08em' }}>
+              03 // VIDEO PROOF & SHORT-FORM STAGE
             </span>
-            <div style={{ display: 'flex', gap: 8 }}>
-              <button
-                type="button"
-                className={`ctrl-btn${viewMode === 'player' ? ' on' : ''}`}
-                onClick={() => setViewMode('player')}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
-              >
-                <Film size={14} strokeWidth={1.5} aria-hidden="true" /> Single player
-              </button>
-              <button
-                type="button"
-                className={`ctrl-btn${viewMode === 'grid' ? ' on' : ''}`}
-                onClick={() => setViewMode('grid')}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
-              >
-                <Grid size={14} strokeWidth={1.5} aria-hidden="true" /> Grid view
-              </button>
-            </div>
+            <h1 style={{ fontFamily: 'var(--dc-font-display)', fontSize: 'clamp(30px, 4.5vw, 46px)', lineHeight: 1.08 }}>
+              Hooks, Reels & AI Film Proof
+            </h1>
+            <p style={{ fontSize: '16px', color: 'var(--dc-muted)', lineHeight: 1.65 }}>
+              Marketing in the age of AI comes down to how fast your hooks land. Inspect verified short-form reels, retention breakdowns, and AI video work.
+            </p>
           </div>
 
-          {viewMode === 'player' ? (
-            <div ref={stageRef} className="surface-panel" style={{ padding: 20, display: 'grid', gap: 16 }}>
-              <div className="media-frame-video">
-                {activeVideo.src ? (
-                  <video
-                    ref={videoRef}
-                    src={activeVideo.src}
-                    controls={false}
-                    playsInline
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                  />
-                ) : (
-                  <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
-                    <Film size={28} strokeWidth={1.5} aria-hidden="true" />
-                    <strong style={{ color: 'var(--dc-text)', fontWeight: 500, fontSize: 15 }}>
-                      {activeVideo.title}
-                    </strong>
-                    <span className="muted" style={{ fontSize: 13 }}>{activeVideo.meta}</span>
-                    <span className="mono" style={{ fontSize: 11, opacity: 0.75 }}>
-                      {isPlaying ? 'Preview active · awaiting video file' : '16:9 video slot'}
-                    </span>
-                  </div>
-                )}
-              </div>
-
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                  <button type="button" className="ctrl-btn" onClick={prevVideo} aria-label="Previous video">
-                    <ChevronLeft size={15} strokeWidth={1.5} aria-hidden="true" /> Prev
-                  </button>
-                  <button type="button" className="ctrl-btn" onClick={() => seekBy(-10)} aria-label="Back 10 seconds">
-                    <RotateCcw size={14} strokeWidth={1.5} aria-hidden="true" /> -10s
-                  </button>
-                  <button type="button" className="ctrl-btn on" onClick={togglePlay} aria-label={isPlaying ? 'Pause' : 'Play'}>
-                    {isPlaying ? <Pause size={15} strokeWidth={1.5} aria-hidden="true" /> : <Play size={15} strokeWidth={1.5} aria-hidden="true" />}
-                    <span style={{ marginLeft: 6 }}>{isPlaying ? 'Pause' : 'Play'}</span>
-                  </button>
-                  <button type="button" className="ctrl-btn" onClick={() => seekBy(10)} aria-label="Forward 10 seconds">
-                    +10s <RotateCw size={14} strokeWidth={1.5} aria-hidden="true" />
-                  </button>
-                  <button type="button" className="ctrl-btn" onClick={nextVideo} aria-label="Next video">
-                    Next <ChevronRight size={15} strokeWidth={1.5} aria-hidden="true" />
-                  </button>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <span className="mono muted" style={{ fontSize: 12 }}>
-                    {activeIdx + 1} / {VIDEO_PROOFS.length}
-                  </span>
-                  <button type="button" className="ctrl-btn" onClick={toggleFullscreen} aria-label="Toggle fullscreen">
-                    <Maximize2 size={14} strokeWidth={1.5} aria-hidden="true" /> Fullscreen
-                  </button>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="g3">
-              {VIDEO_PROOFS.map((v, idx) => (
-                <button
-                  key={v.id}
-                  type="button"
-                  className="media-frame-video"
-                  onClick={() => {
-                    setActiveIdx(idx);
-                    setViewMode('player');
-                  }}
-                >
-                  <div>
-                    <strong style={{ color: 'var(--dc-text)', fontWeight: 500 }}>{v.title}</strong>
-                    <div style={{ marginTop: 6 }}>{v.meta}</div>
-                  </div>
-                </button>
-              ))}
-            </div>
-          )}
-
-          <div className="sec-subhead">
-            <span>Image proof (16:9)</span>
-          </div>
-          <div className="g3">
-            {IMAGE_PROOFS.map((img) => (
-              <div key={img.id} className="media-frame-image">
-                <div>
-                  <strong style={{ color: 'var(--dc-text)', fontWeight: 500 }}>{img.title}</strong>
-                  <div style={{ marginTop: 6 }}>{img.meta}</div>
-                </div>
-              </div>
-            ))}
+          <div style={{ display: 'flex', gap: '8px' }}>
+            <button
+              type="button"
+              onClick={() => {
+                playUiTone('click', isSoundEnabled());
+                setViewMode('single');
+              }}
+              style={toggleBtnStyle(viewMode === 'single')}
+            >
+              <MonitorPlay size={14} /> Single Player
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                playUiTone('click', isSoundEnabled());
+                setViewMode('grid');
+              }}
+              style={toggleBtnStyle(viewMode === 'grid')}
+            >
+              <LayoutGrid size={14} /> Grid View
+            </button>
           </div>
         </div>
+
+        {/* Category Filters */}
+        <div role="tablist" aria-label="Filter proof clips" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          {FILTERS.map((f) => {
+            const active = filter === f.id;
+            return (
+              <button
+                key={f.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => {
+                  playUiTone('click', isSoundEnabled());
+                  setFilter(f.id);
+                }}
+                style={{
+                  padding: '6px 12px',
+                  fontFamily: 'var(--dc-font-mono)',
+                  fontSize: '12px',
+                  border: `1px solid ${active ? 'var(--dc-accent)' : 'var(--dc-border)'}`,
+                  background: active ? 'var(--dc-surface-2)' : 'transparent',
+                  color: active ? 'var(--dc-accent)' : 'var(--dc-muted)',
+                }}
+              >
+                {f.label}
+              </button>
+            );
+          })}
+        </div>
+      </header>
+
+      {/* Main Stage: Single Player vs Grid View */}
+      {viewMode === 'single' ? (
+        <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '28px', alignItems: 'start' }}>
+          {/* Active Video Stage */}
+          <div style={{ background: 'var(--dc-surface)', border: '1px solid var(--dc-border-strong)', padding: '20px', display: 'grid', gap: '16px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+              <span className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)' }}>
+                {activeClip.code} · {activeClip.platform.toUpperCase()} · {activeClip.aspect}
+              </span>
+              <span className="mono" style={{ fontSize: '11px', color: 'var(--dc-muted)' }}>
+                {activeClip.ready ? 'LIVE MEDIA' : 'DROP-IN SLOT READY'}
+              </span>
+            </div>
+
+            <div
+              style={{
+                aspectRatio: activeClip.aspect === '9 / 16' ? '9 / 16' : '16 / 9',
+                maxHeight: '520px',
+                marginInline: 'auto',
+                width: '100%',
+                background: 'var(--dc-bg)',
+                border: '1px solid var(--dc-border)',
+                display: 'grid',
+                placeItems: 'center',
+                overflow: 'hidden',
+              }}
+            >
+              {activeClip.ready && activeClip.videoSrc ? (
+                <video
+                  ref={videoRef}
+                  key={activeClip.id}
+                  src={withBasePath(activeClip.videoSrc)}
+                  poster={activeClip.posterSrc ? withBasePath(activeClip.posterSrc) : undefined}
+                  playsInline
+                  onEnded={() => setIsPlaying(false)}
+                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                />
+              ) : (
+                <div style={{ padding: '28px', textAlign: 'center', display: 'grid', justifyItems: 'center', gap: '12px' }}>
+                  <div style={{ width: '48px', height: '48px', border: '1px solid var(--dc-accent)', display: 'grid', placeItems: 'center' }}>
+                    <Film size={20} color="var(--dc-accent)" />
+                  </div>
+                  <strong style={{ fontFamily: 'var(--dc-font-display)', fontSize: '18px' }}>{activeClip.title}</strong>
+                  <span className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)' }}>{activeClip.metric}</span>
+                  <p style={{ fontSize: '13px', color: 'var(--dc-muted)', maxWidth: '36ch', lineHeight: 1.55 }}>
+                    Drop exported clip at <code>{activeClip.expectedVideo}</code> and poster at <code>{activeClip.expectedPoster}</code>, then set <code>ready: true</code> in <code>src/data/proof-clips.js</code>.
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Tactical Player Controls */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px' }}>
+              <button type="button" onClick={handlePrev} aria-label="Previous clip" style={ctrlBtnStyle}>
+                <SkipBack size={14} /> Prev
+              </button>
+              <button type="button" onClick={() => seekBy(-10)} aria-label="Rewind 10 seconds" style={ctrlBtnStyle}>
+                <RotateCcw size={14} /> -10s
+              </button>
+              <button
+                type="button"
+                onClick={togglePlay}
+                aria-label={isPlaying ? 'Pause' : 'Play'}
+                style={{
+                  ...ctrlBtnStyle,
+                  background: 'var(--dc-accent)',
+                  color: 'var(--dc-accent-ink)',
+                  borderColor: 'var(--dc-accent)',
+                  fontWeight: 700,
+                }}
+              >
+                {isPlaying ? <Pause size={14} /> : <Play size={14} />} {isPlaying ? 'Pause' : 'Play'}
+              </button>
+              <button type="button" onClick={() => seekBy(10)} aria-label="Forward 10 seconds" style={ctrlBtnStyle}>
+                <RotateCw size={14} /> +10s
+              </button>
+              <button type="button" onClick={handleNext} aria-label="Next clip" style={ctrlBtnStyle}>
+                Next <SkipForward size={14} />
+              </button>
+              <button type="button" onClick={handleFullscreen} aria-label="Fullscreen" style={ctrlBtnStyle}>
+                <Maximize size={14} />
+              </button>
+            </div>
+
+            {/* Hook & Strategy Note */}
+            <div style={{ padding: '14px 16px', background: 'var(--dc-bg)', border: '1px solid var(--dc-border)', display: 'grid', gap: '6px' }}>
+              <span className="mono" style={{ fontSize: '11px', color: 'var(--dc-accent)' }}>
+                ROLE: {activeClip.role.toUpperCase()}
+              </span>
+              <p style={{ fontSize: '14px', color: 'var(--dc-text)', lineHeight: 1.55 }}>{activeClip.hookNote}</p>
+            </div>
+          </div>
+
+          {/* Playlist Queue */}
+          <aside style={{ display: 'grid', gap: '12px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span className="mono" style={{ fontSize: '12px', color: 'var(--dc-muted)' }}>PROOF QUEUE ({visibleClips.length})</span>
+              <span className="mono" style={{ fontSize: '11px', color: 'var(--dc-muted)' }}>← / → KEYS</span>
+            </div>
+
+            {visibleClips.map((clip) => {
+              const selected = clip.id === activeClip.id;
+              return (
+                <button
+                  key={clip.id}
+                  type="button"
+                  onClick={() => selectClip(clip.id)}
+                  style={{
+                    textAlign: 'left',
+                    padding: '16px',
+                    background: selected ? 'var(--dc-surface-2)' : 'var(--dc-surface)',
+                    border: `1px solid ${selected ? 'var(--dc-accent)' : 'var(--dc-border)'}`,
+                    display: 'grid',
+                    gap: '6px',
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
+                    <span className="mono" style={{ fontSize: '11px', color: 'var(--dc-accent)' }}>
+                      {clip.code} · {clip.aspect}
+                    </span>
+                    <span className="mono" style={{ fontSize: '10px', color: 'var(--dc-muted)' }}>
+                      {clip.ready ? 'LIVE' : 'SLOT READY'}
+                    </span>
+                  </div>
+                  <strong style={{ fontFamily: 'var(--dc-font-display)', fontSize: '15px' }}>{clip.title}</strong>
+                  <span style={{ fontSize: '13px', color: 'var(--dc-muted)' }}>{clip.metric}</span>
+                </button>
+              );
+            })}
+          </aside>
+        </section>
+      ) : (
+        <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
+          {visibleClips.map((clip) => (
+            <article
+              key={clip.id}
+              style={{
+                background: 'var(--dc-surface)',
+                border: '1px solid var(--dc-border)',
+                padding: '16px',
+                display: 'grid',
+                gap: '12px',
+                alignContent: 'space-between',
+              }}
+            >
+              <div style={{ display: 'grid', gap: '10px' }}>
+                <div
+                  style={{
+                    aspectRatio: '16 / 9',
+                    background: 'var(--dc-bg)',
+                    border: '1px solid var(--dc-border)',
+                    display: 'grid',
+                    placeItems: 'center',
+                    overflow: 'hidden',
+                  }}
+                >
+                  {clip.ready && clip.posterSrc ? (
+                    <img src={withBasePath(clip.posterSrc)} alt={clip.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  ) : (
+                    <span className="mono" style={{ fontSize: '11px', color: 'var(--dc-muted)' }}>
+                      {clip.code} · {clip.aspect} SLOT
+                    </span>
+                  )}
+                </div>
+                <span className="mono" style={{ fontSize: '11px', color: 'var(--dc-accent)' }}>{clip.metric}</span>
+                <strong style={{ fontFamily: 'var(--dc-font-display)', fontSize: '16px' }}>{clip.title}</strong>
+                <p style={{ fontSize: '13px', color: 'var(--dc-muted)', lineHeight: 1.5 }}>{clip.hookNote}</p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => selectClip(clip.id)}
+                className="mono"
+                style={{ fontSize: '12px', color: 'var(--dc-accent)', textAlign: 'left', textDecoration: 'underline' }}
+              >
+                Open in Single Player →
+              </button>
+            </article>
+          ))}
+        </section>
+      )}
+
+      {/* Results Context Strip */}
+      <section style={{ display: 'grid', gap: '16px' }}>
+        <h2 style={{ fontFamily: 'var(--dc-font-display)', fontSize: '24px' }}>Results Behind the Clips</h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
+          {TEARDOWNS.map((td) => (
+            <div key={td.id} style={{ padding: '20px', background: 'var(--dc-surface)', border: '1px solid var(--dc-border)', display: 'grid', gap: '8px' }}>
+              <span className="mono" style={{ fontSize: '11px', color: 'var(--dc-accent)' }}>{td.tag}</span>
+              <strong style={{ fontFamily: 'var(--dc-font-display)', fontSize: '17px' }}>{td.project}</strong>
+              <p style={{ fontSize: '14px', color: 'var(--dc-muted)' }}>{td.changed}</p>
+              <p className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)' }}>{td.result}</p>
+            </div>
+          ))}
+        </div>
       </section>
+
+      {/* Conversion Footer Strip */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', borderTop: '1px solid var(--dc-border)', paddingTop: '24px' }}>
+        <Link href="/work" className="mono" style={{ fontSize: '13px', color: 'var(--dc-muted)' }}>← Back to Work</Link>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+          <a
+            href={INSTANT_DM.whatsapp.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              padding: '10px 16px',
+              background: 'var(--dc-accent)',
+              color: 'var(--dc-accent-ink)',
+              fontFamily: 'var(--dc-font-mono)',
+              fontSize: '12px',
+              fontWeight: 700,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+            }}
+          >
+            <MessageCircle size={14} /> WhatsApp DM
+          </a>
+          <a
+            href={INSTANT_DM.instagram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              padding: '10px 16px',
+              border: '1px solid var(--dc-border)',
+              color: 'var(--dc-text)',
+              fontFamily: 'var(--dc-font-mono)',
+              fontSize: '12px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+            }}
+          >
+            <Instagram size={14} /> Instagram DM
+          </a>
+          <Link href="/framework" style={{ padding: '10px 16px', border: '1px solid var(--dc-border)', color: 'var(--dc-muted)', fontFamily: 'var(--dc-font-mono)', fontSize: '12px' }}>
+            Run Short-Form Audit →
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }
+
+function toggleBtnStyle(active) {
+  return {
+    padding: '8px 14px',
+    fontFamily: 'var(--dc-font-mono)',
+    fontSize: '12px',
+    border: `1px solid ${active ? 'var(--dc-accent)' : 'var(--dc-border)'}`,
+    background: active ? 'var(--dc-accent)' : 'var(--dc-surface)',
+    color: active ? 'var(--dc-accent-ink)' : 'var(--dc-text)',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '6px',
+  };
+}
+
+const ctrlBtnStyle = {
+  padding: '8px 12px',
+  border: '1px solid var(--dc-border)',
+  background: 'var(--dc-bg)',
+  color: 'var(--dc-text)',
+  fontFamily: 'var(--dc-font-mono)',
+  fontSize: '12px',
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '6px',
+};

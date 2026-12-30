@@ -1,0 +1,86 @@
+/* Stage 1 Shell, Responsive Nav & Glitch Preloader Animations */
+
+[data-theme='light'] header .decipher-wordmark-svg text {
+  fill: #0B0F0D;
+}
+
+@media (max-width: 920px) {
+  .dc-desktop-nav {
+    display: none !important;
+  }
+  .dc-mobile-menu-btn {
+    display: inline-flex !important;
+  }
+}
+
+@media (max-width: 520px) {
+  header .decipher-wordmark-svg.is-hero {
+    height: 24px;
+  }
+}
+
+.dc-heartbeat-line {
+  stroke-dasharray: 560;
+  stroke-dashoffset: 560;
+  animation: dcHeartbeatDraw 1.5s linear infinite;
+}
+
+@keyframes dcHeartbeatDraw {
+  0% {
+    stroke-dashoffset: 560;
+    opacity: 0.4;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -560;
+    opacity: 0.4;
+  }
+}
+
+.dc-glitch-active {
+  animation: dcGlitchJitter 0.11s steps(2, end);
+}
+
+@keyframes dcGlitchJitter {
+  0% { transform: translate(-2px, 1px); }
+  50% { transform: translate(2px, -1px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Dual Logo Marquee Strips */
+.dc-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.dc-marquee-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+}
+
+.dc-marquee-left {
+  animation: dcScrollLeft 28s linear infinite;
+}
+
+.dc-marquee-right {
+  animation: dcScrollRight 30s linear infinite;
+}
+
+.dc-marquee-viewport:hover .dc-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes dcScrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes dcScrollRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}

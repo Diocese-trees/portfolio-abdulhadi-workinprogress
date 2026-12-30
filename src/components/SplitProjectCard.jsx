@@ -10,6 +10,7 @@ import {
   EmvChipSvg,
 } from './CardArtwork.jsx';
 import { useReveal } from '../utils/useReveal.js';
+import { withBasePath } from '../utils/base-path.js';
 
 const GOLD_HEXES = new Set(['#D4AF37', '#C89B3C']);
 
@@ -28,7 +29,7 @@ export function BrandMark({ project, size = 'card', theme = 'dark' }) {
       if (project.badgeAsset) {
         return (
           <div className="modal-logo-banner" style={{ background: surface, borderColor: 'rgba(255,255,255,0.22)' }}>
-            <img src={project.badgeAsset} alt={`${project.name} badge`} loading="eager" decoding="async" />
+            <img src={withBasePath(project.badgeAsset)} alt={`${project.name} badge`} loading="eager" decoding="async" />
           </div>
         );
       }
@@ -61,7 +62,7 @@ export function BrandMark({ project, size = 'card', theme = 'dark' }) {
           className={project.modalLogo ? 'modal-logo-banner' : 'modal-logo-frame'}
           style={{ background: modalBg, borderColor: 'rgba(255,255,255,0.22)' }}
         >
-          <img src={modalImg} alt={`${project.name} logo`} loading="eager" decoding="async" />
+          <img src={withBasePath(modalImg)} alt={`${project.name} logo`} loading="eager" decoding="async" />
         </div>
       );
     }
@@ -80,7 +81,7 @@ export function BrandMark({ project, size = 'card', theme = 'dark' }) {
     if (project.logoMode === 'full-banner') {
       return (
         <div className="visa-logo-full">
-          <img src={project.logo} alt={`${project.name} logo`} loading="lazy" decoding="async" />
+          <img src={withBasePath(project.logo)} alt={`${project.name} logo`} loading="lazy" decoding="async" />
         </div>
       );
     }
@@ -89,7 +90,7 @@ export function BrandMark({ project, size = 'card', theme = 'dark' }) {
       return (
         <div className="visa-logo-lockup">
           <div className="visa-logo-transparent-mark">
-            <img src={project.logo} alt={`${project.name} logo`} loading="lazy" decoding="async" />
+            <img src={withBasePath(project.logo)} alt={`${project.name} logo`} loading="lazy" decoding="async" />
           </div>
           <span className="visa-wordmark mono" dir="ltr">{project.id === 'brandvegen' ? 'ADVEGEN' : project.name.toUpperCase()}</span>
         </div>
@@ -122,6 +123,7 @@ const DEFAULT_CARD_LABELS = {
 const SplitProjectCard = memo(function SplitProjectCard({
   project,
   onOpen,
+  onInspect,
   onSound,
   kind = 'current',
   index = 0,
@@ -371,7 +373,12 @@ const SplitProjectCard = memo(function SplitProjectCard({
                 tabIndex={flipped ? 0 : -1}
                 onClick={(e) => {
                   e.stopPropagation();
-                  onOpen(project);
+                  const openFn = onOpen || onInspect;
+                  if (typeof openFn === 'function') {
+                    openFn(project);
+                  } else if (typeof window !== 'undefined' && project?.id) {
+                    window.location.href = withBasePath(`/work/${project.id}`);
+                  }
                 }}
               >
                 {labels.fullDetails}

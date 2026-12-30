@@ -8,6 +8,9 @@ const isGhPages = process.env.GITHUB_PAGES === '1';
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  env: {
+    NEXT_PUBLIC_BASE_PATH: isGhPages ? '/portfolio-abdulhadi-workinprogress' : '',
+  },
   ...(isGhPages
     ? {
         output: 'export',

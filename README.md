@@ -5,10 +5,10 @@
   </picture>
 </p>
 
-<h3 align="center">Marketer by design BUT storyteller by passion - Content Strategy, Digital Marketing &amp; AI-Assisted Systems.</h3>
+<h3 align="center">Clear words. Honest work. Strategy, short-form content, copywriting, and event marketing.</h3>
 
 <p align="center">
-  I am <strong>Abdul Hadi Lakhpatwala (Dani)</strong>, a marketing strategist based in Karachi. I devise contingency plans and data-backed content models which leave the guesswork in the archive. DECIPHER is my living digital business card, portfolio, command audit framework, hosted writing hub, and PDF dossier built around one rule: <strong>Rebuild, Rethink &amp; Rewire</strong>.
+  I am <strong>Abdul Hadi Lakhpatwala (Dani)</strong>, a marketing strategist and content strategist based in Karachi, Pakistan. I devise contingency plans, commercial copy, and data-backed content models which leave the guesswork in the archive. <strong>DECIPHER v6.0</strong> is my executive digital headquarters: an interactive portfolio, 60-second popup brand audit framework, video proof stage, verbatim writing hub, mobile Linktree alternative, MGS Codec comms terminal, and inline PDF dossier built around one rule: <strong>Rebuild, Rethink &amp; Rewire</strong>.
 </p>
 
 <p align="center">
@@ -19,10 +19,10 @@
     <img src="https://img.shields.io/badge/Cloudflare%20Workers-Deployed-f38020?style=flat-square" alt="Cloudflare Workers">
   </a>
   <a href="https://abdul-hadi-lakhpatwala.vercel.app">
-    <img src="https://img.shields.io/badge/Vercel%20Canonical-Paused-6b7280?style=flat-square" alt="Vercel Canonical Paused">
+    <img src="https://img.shields.io/badge/Vercel%20Canonical-Delayed%20%2F%20Paused-6b7280?style=flat-square" alt="Vercel Canonical Delayed">
   </a>
   <a href="./CHANGELOG.md">
-    <img src="https://img.shields.io/badge/Release-v5.0.0-00FF41?style=flat-square&labelColor=050806" alt="Release v5.0.0">
+    <img src="https://img.shields.io/badge/Release-v6.0.0-00FF41?style=flat-square&labelColor=050806" alt="Release v6.0.0">
   </a>
 </p>
 
@@ -32,24 +32,25 @@
 
 | Target | Role | Link | Status |
 | :--- | :--- | :--- | :--- |
-| **GitHub Repository (`main`)** | Canonical source (`4e107f5`, v5.0.0) | [Diocese-trees/portfolio-abdulhadi-workinprogress](https://github.com/Diocese-trees/portfolio-abdulhadi-workinprogress) | Live |
+| **GitHub Repository (`main`)** | Canonical source (`v6.0.0` Executive Revamp) | [Diocese-trees/portfolio-abdulhadi-workinprogress](https://github.com/Diocese-trees/portfolio-abdulhadi-workinprogress) | Live |
 | **GitHub Pages Mirror** | Static export deployment (`GITHUB_PAGES=1`) | [diocese-trees.github.io/portfolio-abdulhadi-workinprogress](https://diocese-trees.github.io/portfolio-abdulhadi-workinprogress/) | Live |
-| **Cloudflare Workers (`vinext`)** | Full Next.js 16 App Router + `/api/*` edge deployment | [abdulhadi-portfolio.emplowise.workers.dev](https://abdulhadi-portfolio.emplowise.workers.dev) | Deployed (further deploys paused) |
-| **Vercel Production** | Canonical SEO host (`robots.txt`, `sitemap.xml`, `metadataBase`) | [abdul-hadi-lakhpatwala.vercel.app](https://abdul-hadi-lakhpatwala.vercel.app) | Paused until final content updates |
-| **Google Drive Backup (`v5.0`)** | Full v5.0 &amp; pre-v5.0 archive zips | [v5.0-release-2026-12-30_0726](https://drive.google.com/drive/folders/1AnKjFhrp7DAAC-lnwFC-Uqg3y6bK_jNi) | Archived |
+| **Cloudflare Workers (`vinext`)** | Next.js 16 App Router + `/api/*` edge integration | [abdulhadi-portfolio.emplowise.workers.dev](https://abdulhadi-portfolio.emplowise.workers.dev) | Paused |
+| **Vercel Production** | Canonical SEO host (`robots.txt`, `sitemap.xml`, `llms.txt`, `metadataBase`) | [abdul-hadi-lakhpatwala.vercel.app](https://abdul-hadi-lakhpatwala.vercel.app) | Delayed until final deploy trigger |
+| **Repo Version Archives** | Pre-overhaul codebase snapshots (`v3.0`, `v3.1`, `v5.1`) | [`previous-versions/`](./previous-versions/) | Archived |
 
 ---
 
-## Thoughts Behind DECIPHER
+## Thoughts Behind DECIPHER v6.0
 
 I have learned that marketing changes at a rapid pace beyond control. BUT the delivery of an event's vision and reaching an audience for your products all boils down to a mix of emotion, intention, and a clean framework designed on data.
 
 AI may help in many things, but keeping your audience hooked with your voice that is vastly different from how everyone sounds these days: let me tell your story.
 
-- **Real, verifiable proof:** 3+ years diverse experience, 60,000+ real organic views, 2,000+ youth impacted, and teams of 5 - 50 led across Karachi.
-- **Matrix identity without sacrificing clarity:** Default Matrix Dark (`#050806` / `#00FF41`) with White-on-Crimson (`#6B0B14`) and Clean Light (`#FFFFFF`) themes all passing WCAG 2.1 AA contrast, paired with the `winterbe` column-drop Matrix rain engine and speed presets (`0.5x`, `1x`, `1.8x`, `2.6x`).
-- **Windows-taskbar navigation:** Buttonless flat links + a Start `Menu` popup anchored at the bottom so reading space stays uncluttered.
-- **Honest by design:** `/api/contact` returns HTTP `503` when no email provider is configured and transparently opens your email app via `mailto:` rather than faking delivery.
+- **Real, verifiable proof:** `3+ Years` diverse marketing &amp; strategy experience, `60,000+` real organic views, `2,000+` youth impacted, and teams of `5 - 50` led across Karachi.
+- **7 Content Pillars:** `Kindness`, `Authority`, `Cooperate`, `Confidence`, `Identity`, `Substance`, and `Ego` ([`docs/CONTENT_PILLARS.md`](./docs/CONTENT_PILLARS.md)).
+- **Mental Models &amp; Schools:** Grounded in `Stoicism`, `Absurdism`, and `Cynicism (Diogenes)`, guided by Marcus Aurelius, Socrates, Sun Tzu, Rumi, Diogenes, Fyodor Dostoevsky, and Albert Camus ([`docs/PHILOSOPHY_AND_PSYCHOLOGY.md`](./docs/PHILOSOPHY_AND_PSYCHOLOGY.md)).
+- **Self-Hosted Matrix Identity:** Matrix Dark default (`#050806` / `#00FF41`) alongside White-on-Crimson (`#6B0B14`) and Clean Light (`#FFFFFF` / `#047857`), powered by self-hosted `Orbitron`, `Courier Prime`, and `Share Tech Mono` via `@fontsource` (zero external font calls).
+- **Honest by design:** `/api/contact` never fakes delivery; when unconfigured it returns HTTP `503` and offers a pre-filled `mailto:` link plus 1-tap WhatsApp DM.
 
 ---
 
@@ -65,66 +66,68 @@ AI may help in many things, but keeping your audience hooked with your voice tha
 
 ---
 
-## 3D Sitemap (Layered Architecture)
+## 3D Sitemap (v6.0 Layered Architecture)
 
 ```mermaid
 flowchart TD
-    subgraph L1["Layer 1: Public Experience"]
-        Home["/ (Typed Hero, Socials, Websites, Marquee, Quotes)"]
-        Work["/work (Work, 4 Your Brand Cards, Leap Skills, 3D Inspect)"]
-        Proof["/proof (Single Video Player & 16:9 Grid)"]
-        Writing["/writing (Blogs, Articles, Poetry + HTML/PDF/Reader Mode)"]
-        About["/about (Written Story, 3 Photo Slots & Philosophies)"]
-        Framework["/framework (4-Mode Command Audit Questionnaire)"]
-        PDF["/pdf (Inline CV & Resume Viewer)"]
-        Contact["/contact (Minimal Form & DECIPHER Business Card)"]
-        Connect["/connect (Linktree Social Hub)"]
-        Settings["/settings (Theme, Rain Speed, Cursor, Sound)"]
+    subgraph L1["Layer 1: 12 Public Routes & SSG Case Studies"]
+        Home["/ (5 Hook Questions, 4 Beliefs, 3D Core, Dual Marquees, 7 Pillars, Showreel)"]
+        Work["/work (9 Brand Credit Cards, 4 Past Campaigns, Teardowns, 10 Trophies)"]
+        CaseStudy["/work/[id] (13 SSG Case Study Pages + 16:9 Cover Slots)"]
+        Proof["/proof (9:16 Reels & 16:9 AI Film Single Player + Grid View)"]
+        Framework["/framework + /tool (Game-Like 1-Q Popup Audit + Score + WhatsApp)"]
+        Writing["/writing (Verbatim Locked Essays + Fullscreen Reader 14-26px + PDF)"]
+        About["/about (Story, 3x 16:9 Photo Slots, 7 Pillars, Philosophy Schools)"]
+        PDF["/pdf (2-Column Inline CV & Role Resume Viewer + Quick Text)"]
+        Connect["/connect (540px Solid Mobile Linktree Alternative, MatrixRain Off)"]
+        Contact["/contact (2-Panel MGS Codec FREQ 140.85 Card + Brief Form)"]
+        Settings["/settings (Theme, Live Matrix Speed 0.5x-2.6x, Sound, Replay Loader)"]
     end
 
-    subgraph L2["Layer 2: Interactive UI & Components"]
-        Shell["SiteShell (Bottom Windows Taskbar + Start Menu)"]
-        Loader["CodSplashLoader (Loading -> Entering -> Welcome)"]
-        Jump["CommandJump (Ctrl+K Quick Search)"]
-        Matrix["MatrixRain (winterbe Engine) + CustomCursor"]
-        RB["React Bits (CountUp, DecryptedText, LetterGlitch)"]
-        Logo["DecipherLogo + SplitProjectCard (Protected)"]
+    subgraph L2["Layer 2: Global Shell, Visual Stages & Locked Identity"]
+        Shell["SiteShell (Sticky Top Navbar + Solid #080D0A 2027 Footer)"]
+        Preloader["GlitchPreloader (4-Font RGB Glitch + DecipherLogo + Heartbeat + Quotes)"]
+        Awe["HeroAweStage (6-Face 3D Strategy Cube + 2D Matrix Psychology Word Art)"]
+        Marquee["LogoMarqueeStrips (9 Verified Logos Left + 7 Target Tracks Right)"]
+        Rain["MatrixRain (Live Speed Event Engine) + Opt-In Web Audio (sound.js)"]
+        Cards["DecipherLogo + SplitProjectCard + AchievementGrid (Locked Invariants)"]
     end
 
-    subgraph L3["Layer 3: Serverless APIs & Security"]
-        MW["src/middleware.js (SAMEORIGIN CSP Headers)"]
-        ApiHealth["/api/health"]
-        ApiPortfolio["/api/portfolio"]
-        ApiContact["/api/contact (Honest 503/502 Fallback)"]
+    subgraph L3["Layer 3: Security, Discovery & Serverless APIs"]
+        MW["src/middleware.js (Single-Source CSP, frame-ancestors 'self')"]
+        SEO["public/llms.txt + public/sitemap.xml + public/robots.txt"]
+        APIs["/api/contact (Web3Forms + Honest 503 Fallback), /api/health, /api/portfolio"]
     end
 
     L1 --> Shell
-    Shell --> Loader
-    Shell --> Jump
-    Shell --> Matrix
-    Home --> RB
-    Work --> Logo
-    Contact --> ApiContact
+    Shell --> Preloader
+    Shell --> Rain
+    Home --> Awe
+    Home --> Marquee
+    Work --> CaseStudy
+    Work --> Cards
+    Contact --> APIs
     L1 --> MW
+    L1 --> SEO
 ```
 
 ---
 
 ## Page-by-Page Breakdown
 
-| Route | Component | Purpose |
+| Route | Source File | Purpose |
 | :--- | :--- | :--- |
-| `/` | `src/app/page.jsx` | Typed hero (`Marketer by design BUT storyteller by passion`), positioning bio, proof metrics (`CountUp`), SocialShowcase, WebsiteShowcase, seamless boxless `BrandMarquee`, and 5 philosopher quotes |
-| `/work` | `src/app/work/page.jsx` | Client work, 4 colored `Your Brand` credit cards, Projects (incl. Leap Skills), Live 3D Inspect drawer (`perspective(900px)`), and 3D Achievements & Awards |
-| `/work/[id]` | `src/app/work/[id]/page.jsx` | 23 statically generated SSG case-study pages backed by `WHEN_DATA` and `src/data/media-manifest.js` |
-| `/proof` | `src/app/proof/page.jsx` | Standalone video/image proof tab with `Single player` (`Prev`, `-10s`, `Play/Pause`, `+10s`, `Next`, `Fullscreen`) vs `Grid view` toggle |
-| `/writing` | `src/app/writing/page.jsx` | Thumbnail writing hub filterable across Blogs, Articles & Poetry, readable in HTML, inline PDF, and full-screen Reader Mode (`+/-` text size) |
-| `/about` | `src/views/OperatorPage.jsx` | Written story, track record, 3 curated `16:9` photo frames, and core marketing philosophies |
-| `/framework` | `src/app/framework/page.jsx` | Command-driven live audit questionnaire (`/audit self`, `social`, `short-form`, `founder`) with clarity percentage & quote |
-| `/pdf` | `src/views/IntelPage.jsx` | Inline CV & resume reader (`X-Frame-Options: SAMEORIGIN`) + Open Tab / Download buttons |
-| `/contact` | `src/views/CommsPage.jsx` | Minimal form (`Who you are`, `Your query` dropdown, `Your message`) + DECIPHER digital Business Card |
-| `/connect` | `src/app/connect/page.jsx` | Linktree-style social directory (Instagram, LinkedIn, Bluesky, Substack, Facebook, TikTok planned, WhatsApp, Call, Email) |
-| `/settings` | `src/app/settings/page.jsx` | Theme polarity selector, Matrix rain toggle & speed presets (`0.5x` to `2.6x`), Custom cursor toggle, UI Sound, and Replay Loader |
+| `/` | `src/app/page.jsx` | 5 clickable executive hook tabs (`Q01`-`Q05`), 4 Core Beliefs below, `HeroAweStage` (`3D Core` + `Psychology Art`), `LogoMarqueeStrips`, verified metrics, skills &amp; philosophy, 7 Content Pillars, Featured Brand Credit Cards, Audit CTA, Trophies preview, Websites, Socials, and Bottom `16:9` Showreel Stage |
+| `/work` | `src/app/work/page.jsx` | Filterable active Brand Credit Cards (`9`), Past Campaigns (`4`), `Before / Changed / Result` teardowns, `Want To Work With` (`3`), Quick Inspect brand specs modal, and 10 Achievement Trophies (`#achievements`) |
+| `/work/[id]` | `src/app/work/[id]/page.jsx` | 13 statically generated (`generateStaticParams`) case study pages with `16:9` drop-in visual slot, executed deliverables, brand palette swatches, and live project / WhatsApp CTAs |
+| `/proof` | `src/app/proof/page.jsx` | Dedicated short-form &amp; AI film stage (`proof-clips.js`) with category filters, Single Player (`Prev`, `-10s`, `Play/Pause`, `+10s`, `Next`, `Fullscreen`, arrow keys) + Grid View toggle |
+| `/framework` | `src/app/framework/page.jsx` | 4-track (`self`, `social`, `short-form`, `founder`) 1-question-at-a-time game-like modal audit (`A-D` / `1-4` / `Esc`), score out of 100, verdict band, 3 fixes, and pre-filled WhatsApp DM (`/tool` redirects here) |
+| `/writing` | `src/app/writing/page.jsx` | Verbatim-locked writing archive (`ART-001` 8-page PDF + essays, zero em-dashes) with type filters and Fullscreen Reader Mode (`14px`-`26px` font controls, `Esc` close, inline PDF switcher) |
+| `/about` | `src/app/about/page.jsx` | Editorial story, 4 operating principles, 3 curated `16:9` photo slots, 7 Content Pillars, Stoicism/Absurdism/Cynicism schools &amp; guides, verified credentials, and Karachi PKT working hours |
+| `/pdf` | `src/app/pdf/page.jsx` | 2-column hosted CV &amp; role resume selector with inline `<iframe>` PDF viewer (`SAMEORIGIN`), `New Tab`, `Download PDF`, and `Quick Text` summary toggle |
+| `/connect` | `src/app/connect/page.jsx` | Standalone `540px` mobile-first Linktree alternative (MatrixRain auto-disabled), 1-tap WhatsApp DM, Instagram DM, Email + Copy, shortcuts, socials, and honest `COMING SOON / PLANNED` status badges |
+| `/contact` | `src/app/contact/page.jsx` | 2-panel MGS Codec terminal (`FREQ 140.85 // ONLINE` business card + minimal brief form) wired to `/api/contact`, Web3Forms, and honest `mailto:` / WhatsApp fallback |
+| `/settings` | `src/app/settings/page.jsx` | Theme polarity (`dark`, `crimson`, `light`), live Matrix Rain speed (`0.5x`, `1x`, `1.8x`, `2.6x`), opt-in UI sound, `Replay Preloader`, and `Reset Defaults` |
 
 ---
 
@@ -132,13 +135,13 @@ flowchart TD
 
 | Layer | Technology | Role |
 | :--- | :--- | :--- |
-| **Framework** | Next.js `16.5` App Router + React `19` | File-based routing, 39 static/SSG pages, and dynamic API handlers |
-| **Edge / Hosting** | GitHub Pages (`GITHUB_PAGES=1`), Cloudflare Workers (`vinext`), Vercel config | Multi-target deployment with static-export parity |
-| **Motion & UI** | Framer Motion `12`, Lucide React, React Bits (`JS-CSS`) | `TypedText`, `CountUp`, `DecryptedText`, 3D Inspect tilt, custom cursor & scrollbar |
-| **Canvas & Audio** | `winterbe`-based `MatrixRain.jsx` + Web Audio (`sound.js`) | Dynamic glyph rain with speed presets + delegated click UI tones |
-| **Styling** | Custom CSS Design Tokens (`tokens.css`, `global.css`) | Tri-theme system (`dark`, `crimson`, `light`) passing WCAG 2.1 AA contrast |
-| **Typography** | Self-hosted `.woff2` (`Cinzel`, `JetBrains Mono`, `Source Sans 3`, `Spectral`) | Zero external font requests |
-| **Testing & QA** | Vitest `5.1.2` (`10/10` passing), Playwright smoke test, Gitleaks CI | Data integrity, CSP validation, route checks, and AWS-free enforcement |
+| **Framework** | Next.js `16.5` App Router + React `19` | File-based routing, 29 static/SSG pages, and serverless API endpoints |
+| **Typography** | `@fontsource/orbitron`, `@fontsource/courier-prime`, `@fontsource/share-tech-mono` | 100% self-hosted Matrix movie font stack compliant with `font-src 'self'` CSP |
+| **Styling &amp; Themes** | CSS Design Tokens (`tokens.css`, `global.css`, `stage1-shell.css`) | Tri-theme system (`dark` default, `crimson`, `light`) + responsive shell &amp; marquee animations |
+| **Canvas, 3D &amp; Audio** | `MatrixRain.jsx`, `HeroAweStage.jsx` CSS 3D, `GlitchPreloader.jsx`, Web Audio (`sound.js`) | Live glyph rain (`0.5x`-`2.6x`), cursor-reactive 3D cube, heartbeat wavelength, muted-by-default tones |
+| **Hosting &amp; Parity** | GitHub Pages (`GITHUB_PAGES=1` + `withBasePath`), Cloudflare Workers (`vinext`), Vercel config | Static-export asset/PDF parity across subpath and root-domain hosts |
+| **Security &amp; Discovery** | `src/middleware.js` single-source CSP, `public/llms.txt`, `public/sitemap.xml` | Clickjacking/XSS defense (`SAMEORIGIN`) + AI/search crawler indexing |
+| **Testing &amp; QA** | Vitest `5.1.2` (`tests/core.test.js` - `7/7` v6.0 invariant suites) | Enforces zero em-dashes, zero AWS, deterministic progress, font tokens, single CSP, and static asset existence |
 
 ---
 
@@ -149,33 +152,32 @@ flowchart TD
 | :--- | :--- | :--- |
 | Ongoing Brand Cards | 9 | `src/data/portfolio-registry.js` |
 | Completed Brand Cards | 4 | `src/data/portfolio-registry.js` |
-| Achievement Badges | 10 | `src/data/portfolio-registry.js` |
+| Achievement Trophies | 10 | `src/data/portfolio-registry.js` |
 | Target Collaboration Tracks | 3 | `src/data/portfolio-registry.js` |
-| Serverless Backend Endpoints | 3 (`api/contact.js`, `api/health.js`, `api/portfolio.js`) | `src/app/api/` |
+| App Router API Endpoints | 3 (`/api/contact`, `/api/health`, `/api/portfolio`) | `src/app/api/` |
 | Pending WIP Media Slots | 10 | `src/data/media-slots.js` |
-| Latest Lock Tag | `backup/pre-v5.0-2026-12-30` | `git tag` |
+| Latest Lock Tag | `backup/v5.1-pre-v6.0` | `git tag` |
 <!-- AUTO_README_METRICS:END -->
 
 ---
 
-## Current Changes (v5.0.0) &amp; What Changed for End Users
+## Current Changes (v6.0.0) &amp; What Changed for End Users
 
-- **Easier navigation:** Buttonless bottom Windows-taskbar nav + Start `Menu` popup, plus `Ctrl+K` Quick Jump search.
-- **Working inline CVs (`/pdf`):** Resolved `X-Frame-Options: DENY` blocking so PDFs render directly inside `/pdf`.
-- **Live Matrix animation + controls:** Rebuilt `MatrixRain` on `winterbe/github-matrix-screensaver` with `0.5x / 1x / 1.8x / 2.6x` speed presets in `/settings`.
-- **Video player & Reader Mode:** Dedicated `/proof` Single Video Player (`±10s`, Next/Prev, Fullscreen) and `/writing` HTML / PDF / Reader Mode.
-- **3D Inspect & Business Card:** Interactive 3D tilt on `/work` cards & awards, plus a minimal `/contact` form paired with the DECIPHER Business Card and `/connect` Linktree hub.
+- **Hook-first Executive Home (`/`):** Visitors can click 5 real business problems (`Q01`-`Q05`), rotate the 3D Strategy Cube or toggle 2D Matrix Psychology Word Art, scan verified brand logos &amp; open tracks in dual marquees, and message in 1 tap.
+- **Multi-font Glitch Preloader &amp; Sticky Top Navbar:** Opens once per session with your untouched `DECIPHER` logo, multi-font RGB glitch name, animated heartbeat wavelength, philosopher quotes, and `SKIP INTRO`, transitioning into a clean sticky top navbar and solid 2027 footer.
+- **Game-like 60-second Popup Audit (`/framework`):** Replaces static forms with an interactive 1-question-at-a-time popup modal (`A-D` / `1-4` keys) that scores the visitor out of 100, gives 3 concrete fixes, and pre-fills a WhatsApp DM.
+- **Shareable Case Studies (`/work/[id]`) &amp; Ready-to-Post Media Pipeline:** Every brand card and past campaign now has its own dedicated static URL and pre-wired `public/assets/media/` drop-in slots ([`docs/MEDIA_PIPELINE.md`](./docs/MEDIA_PIPELINE.md)).
+- **Mobile Linktree (`/connect`), MGS Codec (`/contact`), Verbatim Reader (`/writing`) &amp; Inline CVs (`/pdf`):** Purpose-built mobile bio hub, 2-panel `FREQ 140.85` contact terminal, em-dash-free verbatim essay reader (`14px`-`26px`), and full inline CV/resume inspection.
 
-Full technical logs: [`CHANGELOG.md`](CHANGELOG.md), [`changes made.md`](changes%20made.md), [`chatlog.md`](chatlog.md), and [`report.md`](report.md).
+Full technical history: [`CHANGELOG.md`](./CHANGELOG.md), [`.agents/rules/DONTS.md`](./.agents/rules/DONTS.md), [`docs/ANTIGRAVITY_MASTER_APPLY.md`](./docs/ANTIGRAVITY_MASTER_APPLY.md), and [`report.md`](./report.md).
 
 ---
 
 ## Known Limitations &amp; Open Issues
 
-- **Pending handwritten content &amp; media:** Final campaign photos, video files, remaining past-project/achievement logos, Bluesky/Substack/Facebook handles, and additional blogs/poetry will replace placeholder slots when supplied.
-- **Cloudflare `workers.dev` subdomain:** `abdulhadi-portfolio.emplowise.workers.dev` reflects the account-wide `emplowise` subdomain on Cloudflare; change it in Cloudflare Dashboard -> Workers &amp; Pages -> Overview -> Change, or attach a custom domain.
-- **CSP `'unsafe-inline'` trade-off:** Allowed in `src/middleware.js` so Next.js 16 static chunks hydrate reliably on localhost and Workers.
-- **Deployments paused:** Vercel canonical deploy and further Cloudflare redeploys remain paused until final handwritten content updates are merged.
+- **Ready-to-post media slots awaiting shoots:** `public/assets/media/{hero,reels,work,about,connect}/` folders are pre-created and wired to `src/data/media-slots.js` and `src/data/proof-clips.js`; until `.webp` and `.mp4` exports are dropped in and `ready: true` is flipped, clean typographic slot cards render with zero broken tags.
+- **Live contact email key optional:** Set `WEB3FORMS_ACCESS_KEY` (and optional `CONTACT_WEBHOOK_URL`) in `.env.local` / host environment variables to enable 1-click serverless email delivery; without it, `/contact` transparently provides `mailto:` and 1-tap WhatsApp DM fallbacks.
+- **Vercel &amp; Cloudflare production deploys delayed by choice:** GitHub (`main`) and GitHub Pages are updated first; Vercel canonical deployment remains intentionally delayed until your explicit deploy command.
 
 ---
 
@@ -183,14 +185,12 @@ Full technical logs: [`CHANGELOG.md`](CHANGELOG.md), [`changes made.md`](changes
 
 | Document / Folder | Description |
 | :--- | :--- |
-| [`CHANGELOG.md`](CHANGELOG.md) | Release history (v3.0.0 -> v5.0.0) |
-| [`changes made.md`](changes%20made.md) | Timestamped file-by-file summary of v5.0 changes |
-| [`chatlog.md`](chatlog.md) | Chronological session log with PKT timestamps |
-| [`report.md`](report.md) | Living audit &amp; issue log (Issues 1-9 + v5.0 verification) |
-| [`PROFESSIONAL_DATASET.md`](PROFESSIONAL_DATASET.md) | Canonical dataset extracted from 5 CVs, resumes &amp; LinkedIn export |
-| [`brand/brand-kit/`](brand/brand-kit/) | DECIPHER wordmarks (crimson, transparent back-layer, serif refs, favicon) |
-| [`dormant/`](dormant/) | Archived superseded docs &amp; duplicate media references |
-| [`previous-versions/`](previous-versions/) | Full codebase archive zips (`v3.0`, `v3.1` pre-v5.0) |
+| [`CHANGELOG.md`](./CHANGELOG.md) | Release history (`v3.0.0` -> `v5.0.0` -> `v6.0.0`) |
+| [`.agents/rules/`](./.agents/rules/) | `DONTS.md` locked invariants &amp; `TRANSLATION_LAYER.md` |
+| [`docs/`](./docs/) | `ANTIGRAVITY_MASTER_APPLY.md`, `CONTENT_PILLARS.md`, `HERO_AND_MARQUEE_SPEC.md`, `MEDIA_PIPELINE.md`, `PHILOSOPHY_AND_PSYCHOLOGY.md`, and `docs/pages/STAGE_01..10.md` |
+| [`PROFESSIONAL_DATASET.md`](./PROFESSIONAL_DATASET.md) | Canonical dataset extracted from CVs, resumes &amp; LinkedIn export |
+| [`brand/brand-kit/`](./brand/brand-kit/) | DECIPHER wordmarks, favicon, and Desktop/Mobile theme screenshots |
+| [`previous-versions/`](./previous-versions/) | Full codebase archive zips (`v3.0`, `v3.1`, and `v5.1-pre-v6.0`) |
 
 ---
 
