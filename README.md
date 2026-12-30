@@ -19,7 +19,7 @@
     <img src="https://img.shields.io/badge/Cloudflare%20Workers-Deployed-f38020?style=flat-square" alt="Cloudflare Workers">
   </a>
   <a href="https://abdul-hadi-lakhpatwala.vercel.app">
-    <img src="https://img.shields.io/badge/Vercel%20Canonical-Delayed%20%2F%20Paused-6b7280?style=flat-square" alt="Vercel Canonical Delayed">
+    <img src="https://img.shields.io/badge/Vercel%20Canonical-Live-00FF41?style=flat-square&labelColor=050806" alt="Vercel Canonical Live">
   </a>
   <a href="./CHANGELOG.md">
     <img src="https://img.shields.io/badge/Release-v6.0.0-00FF41?style=flat-square&labelColor=050806" alt="Release v6.0.0">
@@ -35,7 +35,7 @@
 | **GitHub Repository (`main`)** | Canonical source (`v6.0.0` Executive Revamp) | [Diocese-trees/portfolio-abdulhadi-workinprogress](https://github.com/Diocese-trees/portfolio-abdulhadi-workinprogress) | Live |
 | **GitHub Pages Mirror** | Static export deployment (`GITHUB_PAGES=1`) | [diocese-trees.github.io/portfolio-abdulhadi-workinprogress](https://diocese-trees.github.io/portfolio-abdulhadi-workinprogress/) | Live |
 | **Cloudflare Workers (`vinext`)** | Next.js 16 App Router + `/api/*` edge integration | [abdulhadi-portfolio.emplowise.workers.dev](https://abdulhadi-portfolio.emplowise.workers.dev) | Paused |
-| **Vercel Production** | Canonical SEO host (`robots.txt`, `sitemap.xml`, `llms.txt`, `metadataBase`) | [abdul-hadi-lakhpatwala.vercel.app](https://abdul-hadi-lakhpatwala.vercel.app) | Delayed until final deploy trigger |
+| **Vercel Production** | Canonical SEO host (`robots.txt`, `sitemap.xml`, `llms.txt`, `metadataBase`) | [abdul-hadi-lakhpatwala.vercel.app](https://abdul-hadi-lakhpatwala.vercel.app) | Live (`v6.0.0`) |
 | **Repo Version Archives** | Pre-overhaul codebase snapshots (`v3.0`, `v3.1`, `v5.1`) | [`previous-versions/`](./previous-versions/) | Archived |
 
 ---
@@ -177,7 +177,7 @@ Full technical history: [`CHANGELOG.md`](./CHANGELOG.md), [`.agents/rules/DONTS.
 
 - **Ready-to-post media slots awaiting shoots:** `public/assets/media/{hero,reels,work,about,connect}/` folders are pre-created and wired to `src/data/media-slots.js` and `src/data/proof-clips.js`; until `.webp` and `.mp4` exports are dropped in and `ready: true` is flipped, clean typographic slot cards render with zero broken tags.
 - **Live contact email key optional:** Set `WEB3FORMS_ACCESS_KEY` (and optional `CONTACT_WEBHOOK_URL`) in `.env.local` / host environment variables to enable 1-click serverless email delivery; without it, `/contact` transparently provides `mailto:` and 1-tap WhatsApp DM fallbacks.
-- **Vercel &amp; Cloudflare production deploys delayed by choice:** GitHub (`main`) and GitHub Pages are updated first; Vercel canonical deployment remains intentionally delayed until your explicit deploy command.
+- **Cloudflare Workers edge deploy paused by choice:** GitHub (`main`), GitHub Pages, and Vercel canonical production (`https://abdul-hadi-lakhpatwala.vercel.app`) are live on `v6.0.0`; Cloudflare Workers redeploys remain paused until needed.
 
 ---
 

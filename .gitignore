@@ -5,3 +5,6 @@ out
 .env
 .vinext/
 .cloudflare/
+
+.vercel
+.env*
