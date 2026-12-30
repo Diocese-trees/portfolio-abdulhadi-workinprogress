@@ -15,13 +15,12 @@ const WORKED_WITH_LOGOS = [
 ];
 
 const WANT_TO_WORK_WITH = [
-  { name: 'Growing Fintech Apps', tag: 'TRUST & COPY' },
-  { name: 'AI Video & Software Teams', tag: 'AI STORYTELLING' },
-  { name: 'Consumer & D2C Brands', tag: 'SHORT-FORM + EVENTS' },
-  { name: 'B2B SaaS Founders', tag: 'FOUNDER AUTHORITY' },
-  { name: 'EdTech & Youth Ecosystems', tag: 'COMMUNITY GROWTH' },
-  { name: 'Esports & Creator Studios', tag: 'ACTIVATION OPS' },
-  { name: 'Media & Publishing Houses', tag: 'EDITORIAL SYSTEMS' },
+  { name: 'Crumble Pakistan', tag: 'F&B & D2C' },
+  { name: 'Yuka Coffee', tag: 'SPECIALTY COFFEE' },
+  { name: 'WWE', tag: 'SPORTS ENTERTAINMENT' },
+  { name: 'Ismail Global', tag: 'CONSUMER GROUP' },
+  { name: 'Habib Bank', tag: 'BANKING & TRUST' },
+  { name: 'Habib Group of Companies', tag: 'ENTERPRISE BRAND' },
 ];
 
 export default function LogoMarqueeStrips() {

@@ -44,16 +44,16 @@ export default function MatrixRain({ speed = 1, enabled = true, theme = 'dark' }
     const drawFrame = () => {
       const fadeColor =
         theme === 'light'
-          ? 'rgba(255, 255, 255, 0.14)'
+          ? 'rgba(248, 248, 246, 0.16)'
           : theme === 'crimson'
-            ? 'rgba(107, 11, 20, 0.14)'
+            ? 'rgba(0, 0, 0, 0.12)'
             : 'rgba(5, 8, 6, 0.11)';
 
       const glyphColor =
         theme === 'light'
-          ? '#DC2626'
+          ? '#64748B'
           : theme === 'crimson'
-            ? 'rgba(255, 255, 255, 0.52)'
+            ? 'rgba(255, 255, 255, 0.72)'
             : '#00FF41';
 
       ctx.fillStyle = fadeColor;

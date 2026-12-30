@@ -4,19 +4,17 @@ import { useState } from 'react';
 import Link from 'next/link';
 import {
   Send,
-  MessageCircle,
   Mail,
   CheckCircle2,
   AlertTriangle,
-  Radio,
   Copy,
   Check,
-  Clock,
-  MapPin,
+  QrCode,
+  ArrowUpRight,
 } from 'lucide-react';
-import { Instagram } from '../../components/BrandIcons.jsx';
 import { withBasePath } from '../../utils/base-path.js';
 import { IDENTITY, INSTANT_DM, CONTACT_CONFIG } from '../../data/portfolio-registry.js';
+import DecipherLogo from '../../components/DecipherLogo.jsx';
 import { playUiTone } from '../../utils/sound.js';
 
 const QUERY_TYPES = [
@@ -28,6 +26,8 @@ const QUERY_TYPES = [
   'Full-Time / Contract Role',
   'Other Inquiry',
 ];
+
+const CONNECT_URL = 'https://abdul-hadi-lakhpatwala.vercel.app/connect';
 
 export default function ContactPage() {
   const [name, setName] = useState('');
@@ -107,233 +107,107 @@ export default function ContactPage() {
       setStatus('fallback');
       setFeedback(
         data?.error ||
-          'Direct email key is not configured on this host yet. Use Instant WhatsApp DM or open your email app below.'
+          'Direct email key is not configured on this host yet. Use the email button below.'
       );
     } catch {
       setStatus('fallback');
-      setFeedback('Could not reach the server. Use Instant WhatsApp DM or open your email app below.');
+      setFeedback('Could not reach the server. Use the email button below.');
     }
   };
 
   const mailtoFallback = `mailto:${IDENTITY.email}?subject=${encodeURIComponent(
     `[DECIPHER] ${queryType}`
-  )}&body=${encodeURIComponent(`From: ${name} (${email})
-
-${message}`)}`;
+  )}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
 
   return (
-    <div className="container" style={{ paddingBlock: '48px 88px', display: 'grid', gap: '40px' }}>
-      <header style={{ display: 'grid', gap: '12px', maxWidth: '68ch' }}>
+    <div className="container" style={{ paddingBlock: '48px 88px', display: 'grid', gap: '40px', maxWidth: '820px' }}>
+      <header style={{ display: 'grid', gap: '12px' }}>
         <span className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)', letterSpacing: '0.08em' }}>
-          09 // DIRECT COMMS TERMINAL (CODEC)
+          09 · CONTACT
         </span>
         <h1 style={{ fontFamily: 'var(--dc-font-display)', fontSize: 'clamp(30px, 4.5vw, 44px)', lineHeight: 1.08 }}>
-          Start a Direct Conversation
+          Send a Message
         </h1>
         <p style={{ fontSize: '15px', color: 'var(--dc-muted)', lineHeight: 1.65 }}>
-          Skip slow agency chains. Message me instantly on WhatsApp or Instagram, or send a structured brief through the terminal below.
+          Use the form below or email me directly.
         </p>
       </header>
 
-      {/* Two-Panel MGS Codec-Style Split */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px', alignItems: 'start' }}>
-        {/* Left Panel: DECIPHER Tactical Business Card + Instant DMs */}
-        <aside
-          style={{
-            padding: '26px',
-            background: 'var(--dc-surface)',
-            border: '1px solid var(--dc-border-strong)',
-            display: 'grid',
-            gap: '20px',
-          }}
-        >
-          <div style={{ display: 'grid', gap: '8px', borderBottom: '1px solid var(--dc-border)', paddingBottom: '16px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span className="mono" style={{ fontSize: '11px', color: 'var(--dc-accent)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <Radio size={13} /> FREQ 140.85 // ONLINE
-              </span>
-              <span className="mono" style={{ fontSize: '10px', color: 'var(--dc-muted)' }}>PKT (UTC+5)</span>
-            </div>
+      {/* 1. Minimal Contact Form */}
+      <form
+        onSubmit={handleSubmit}
+        style={{
+          padding: '28px',
+          background: 'var(--dc-surface)',
+          border: '1px solid var(--dc-border)',
+          display: 'grid',
+          gap: '16px',
+        }}
+      >
+        <input
+          type="text"
+          name="company"
+          value={company}
+          onChange={(e) => setCompany(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+        />
 
-            <strong style={{ fontFamily: 'var(--dc-font-display)', fontSize: '22px' }}>{IDENTITY.fullName}</strong>
-            <span className="mono" style={{ fontSize: '12px', color: 'var(--dc-muted)' }}>
-              {IDENTITY.designation}
-            </span>
-          </div>
-
-          {/* Instant DM Stack */}
-          <div style={{ display: 'grid', gap: '10px' }}>
-            <a
-              href={INSTANT_DM.whatsapp.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => playUiTone('click', isSoundEnabled())}
-              style={{
-                padding: '13px 16px',
-                background: 'var(--dc-accent)',
-                color: 'var(--dc-accent-ink)',
-                fontFamily: 'var(--dc-font-mono)',
-                fontSize: '13px',
-                fontWeight: 700,
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-              }}
-            >
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                <MessageCircle size={16} /> Instant WhatsApp DM
-              </span>
-              <span style={{ fontSize: '11px' }}>FASTEST</span>
-            </a>
-
-            <a
-              href={INSTANT_DM.instagram.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => playUiTone('click', isSoundEnabled())}
-              style={{
-                padding: '12px 16px',
-                border: '1px solid var(--dc-border)',
-                color: 'var(--dc-text)',
-                fontFamily: 'var(--dc-font-mono)',
-                fontSize: '13px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-              }}
-            >
-              <Instagram size={16} color="var(--dc-accent)" /> Instant Instagram DM ({INSTANT_DM.instagram.handle})
-            </a>
-
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '8px' }}>
-              <a
-                href={INSTANT_DM.email.url}
-                style={{
-                  padding: '12px 14px',
-                  border: '1px solid var(--dc-border)',
-                  color: 'var(--dc-muted)',
-                  fontFamily: 'var(--dc-font-mono)',
-                  fontSize: '12px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  overflow: 'hidden',
-                }}
-              >
-                <Mail size={15} style={{ flexShrink: 0 }} />
-                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{IDENTITY.email}</span>
-              </a>
-              <button
-                type="button"
-                onClick={copyEmail}
-                aria-label="Copy email address"
-                style={{
-                  padding: '0 12px',
-                  border: `1px solid ${copied ? 'var(--dc-accent)' : 'var(--dc-border)'}`,
-                  color: copied ? 'var(--dc-accent)' : 'var(--dc-text)',
-                  fontFamily: 'var(--dc-font-mono)',
-                  fontSize: '11px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                }}
-              >
-                {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Copied' : 'Copy'}
-              </button>
-            </div>
-          </div>
-
-          {/* Operating Rules & Hours */}
-          <div style={{ padding: '14px', background: 'var(--dc-bg)', border: '1px solid var(--dc-border)', display: 'grid', gap: '8px', fontSize: '12px', color: 'var(--dc-muted)' }}>
-            <div className="mono" style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--dc-text)' }}>
-              <Clock size={13} color="var(--dc-accent)" /> {IDENTITY.howIWork.bestHoursPKT.join(' · ')}
-            </div>
-            <div className="mono" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <MapPin size={13} color="var(--dc-accent)" /> {IDENTITY.location} ({IDENTITY.coordinates})
-            </div>
-            <p style={{ lineHeight: 1.5 }}>{IDENTITY.howIWork.meetingRule}</p>
-          </div>
-
-          <Link href="/connect" className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)', textDecoration: 'underline' }}>
-            View all social links on /connect →
-          </Link>
-        </aside>
-
-        {/* Right Panel: Minimal Brief Form */}
-        <form
-          onSubmit={handleSubmit}
-          style={{
-            padding: '26px',
-            background: 'var(--dc-surface)',
-            border: '1px solid var(--dc-border)',
-            display: 'grid',
-            gap: '16px',
-          }}
-        >
-          {/* Hidden Honeypot for Spam Protection */}
+        <label style={labelStyle}>
+          <span className="mono" style={{ fontSize: '12px' }}>WHO YOU ARE</span>
           <input
             type="text"
-            name="company"
-            value={company}
-            onChange={(e) => setCompany(e.target.value)}
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-            style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+            required
+            minLength={2}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Your name, role, or company"
+            style={inputStyle}
           />
+        </label>
 
-          <label style={labelStyle}>
-            <span className="mono" style={{ fontSize: '12px' }}>WHO YOU ARE</span>
-            <input
-              type="text"
-              required
-              minLength={2}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Your name, role, or company"
-              style={inputStyle}
-            />
-          </label>
+        <label style={labelStyle}>
+          <span className="mono" style={{ fontSize: '12px' }}>YOUR EMAIL</span>
+          <input
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@company.com"
+            style={inputStyle}
+          />
+        </label>
 
-          <label style={labelStyle}>
-            <span className="mono" style={{ fontSize: '12px' }}>YOUR EMAIL</span>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@company.com"
-              style={inputStyle}
-            />
-          </label>
+        <label style={labelStyle}>
+          <span className="mono" style={{ fontSize: '12px' }}>QUERY TYPE</span>
+          <select value={queryType} onChange={(e) => setQueryType(e.target.value)} style={inputStyle}>
+            {QUERY_TYPES.map((q) => (
+              <option key={q} value={q}>{q}</option>
+            ))}
+          </select>
+        </label>
 
-          <label style={labelStyle}>
-            <span className="mono" style={{ fontSize: '12px' }}>QUERY TYPE</span>
-            <select value={queryType} onChange={(e) => setQueryType(e.target.value)} style={inputStyle}>
-              {QUERY_TYPES.map((q) => (
-                <option key={q} value={q}>{q}</option>
-              ))}
-            </select>
-          </label>
+        <label style={labelStyle}>
+          <span className="mono" style={{ fontSize: '12px' }}>MESSAGE</span>
+          <textarea
+            required
+            minLength={8}
+            rows={5}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder="Share your link, goal, or deadline..."
+            style={{ ...inputStyle, resize: 'vertical' }}
+          />
+        </label>
 
-          <label style={labelStyle}>
-            <span className="mono" style={{ fontSize: '12px' }}>MESSAGE</span>
-            <textarea
-              required
-              minLength={8}
-              rows={5}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="Share your link, goal, or deadline..."
-              style={{ ...inputStyle, resize: 'vertical' }}
-            />
-          </label>
-
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
           <button
             type="submit"
             disabled={status === 'sending'}
             style={{
-              padding: '13px 18px',
+              padding: '13px 20px',
               background: 'var(--dc-accent)',
               color: 'var(--dc-accent-ink)',
               fontFamily: 'var(--dc-font-mono)',
@@ -341,7 +215,6 @@ ${message}`)}`;
               fontWeight: 700,
               display: 'inline-flex',
               alignItems: 'center',
-              justifyContent: 'center',
               gap: '8px',
               opacity: status === 'sending' ? 0.7 : 1,
             }}
@@ -349,32 +222,151 @@ ${message}`)}`;
             <Send size={15} /> {status === 'sending' ? 'Transmitting...' : 'Transmit Message'}
           </button>
 
-          {status === 'sent' && (
-            <div style={{ padding: '14px', border: '1px solid var(--dc-accent)', color: 'var(--dc-accent)', fontSize: '13px', display: 'grid', gap: '4px' }}>
-              <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                <CheckCircle2 size={16} /> <span>{feedback}</span>
-              </div>
-              {receiptId && <span className="mono" style={{ fontSize: '11px', color: 'var(--dc-muted)' }}>RECEIPT: {receiptId}</span>}
-            </div>
-          )}
+          <a
+            href={INSTANT_DM.email.url}
+            style={{
+              padding: '12px 16px',
+              border: '1px solid var(--dc-border)',
+              color: 'var(--dc-text)',
+              fontFamily: 'var(--dc-font-mono)',
+              fontSize: '12px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+            }}
+          >
+            <Mail size={14} color="var(--dc-accent)" /> {IDENTITY.email}
+          </a>
 
-          {status === 'fallback' && (
-            <div style={{ padding: '14px', border: '1px solid var(--dc-red)', color: 'var(--dc-text)', fontSize: '13px', display: 'grid', gap: '10px' }}>
-              <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', color: 'var(--dc-red)' }}>
-                <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: '2px' }} /> <span>{feedback}</span>
-              </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-                <a href={mailtoFallback} className="mono" style={{ color: 'var(--dc-accent)', textDecoration: 'underline', fontSize: '12px' }}>
-                  Open pre-filled Email App →
-                </a>
-                <a href={INSTANT_DM.whatsapp.url} target="_blank" rel="noopener noreferrer" className="mono" style={{ color: 'var(--dc-text)', textDecoration: 'underline', fontSize: '12px' }}>
-                  Send via WhatsApp instead →
-                </a>
-              </div>
+          <button
+            type="button"
+            onClick={copyEmail}
+            aria-label="Copy email address"
+            style={{
+              padding: '12px 14px',
+              border: `1px solid ${copied ? 'var(--dc-accent)' : 'var(--dc-border)'}`,
+              color: copied ? 'var(--dc-accent)' : 'var(--dc-text)',
+              fontFamily: 'var(--dc-font-mono)',
+              fontSize: '12px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '5px',
+            }}
+          >
+            {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Copied' : 'Copy'}
+          </button>
+        </div>
+
+        {status === 'sent' && (
+          <div style={{ padding: '14px', border: '1px solid var(--dc-accent)', color: 'var(--dc-accent)', fontSize: '13px', display: 'grid', gap: '4px' }}>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+              <CheckCircle2 size={16} /> <span>{feedback}</span>
             </div>
-          )}
-        </form>
-      </div>
+            {receiptId && <span className="mono" style={{ fontSize: '11px', color: 'var(--dc-muted)' }}>RECEIPT: {receiptId}</span>}
+          </div>
+        )}
+
+        {status === 'fallback' && (
+          <div style={{ padding: '14px', border: '1px solid var(--dc-red)', color: 'var(--dc-text)', fontSize: '13px', display: 'grid', gap: '10px' }}>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', color: 'var(--dc-red)' }}>
+              <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: '2px' }} /> <span>{feedback}</span>
+            </div>
+            <a href={mailtoFallback} className="mono" style={{ color: 'var(--dc-accent)', textDecoration: 'underline', fontSize: '12px' }}>
+              Open pre-filled Email App →
+            </a>
+          </div>
+        )}
+      </form>
+
+      {/* 2. Credit-Card-Styled DECIPHER Business Card with QR Code to /connect */}
+      <section aria-label="Digital Business Card" style={{ display: 'grid', gap: '14px' }}>
+        <span className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)', letterSpacing: '0.08em' }}>
+          BUSINESS CARD
+        </span>
+
+        <div
+          style={{
+            position: 'relative',
+            borderRadius: '14px',
+            overflow: 'hidden',
+            border: '1px solid rgba(255,255,255,0.18)',
+            background: 'linear-gradient(135deg, #0D1611 0%, #060907 58%, #020303 100%)',
+            color: '#F8FAFC',
+            padding: '28px',
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '24px',
+            boxShadow: '0 18px 40px rgba(0,0,0,0.45)',
+          }}
+        >
+          <div style={{ display: 'grid', gap: '14px', minWidth: '240px', flex: 1 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <DecipherLogo compact />
+            </div>
+
+            <div style={{ display: 'grid', gap: '4px' }}>
+              <strong style={{ fontFamily: 'var(--dc-font-display)', fontSize: '22px', letterSpacing: '0.04em', color: '#FFFFFF' }}>
+                {IDENTITY.fullName}
+              </strong>
+              <span className="mono" style={{ fontSize: '12px', color: '#00FF41' }}>
+                {IDENTITY.designation}
+              </span>
+              <span className="mono" style={{ fontSize: '12px', color: '#CBD5E1' }}>
+                {IDENTITY.email}
+              </span>
+              <span className="mono" style={{ fontSize: '11px', color: '#94A3B8' }}>
+                {IDENTITY.location}
+              </span>
+            </div>
+
+            <Link
+              href="/connect"
+              className="mono"
+              style={{
+                fontSize: '12px',
+                color: '#00FF41',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                width: 'fit-content',
+                textDecoration: 'underline',
+              }}
+            >
+              Open Connect Page <ArrowUpRight size={13} />
+            </Link>
+          </div>
+
+          <a
+            href={CONNECT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Scan or click QR code to open Connect page"
+            style={{
+              background: '#FFFFFF',
+              color: '#050806',
+              padding: '12px',
+              borderRadius: '10px',
+              display: 'grid',
+              justifyItems: 'center',
+              gap: '6px',
+              flexShrink: 0,
+            }}
+          >
+            <img
+              src={`https://api.qrserver.com/v1/create-qr-code/?size=132x132&margin=0&data=${encodeURIComponent(CONNECT_URL)}`}
+              alt="QR code linking to DECIPHER Connect page"
+              width={132}
+              height={132}
+              style={{ display: 'block', borderRadius: '4px' }}
+            />
+            <span className="mono" style={{ fontSize: '10px', letterSpacing: '0.08em', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <QrCode size={11} /> SCAN TO CONNECT
+            </span>
+          </a>
+        </div>
+      </section>
     </div>
   );
 }

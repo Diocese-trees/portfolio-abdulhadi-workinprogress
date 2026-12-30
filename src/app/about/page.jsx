@@ -13,6 +13,7 @@ import { IDENTITY, WHO_DATA, INSTANT_DM } from '../../data/portfolio-registry.js
 import { SEVEN_PILLARS, CORE_BELIEFS, CORE_SKILLS } from '../../data/hero-content.js';
 import { PHILOSOPHY_PROFILE, PHILOSOPHER_QUOTES } from '../../data/philosopher-quotes.js';
 import { PRODUCTION_MEDIA_SLOTS } from '../../data/media-slots.js';
+import AboutPhotoGallery from '../../components/AboutPhotoGallery.jsx';
 
 export default function AboutPage() {
   const photos = PRODUCTION_MEDIA_SLOTS.aboutPhotos;
@@ -23,7 +24,7 @@ export default function AboutPage() {
       {/* 1. Editorial Header & Story */}
       <header style={{ display: 'grid', gap: '18px', maxWidth: '74ch' }}>
         <span className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)', letterSpacing: '0.08em' }}>
-          06 // ABOUT {IDENTITY.fullName.toUpperCase()} ({IDENTITY.alias.toUpperCase()})
+          06 · ABOUT {IDENTITY.fullName.toUpperCase()} ({IDENTITY.alias.toUpperCase()})
         </span>
         <h1 style={{ fontFamily: 'var(--dc-font-display)', fontSize: 'clamp(30px, 4.5vw, 46px)', lineHeight: 1.08 }}>
           Clear writing first. Systems second. Zero fake hype.
@@ -59,57 +60,8 @@ export default function AboutPage() {
         </div>
       </header>
 
-      {/* 2. Three Curated 16:9 Editorial Photo Slots (Ready for Shot Content) */}
-      <section style={{ display: 'grid', gap: '16px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '8px' }}>
-          <span className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)' }}>
-            FIELD & STUDIO FRAMES (16:9)
-          </span>
-          <span className="mono" style={{ fontSize: '11px', color: 'var(--dc-muted)' }}>
-            PUBLIC/ASSETS/MEDIA/ABOUT/
-          </span>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
-          {photos.map((slot, idx) => (
-            <figure
-              key={slot.id}
-              style={{
-                background: 'var(--dc-surface)',
-                border: '1px solid var(--dc-border)',
-                overflow: 'hidden',
-                display: 'grid',
-              }}
-            >
-              <div style={{ aspectRatio: '16 / 9', background: 'var(--dc-bg)', display: 'grid', placeItems: 'center', overflow: 'hidden' }}>
-                {slot.ready && slot.src ? (
-                  <img src={withBasePath(slot.src)} alt={slot.caption} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                ) : (
-                  <div style={{ padding: '18px', textAlign: 'center', display: 'grid', gap: '6px' }}>
-                    <span className="mono" style={{ fontSize: '11px', color: 'var(--dc-accent)' }}>
-                      FRAME 0{idx + 1} · 16:9 SLOT READY
-                    </span>
-                    <span className="mono" style={{ fontSize: '11px', color: 'var(--dc-muted)' }}>
-                      {slot.expectedPath}
-                    </span>
-                  </div>
-                )}
-              </div>
-              <figcaption
-                className="mono"
-                style={{
-                  padding: '12px 14px',
-                  fontSize: '12px',
-                  color: 'var(--dc-text)',
-                  borderTop: '1px solid var(--dc-border)',
-                }}
-              >
-                {slot.caption}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
+      {/* 2. Three Curated 1:1 Editorial Photo Slots with Expand Lightbox */}
+      <AboutPhotoGallery photos={photos} />
 
       {/* 3. The 7 Content Pillars */}
       <section style={{ display: 'grid', gap: '18px' }}>

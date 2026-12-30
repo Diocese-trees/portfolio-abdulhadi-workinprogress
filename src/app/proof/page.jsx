@@ -14,11 +14,12 @@ import {
   MonitorPlay,
   MessageCircle,
   Film,
+  Image as ImageIcon,
 } from 'lucide-react';
 import { Instagram } from '../../components/BrandIcons.jsx';
 import { withBasePath } from '../../utils/base-path.js';
 import { PROOF_CLIPS } from '../../data/proof-clips.js';
-import { TEARDOWNS, INSTANT_DM } from '../../data/portfolio-registry.js';
+import { INSTANT_DM } from '../../data/portfolio-registry.js';
 import { playUiTone } from '../../utils/sound.js';
 
 const FILTERS = [
@@ -26,6 +27,14 @@ const FILTERS = [
   { id: 'short-form', label: 'Short-Form (9:16)' },
   { id: 'founder', label: 'Founder Reels' },
   { id: 'ai-film', label: 'AI Film (16:9)' },
+  { id: 'images', label: 'Proof Images' },
+];
+
+const PROOF_IMAGES = [
+  { id: 'img-01', code: 'IMG-01', title: 'Organic Reach & Analytics Capture', caption: 'Add verified screenshot at public/assets/media/work/proof-analytics.webp' },
+  { id: 'img-02', code: 'IMG-02', title: 'Event Turnout & Stage Capture', caption: 'Add verified photo at public/assets/media/work/proof-event.webp' },
+  { id: 'img-03', code: 'IMG-03', title: 'Brand Campaign Creative Proof', caption: 'Add verified creative at public/assets/media/work/proof-campaign.webp' },
+  { id: 'img-04', code: 'IMG-04', title: 'Community Growth Milestone', caption: 'Add verified screenshot at public/assets/media/work/proof-community.webp' },
 ];
 
 export default function ProofPage() {
@@ -36,7 +45,7 @@ export default function ProofPage() {
   const videoRef = useRef(null);
 
   const visibleClips = useMemo(() => {
-    if (filter === 'all') return PROOF_CLIPS;
+    if (filter === 'all' || filter === 'images') return PROOF_CLIPS;
     return PROOF_CLIPS.filter((c) => c.category === filter);
   }, [filter]);
 
@@ -115,7 +124,7 @@ export default function ProofPage() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px' }}>
           <div style={{ display: 'grid', gap: '12px', maxWidth: '64ch' }}>
             <span className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)', letterSpacing: '0.08em' }}>
-              03 // VIDEO PROOF & SHORT-FORM STAGE
+              03 · VIDEO & IMAGE PROOF STAGE
             </span>
             <h1 style={{ fontFamily: 'var(--dc-font-display)', fontSize: 'clamp(30px, 4.5vw, 46px)', lineHeight: 1.08 }}>
               Hooks, Reels & AI Film Proof
@@ -179,8 +188,41 @@ export default function ProofPage() {
         </div>
       </header>
 
-      {/* Main Stage: Single Player vs Grid View */}
-      {viewMode === 'single' ? (
+      {/* Main Stage: Images vs Single Player vs Grid View */}
+      {filter === 'images' ? (
+        <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
+          {PROOF_IMAGES.map((img) => (
+            <article
+              key={img.id}
+              style={{
+                background: 'var(--dc-surface)',
+                border: '1px solid var(--dc-border)',
+                padding: '16px',
+                display: 'grid',
+                gap: '12px',
+              }}
+            >
+              <div
+                style={{
+                  aspectRatio: '16 / 9',
+                  background: 'var(--dc-bg)',
+                  border: '1px solid var(--dc-border)',
+                  display: 'grid',
+                  placeItems: 'center',
+                  gap: '6px',
+                  padding: '16px',
+                  textAlign: 'center',
+                }}
+              >
+                <ImageIcon size={22} color="var(--dc-accent)" />
+                <span className="mono" style={{ fontSize: '11px', color: 'var(--dc-accent)' }}>{img.code} · IMAGE SLOT</span>
+              </div>
+              <strong style={{ fontFamily: 'var(--dc-font-display)', fontSize: '15px' }}>{img.title}</strong>
+              <p className="mono" style={{ fontSize: '11px', color: 'var(--dc-muted)', lineHeight: 1.5 }}>{img.caption}</p>
+            </article>
+          ))}
+        </section>
+      ) : viewMode === 'single' ? (
         <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '28px', alignItems: 'start' }}>
           {/* Active Video Stage */}
           <div style={{ background: 'var(--dc-surface)', border: '1px solid var(--dc-border-strong)', padding: '20px', display: 'grid', gap: '16px' }}>
@@ -361,20 +403,33 @@ export default function ProofPage() {
         </section>
       )}
 
-      {/* Results Context Strip */}
-      <section style={{ display: 'grid', gap: '16px' }}>
-        <h2 style={{ fontFamily: 'var(--dc-font-display)', fontSize: '24px' }}>Results Behind the Clips</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
-          {TEARDOWNS.map((td) => (
-            <div key={td.id} style={{ padding: '20px', background: 'var(--dc-surface)', border: '1px solid var(--dc-border)', display: 'grid', gap: '8px' }}>
-              <span className="mono" style={{ fontSize: '11px', color: 'var(--dc-accent)' }}>{td.tag}</span>
-              <strong style={{ fontFamily: 'var(--dc-font-display)', fontSize: '17px' }}>{td.project}</strong>
-              <p style={{ fontSize: '14px', color: 'var(--dc-muted)' }}>{td.changed}</p>
-              <p className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)' }}>{td.result}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* Image Proof Quick Bar */}
+      {filter !== 'images' && (
+        <section style={{ display: 'grid', gap: '14px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+            <h2 style={{ fontFamily: 'var(--dc-font-display)', fontSize: '20px' }}>Proof Images</h2>
+            <button
+              type="button"
+              onClick={() => {
+                playUiTone('click', isSoundEnabled());
+                setFilter('images');
+              }}
+              className="mono"
+              style={{
+                padding: '7px 12px',
+                border: '1px solid var(--dc-border-strong)',
+                color: 'var(--dc-accent)',
+                fontSize: '12px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+              }}
+            >
+              <ImageIcon size={14} /> Open Image Proof ({PROOF_IMAGES.length})
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* Conversion Footer Strip */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', borderTop: '1px solid var(--dc-border)', paddingTop: '24px' }}>

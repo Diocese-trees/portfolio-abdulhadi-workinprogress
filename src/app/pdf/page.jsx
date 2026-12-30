@@ -9,9 +9,8 @@ import {
   Code2,
   Eye,
   Lock,
-  MessageCircle,
 } from 'lucide-react';
-import { DOSSIER_DOCS, INSTANT_DM } from '../../data/portfolio-registry.js';
+import { DOSSIER_DOCS } from '../../data/portfolio-registry.js';
 import { playUiTone } from '../../utils/sound.js';
 import { withBasePath } from '../../utils/base-path.js';
 
@@ -40,7 +39,7 @@ export default function PdfPage() {
       <header style={{ display: 'grid', gap: '12px', maxWidth: '70ch' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <span className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)', letterSpacing: '0.08em' }}>
-            07 // HOSTED CV & RESUME VIEWER
+            07 · HOSTED CV & RESUME VIEWER
           </span>
           <span className="mono" style={{ fontSize: '11px', color: 'var(--dc-muted)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
             <Lock size={11} color="var(--dc-accent)" /> ORIGINAL PDF FILES
@@ -88,45 +87,6 @@ export default function PdfPage() {
               </button>
             );
           })}
-
-          <div style={{ padding: '16px', background: 'var(--dc-surface)', border: '1px solid var(--dc-border)', display: 'grid', gap: '10px', marginTop: '6px' }}>
-            <span className="mono" style={{ fontSize: '11px', color: 'var(--dc-accent)' }}>HIRING OR SHORTLISTING?</span>
-            <p style={{ fontSize: '13px', color: 'var(--dc-muted)', lineHeight: 1.5 }}>
-              Skip email back-and-forth and message me directly on WhatsApp or visit the contact terminal.
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-              <a
-                href={INSTANT_DM.whatsapp.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  padding: '8px 12px',
-                  background: 'var(--dc-accent)',
-                  color: 'var(--dc-accent-ink)',
-                  fontFamily: 'var(--dc-font-mono)',
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                }}
-              >
-                <MessageCircle size={13} /> WhatsApp DM
-              </a>
-              <Link
-                href="/contact"
-                style={{
-                  padding: '8px 12px',
-                  border: '1px solid var(--dc-border)',
-                  color: 'var(--dc-text)',
-                  fontFamily: 'var(--dc-font-mono)',
-                  fontSize: '12px',
-                }}
-              >
-                Contact Form
-              </Link>
-            </div>
-          </div>
         </aside>
 
         {/* Right: Inline PDF Viewer / Quick Text Preview */}
@@ -229,17 +189,24 @@ export default function PdfPage() {
               {selected.mdPreview}
             </pre>
           ) : (
-            <iframe
+            <object
               key={selected.pdfUrl}
-              src={withBasePath(selected.pdfUrl)}
-              title={selected.title}
+              data={withBasePath(selected.pdfUrl)}
+              type="application/pdf"
+              aria-label={selected.title}
               style={{
                 width: '100%',
                 height: '76vh',
                 border: '1px solid var(--dc-border)',
                 background: '#FFFFFF',
               }}
-            />
+            >
+              <iframe
+                src={withBasePath(selected.pdfUrl)}
+                title={selected.title}
+                style={{ width: '100%', height: '76vh', border: 0 }}
+              />
+            </object>
           )}
         </section>
       </div>

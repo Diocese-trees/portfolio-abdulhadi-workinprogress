@@ -12,13 +12,17 @@ import {
   Gauge,
   Check,
   Sliders,
+  Disc3,
+  Play,
+  Pause,
 } from 'lucide-react';
 import { playUiTone } from '../../utils/sound.js';
+import { SOUNDTRACK_META } from '../../components/SoundtrackPlayer.jsx';
 
 const THEMES = [
   { id: 'dark', label: 'Matrix Dark (Default)', desc: 'Obsidian #050806 + Signal Green #00FF41', icon: 'dark' },
-  { id: 'crimson', label: 'White on Crimson', desc: 'Signature #6B0B14 + High-Contrast White', icon: 'crimson' },
-  { id: 'light', label: 'Clean Light', desc: 'Daylight #FFFFFF + Deep Emerald #047857', icon: 'light' },
+  { id: 'crimson', label: 'B&W Matrix', desc: 'Pure Black #000000 + Stark White Monochrome', icon: 'crimson' },
+  { id: 'light', label: 'Clean Light', desc: 'Editorial #F8F8F6 + Rounded Studio Language', icon: 'light' },
 ];
 
 const SPEEDS = [
@@ -32,6 +36,7 @@ export default function SettingsPage() {
   const [theme, setTheme] = useState('dark');
   const [speed, setSpeed] = useState(1);
   const [soundOn, setSoundOn] = useState(false);
+  const [ostPlaying, setOstPlaying] = useState(false);
   const [resetNotice, setResetNotice] = useState(false);
 
   useEffect(() => {
@@ -48,11 +53,16 @@ export default function SettingsPage() {
     const onSoundSync = (e) => {
       if (typeof e?.detail === 'boolean') setSoundOn(e.detail);
     };
+    const onOstState = (e) => {
+      if (typeof e?.detail?.isPlaying === 'boolean') setOstPlaying(e.detail.isPlaying);
+    };
     window.addEventListener('dc-theme-change', onThemeSync);
     window.addEventListener('dc-sound-change', onSoundSync);
+    window.addEventListener('dc-ost-state', onOstState);
     return () => {
       window.removeEventListener('dc-theme-change', onThemeSync);
       window.removeEventListener('dc-sound-change', onSoundSync);
+      window.removeEventListener('dc-ost-state', onOstState);
     };
   }, []);
 
@@ -99,7 +109,7 @@ export default function SettingsPage() {
     <div className="container" style={{ paddingBlock: '48px 88px', display: 'grid', gap: '36px', maxWidth: '820px' }}>
       <header style={{ display: 'grid', gap: '12px' }}>
         <span className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)', letterSpacing: '0.08em', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-          <Sliders size={13} /> 10 // DISPLAY & SYSTEM CONTROLS
+          <Sliders size={13} /> 10 · DISPLAY & SYSTEM CONTROLS
         </span>
         <h1 style={{ fontFamily: 'var(--dc-font-display)', fontSize: 'clamp(28px, 4.2vw, 42px)', lineHeight: 1.08 }}>
           Display & Motion Settings
@@ -207,7 +217,54 @@ export default function SettingsPage() {
         </button>
       </section>
 
-      {/* 4. Glitch Preloader Replay & Reset */}
+      {/* 4. Portfolio Soundtrack */}
+      <section style={{ padding: '24px', background: 'var(--dc-surface)', border: '1px solid var(--dc-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+        <div style={{ display: 'grid', gap: '4px' }}>
+          <h2 style={{ fontFamily: 'var(--dc-font-display)', fontSize: '18px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+            <Disc3 size={18} color="var(--dc-accent)" /> Portfolio Soundtrack
+          </h2>
+          <p style={{ fontSize: '13px', color: 'var(--dc-muted)' }}>
+            {SOUNDTRACK_META.title} (Normalized -16 LUFS, opt-in playback, paused by default).
+          </p>
+        </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent('dc-ost-toggle'))}
+            style={{
+              padding: '10px 16px',
+              fontFamily: 'var(--dc-font-mono)',
+              fontSize: '12px',
+              border: '1px solid var(--dc-border-strong)',
+              background: ostPlaying ? 'var(--dc-accent)' : 'var(--dc-bg)',
+              color: ostPlaying ? 'var(--dc-accent-ink)' : 'var(--dc-text)',
+              fontWeight: 700,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+            }}
+          >
+            {ostPlaying ? <Pause size={14} /> : <Play size={14} />}
+            <span>{ostPlaying ? 'PAUSE OST' : 'PLAY OST'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent('dc-ost-open'))}
+            style={{
+              padding: '10px 14px',
+              border: '1px solid var(--dc-border)',
+              color: 'var(--dc-muted)',
+              fontFamily: 'var(--dc-font-mono)',
+              fontSize: '12px',
+            }}
+          >
+            Open Deck
+          </button>
+        </div>
+      </section>
+
+      {/* 5. Glitch Preloader Replay & Reset */}
       <section style={{ padding: '24px', background: 'var(--dc-surface)', border: '1px solid var(--dc-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
         <div style={{ display: 'grid', gap: '4px' }}>
           <h2 style={{ fontFamily: 'var(--dc-font-display)', fontSize: '18px' }}>Multi-Font Glitch Preloader</h2>

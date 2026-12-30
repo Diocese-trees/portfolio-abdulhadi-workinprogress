@@ -65,7 +65,7 @@ export default function WritingPage() {
       <header style={{ display: 'grid', gap: '16px', maxWidth: '72ch' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <span className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)', letterSpacing: '0.08em' }}>
-            05 // HOSTED WRITING HUB
+            05 · HOSTED WRITING HUB
           </span>
           <span
             className="mono"

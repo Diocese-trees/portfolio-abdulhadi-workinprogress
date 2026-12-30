@@ -35,45 +35,47 @@
 }
 
 [data-theme='crimson'] {
-  --dc-bg: #6B0B14;
-  --dc-surface: #82101B;
-  --dc-surface-2: #9B1623;
+  /* Black & White Matrix (Monochrome) */
+  --dc-bg: #000000;
+  --dc-surface: #0A0A0A;
+  --dc-surface-2: #141414;
   --dc-text: #FFFFFF;
-  --dc-muted: #FDE2E4;
+  --dc-muted: #B3B3B3;
   --dc-accent: #FFFFFF;
   --dc-emerald: #FFFFFF;
-  --dc-accent-ink: #6B0B14;
-  --dc-red: #FFFFFF;
-  --dc-strike-red: #FFE4E6;
-  --dc-border: rgba(255, 255, 255, 0.34);
-  --dc-border-strong: #FFFFFF;
-  --dc-header-bg: #58070F;
-  --dc-footer-bg: #58070F;
-  --dc-drawer-bg: #6B0B14;
-  --dc-grid-line: rgba(255, 255, 255, 0.08);
-  --dc-radius: 4px;
+  --dc-accent-ink: #000000;
+  --dc-red: #E5E5E5;
+  --dc-strike-red: #FFFFFF;
+  --dc-border: rgba(255, 255, 255, 0.22);
+  --dc-border-strong: rgba(255, 255, 255, 0.72);
+  --dc-header-bg: rgba(0, 0, 0, 0.94);
+  --dc-footer-bg: #050505;
+  --dc-drawer-bg: #050505;
+  --dc-grid-line: rgba(255, 255, 255, 0.06);
+  --dc-radius: 2px;
   --dc-radius-sm: 2px;
 }
 
 [data-theme='light'] {
-  --dc-bg: #FFFFFF;
-  --dc-surface: #F6F7F6;
-  --dc-surface-2: #ECEFEE;
-  --dc-text: #0B0F0D;
-  --dc-muted: #4B5563;
-  --dc-accent: #047857;
+  /* Distinct Editorial Clean White Design Language */
+  --dc-bg: #F8F8F6;
+  --dc-surface: #FFFFFF;
+  --dc-surface-2: #F0EFEA;
+  --dc-text: #111315;
+  --dc-muted: #525866;
+  --dc-accent: #0F172A;
   --dc-emerald: #047857;
   --dc-accent-ink: #FFFFFF;
-  --dc-red: #DC2626;
-  --dc-strike-red: #FF1E38;
-  --dc-border: #D1D5DB;
-  --dc-border-strong: #6B7280;
-  --dc-header-bg: #FFFFFF;
-  --dc-footer-bg: #F6F7F6;
+  --dc-red: #B91C1C;
+  --dc-strike-red: #DC2626;
+  --dc-border: #E2E4E9;
+  --dc-border-strong: #111315;
+  --dc-header-bg: rgba(248, 248, 246, 0.92);
+  --dc-footer-bg: #111315;
   --dc-drawer-bg: #FFFFFF;
-  --dc-grid-line: rgba(0, 0, 0, 0.04);
-  --dc-radius: 6px;
-  --dc-radius-sm: 4px;
+  --dc-grid-line: rgba(17, 19, 21, 0.035);
+  --dc-radius: 18px;
+  --dc-radius-sm: 999px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -35,10 +35,10 @@ export const PRODUCTION_MEDIA_SLOTS = {
     section: 'connect',
     type: 'image',
     aspect: '1 / 1',
-    recommendedPx: '600 x 600 (.webp)',
-    expectedPath: 'public/assets/media/connect/avatar-connect.webp',
-    src: '',
-    ready: false,
+    recommendedPx: '600 x 600 (.jpg)',
+    expectedPath: 'public/assets/media/connect/avatar-connect.jpg',
+    src: '/assets/media/connect/avatar-connect.jpg',
+    ready: true,
   },
   proofReels: [
     {

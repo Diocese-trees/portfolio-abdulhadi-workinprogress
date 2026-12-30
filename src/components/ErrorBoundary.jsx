@@ -25,7 +25,7 @@ export default class ErrorBoundary extends React.Component {
         <div className="surface-panel card" role="alert" style={{ maxWidth: 620, marginInline: 'auto' }}>
           <span className="tag" dir="ltr">SYSTEM RECOVERY</span>
           <h1 className="mono" style={{ fontSize: 22 }} dir="ltr">
-            SIGNAL INTERRUPTED // MODULE LOAD FAILED
+            SIGNAL INTERRUPTED · MODULE LOAD FAILED
           </h1>
           <p className="muted" style={{ fontSize: 15 }}>
             A cached page module could not be loaded cleanly. Reload to fetch the latest portfolio build.

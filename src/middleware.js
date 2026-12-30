@@ -5,7 +5,7 @@ export function middleware(request) {
     "default-src 'self'",
     "script-src 'self' 'unsafe-inline'",
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    "img-src 'self' data: blob: https://api.qrserver.com",
     "font-src 'self' data:",
     "media-src 'self' blob:",
     "frame-src 'self'",

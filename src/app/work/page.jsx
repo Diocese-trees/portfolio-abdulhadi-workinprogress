@@ -36,7 +36,7 @@ export default function WorkPage() {
     <div className="container" style={{ paddingBlock: '48px 88px', display: 'grid', gap: '64px' }}>
       <header style={{ display: 'grid', gap: '16px', maxWidth: '72ch' }}>
         <span className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)', letterSpacing: '0.08em' }}>
-          02 // WORK, BRAND CARDS & TROPHIES
+          02 · WORK, BRAND CARDS & TROPHIES
         </span>
         <h1 style={{ fontFamily: 'var(--dc-font-display)', fontSize: 'clamp(30px, 4.5vw, 48px)', lineHeight: 1.08 }}>
           Active Brands, Campaigns & Track Record
@@ -86,7 +86,7 @@ export default function WorkPage() {
             </span>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(330px, 1fr))', gap: '24px' }}>
             {WHEN_DATA.currentProjects.map((project) => (
               <div key={project.id} style={{ display: 'grid', gap: '8px' }}>
                 <SplitProjectCard project={project} onInspect={() => setInspected(project)} />

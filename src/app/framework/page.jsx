@@ -115,7 +115,7 @@ export default function FrameworkPage() {
       {/* Header */}
       <header style={{ display: 'grid', gap: '14px', maxWidth: '70ch' }}>
         <span className="mono" style={{ fontSize: '12px', color: 'var(--dc-accent)', letterSpacing: '0.08em' }}>
-          04 // INTERACTIVE COMMAND FRAMEWORK
+          04 · INTERACTIVE COMMAND FRAMEWORK
         </span>
         <h1 style={{ fontFamily: 'var(--dc-font-display)', fontSize: 'clamp(30px, 4.5vw, 46px)', lineHeight: 1.08 }}>
           Rebuild, Rethink & Rewire

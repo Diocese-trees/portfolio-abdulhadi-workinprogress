@@ -19,6 +19,7 @@ import { Instagram, Linkedin, Github } from './BrandIcons.jsx';
 import DecipherLogo from './DecipherLogo.jsx';
 import MatrixRain from './MatrixRain.jsx';
 import GlitchPreloader from './GlitchPreloader.jsx';
+import SoundtrackPlayer from './SoundtrackPlayer.jsx';
 import { IDENTITY, INSTANT_DM } from '../data/portfolio-registry.js';
 import { playUiTone } from '../utils/sound.js';
 
@@ -181,7 +182,7 @@ export default function SiteShell({ children }) {
                 }}
               >
                 {theme === 'dark' ? <Moon size={14} /> : theme === 'crimson' ? <Flame size={14} /> : <Sun size={14} />}
-                <span>{theme.toUpperCase()}</span>
+                <span>{theme === 'crimson' ? 'B&W' : theme.toUpperCase()}</span>
               </button>
 
               <button
@@ -288,7 +289,7 @@ export default function SiteShell({ children }) {
             zIndex: 10,
             backgroundColor: 'var(--dc-footer-bg, #080D0A)',
             borderTop: '1px solid var(--dc-border)',
-            padding: '22px 0',
+            padding: '22px 0 66px',
           }}
         >
           <div
@@ -326,6 +327,7 @@ export default function SiteShell({ children }) {
           </div>
         </footer>
       </div>
+      <SoundtrackPlayer soundOn={soundOn} />
     </>
   );
 }

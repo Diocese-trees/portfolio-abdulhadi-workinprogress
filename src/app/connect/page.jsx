@@ -107,7 +107,7 @@ export default function ConnectPage() {
 
         {/* 1. Primary Instant DM Stack */}
         <section style={{ display: 'grid', gap: '10px' }}>
-          <span className="mono" style={sectionLabelStyle}>01 // INSTANT DM</span>
+          <span className="mono" style={sectionLabelStyle}>01 · INSTANT DM</span>
 
           <a
             href={INSTANT_DM.whatsapp.url}
@@ -182,7 +182,7 @@ export default function ConnectPage() {
 
         {/* 2. Core Portfolio Shortcuts */}
         <section style={{ display: 'grid', gap: '10px' }}>
-          <span className="mono" style={sectionLabelStyle}>02 // PORTFOLIO & TOOLS</span>
+          <span className="mono" style={sectionLabelStyle}>02 · PORTFOLIO & TOOLS</span>
 
           <Link href="/" onClick={() => playUiTone('click', isSoundEnabled())} style={linkBtnStyle}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
@@ -215,7 +215,7 @@ export default function ConnectPage() {
 
         {/* 3. Verified Social Profiles */}
         <section style={{ display: 'grid', gap: '10px' }}>
-          <span className="mono" style={sectionLabelStyle}>03 // SOCIAL PROFILES</span>
+          <span className="mono" style={sectionLabelStyle}>03 · SOCIAL PROFILES</span>
 
           <a
             href="https://www.linkedin.com/in/abdulhadi-lakhpatwala/"
@@ -282,7 +282,7 @@ export default function ConnectPage() {
 
         {/* 4. Live Ventures & Ecosystem */}
         <section style={{ display: 'grid', gap: '10px' }}>
-          <span className="mono" style={sectionLabelStyle}>04 // LIVE VENTURES</span>
+          <span className="mono" style={sectionLabelStyle}>04 · LIVE VENTURES</span>
           {LIVE_WEBSITES.map((site) => (
             <a
               key={site.id}
